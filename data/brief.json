@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T13:07:28.243Z",
+  "generatedAt": "2026-12-08T02:55:58.146Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,158 +85,18 @@
   "sections": {
     "research": [
       {
-        "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
-        "url": "https://arxiv.org/abs/2612.07984v1",
-        "publishedAt": "2026-12-04T18:59:56.000Z",
-        "summary": "Forecasting a model's final performance from partial training trajectories can reduce the cost of large-scale pretraining. Existing approaches typically predict aggregate metrics such as accuracy or loss, but these metrics provide an incomplete picture of how a model will behave on individual examples. We introduce the problem of function-space endpoint forecasting: estimating a model's final predictive behavior from its partial training trajectory. We represent models through function coordinates, the predicted class distributions over a fixed evaluation set, and use a simple non-parametric estimator from analog forecasting that transfers changes in function space from similar completed runs to forecast the endpoint of an unseen run. We study 1,061 CLIP vision-encoder pretraining runs comprising over 15,500 checkpoints across 13 Vision Transformer configurations and three pretraining datasets. We find that observing as little as 20% of a new run enables strong estimates of its final predictions, both for runs sharing an architecture with previously completed models and for larger architectures forecast from smaller ones. In the matched-architecture setting, the estimator achieves approximately 0.5-0.7 nats of KL divergence from the final distributions, compared with 1.8-2.1 nats for the latest observed checkpoint. These estimates also predict aggregate and per-class accuracy competitively with direct learning-curve extrapolation, while supporting finer-grained predictions of individual class decisions and confusion matrices. Our results establish that a model's final predictive behavior can be forecast early in training, extending performance forecasting from aggregate metrics to individual examples. https://github.com/gstoica27/PredictingModelBehavior.",
+        "title": "When FLOP-based Latency Rankings Reverse Across Accelerator Generations",
+        "url": "https://arxiv.org/abs/2612.08656v1",
+        "publishedAt": "2026-12-05T07:32:52.000Z",
+        "summary": "FLOP counts are widely used as a hardware-independent proxy for inference cost, but execution latency depends on both arithmetic and data movement. For two workloads $a,b$ with $F_a<F_b$ operations and $Q_a>Q_b$ bytes of modeled traffic, the roofline model predicts a unique crossover machine balance $I_c^\\star=F_b/Q_a$. It predicts lower latency for workload $a$ below the threshold and for workload $b$ above it. We test this prediction using two BF16 projection workloads with the same input and output widths: a dense projection and a two-stage projection with bottleneck width 512. Across seven tested token counts from 4,096 to 24,576, the two-stage block is faster on TPU v5p, with two-stage-to-dense timing ratios of 0.74-0.83, and slower on TPU v6e, with ratios of 1.05-1.18. At 2,048 tokens, both devices favor the two-stage block. The results demonstrate a cross-device latency-ranking reversal in a controlled workload and illustrate where the peak-specification roofline prediction can miss.",
         "authors": [
-          "George Stoica",
-          "Yashas Samaga",
-          "Ali Farhadi",
-          "Ranjay Krishna",
-          "Judy Hoffman"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 66
-      },
-      {
-        "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
-        "url": "https://arxiv.org/abs/2612.07980v1",
-        "publishedAt": "2026-12-04T18:59:39.000Z",
-        "summary": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56\\,dB. We will release all code, data, and model checkpoints.",
-        "authors": [
-          "Jaden Park",
-          "Yiqun Mei",
-          "Yong Jae Lee",
-          "Shraman Pramanick"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 66
-      },
-      {
-        "title": "Manifold-Weighted Neural Networks",
-        "url": "https://arxiv.org/abs/2612.07950v1",
-        "publishedAt": "2026-12-04T18:44:29.000Z",
-        "summary": "We establish universal approximation for neural networks whose weight matrices take values in matrix manifolds. The nonlinear matrix manifolds considered here arise as orbits of classical Lie group actions and are embedded in an ambient space of matrices. We present a catalog of such manifolds, one that includes many well-known manifolds in geometry and physics, and that is complete in a qualified sense, namely, if one desires closed-form expressions for Riemannian optimization. Our manifolds are embedded as smooth submanifolds of $\\mathbb{R}^{d \\times k}$, and equipped with a Lie group action that leads to closed-form expressions in terms of standard matrix functions and matrix decompositions. We emphasize that only such matrix submanifolds, but not matrix quotient manifolds, may serve as weight space for a neural network. Our centerpiece is a universal approximation theorem: For any manifold $\\mathcal{M}$ in our catalog, real-valued $\\mathcal{M}$-weighted ReLU networks with residual connections are $L^p(K)$-universal for every compact $K$ and every $p\\in [1,\\infty)$. To prove this, we introduce two sufficient conditions corresponding to distinct approximation constructions; universality follows from verifying one or the other for each $\\mathcal{M}$ in our catalog. We also show that residual connections are generally indispensable for universality, i.e., manifold-weighted ResNets are generally universal, but manifold-weighted MLPs are generally not.",
-        "authors": [
-          "Junyu Ren",
-          "Lek-Heng Lim"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "General",
-        "ageHours": 66
-      },
-      {
-        "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
-        "url": "https://arxiv.org/abs/2612.07943v1",
-        "publishedAt": "2026-12-04T18:41:24.000Z",
-        "summary": "We introduce PANAME (Privacy AuditiNg of AI ModEls), an open-source Python library to evaluate the privacy of AI models. PANAME provides a unified and modular framework based on model wrappers, supporting models accessed locally or remotely through APIs, across different frameworks and tasks. Currently, it implements extraction methods such as membership inference and data reconstruction, covering a wide range of threat models and adversarial capabilities. The library also provides a standardized audit workflow: model integration, dataset specification, attack execution, risk measurement, and report generation. By promoting reusable implementations and reproducible evaluations, PANAME aims to support both research on privacy attacks and the practical assessment of AI models by organizations, including in the context of compliance with data protection regulations. We also seek to foster an active community of contributors to expand the library with new extraction methods and ensure that it remains up to date.",
-        "authors": [
-          "Raphaël Couronné",
-          "Nicolas Berkouk",
-          "Benoît Marion",
-          "Javier Rojas Balderrama",
-          "Aurélien Bellet",
-          "Antoine Boutet",
-          "Patrick Bordes",
-          "Tudor Cebere",
-          "Nicolas Charbonnier",
-          "Mathieu Dagréou",
-          "Thomas Darricau",
-          "Gohar Dashyan",
-          "Romain Darous",
-          "Gaspard Defréville",
-          "Cédric Eichler",
-          "Micha Gorelick",
-          "Corentin Larroche",
-          "Lucas Magnana",
-          "Hugo Mania",
-          "Mohamed Maouche",
-          "Hanene Brachemi Meftah",
-          "César Pichon",
-          "Tom Seimandi",
-          "Lucas Serrano"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 66
-      },
-      {
-        "title": "Denoising Predictive Coding: End-to-End Generative World Models",
-        "url": "https://arxiv.org/abs/2612.07941v1",
-        "publishedAt": "2026-12-04T18:41:07.000Z",
-        "summary": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.",
-        "authors": [
-          "Dongwon Kim",
-          "Yeho Gwon",
-          "Gawon Seo",
-          "Ying Wang",
-          "Gaoyue Zhou",
-          "Jeany Son",
-          "Suha Kwak"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 66
-      },
-      {
-        "title": "BioGait: Biomechanically Informed Spatiotemporal Representation for Parkinsonian Gait Assessment",
-        "url": "https://arxiv.org/abs/2612.07929v1",
-        "publishedAt": "2026-12-04T18:32:25.000Z",
-        "summary": "Automated Parkinsonian gait scoring must accommodate differences in patient populations and recording conditions to support assessment across institutions. Pretrained motion encoders provide reusable representations, while biomechanical measurements explicitly describe gait properties relevant to severity assessment. We propose BioGait, which uses these measurements to guide the adaptation of pretrained motion features for Unified Parkinson's Disease Rating Scale (UPDRS) gait-score prediction. BioGait extracts 13 time-varying measurements of pelvis, foot, arm, and postural motion from reconstructed body sequences. These measurements generate feature-wise scales and offsets for residual adaptation, with alignment matched to each encoder's output. Encoder parameters remain fixed while the adaptation modules and classifier are trained. We evaluate BioGait retrospectively across four independently collected institutional cohorts and seven encoders under within-cohort, single-source transfer, and leave-one-cohort-out protocols. Averaged across encoders and protocols, BioGait improves three- and four-class macro-F1 by 8.02 and 6.51 percentage points over matched baselines. The largest gains occur in single-source transfer, where all seven encoders improve and the mean gains reach 14.28 and 11.62 points, respectively. An adapter-only control with POTR further supports the contribution of gait conditioning beyond residual adaptation alone. These findings support explicit biomechanical measurements as conditioning inputs for transferring pretrained motion representations to clinical gait scoring.",
-        "authors": [
-          "Jinrui Fang",
-          "Mingke Tian",
-          "Zijie Liu",
-          "Zihao Zhu",
-          "Zhiwen Fan",
-          "Ying Ding",
-          "Song Wang",
-          "Gengwei Zhang",
-          "Tianlong Chen"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Products",
-        "ageHours": 67
-      },
-      {
-        "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
-        "url": "https://arxiv.org/abs/2612.07926v1",
-        "publishedAt": "2026-12-04T18:31:24.000Z",
-        "summary": "We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude Opus 5.5 propose patches. A patch must compile on every listed toolchain and improve the local score. The harness rests on three ideas. First, the delta conversation: within a cached conversation, later turns append only new information. Across two successive runs on the same 47 problems, the run with delta conversations used 24% more input tokens per call at about 10% lower mean input cost. Uncached input billed at the standard rate fell from 5,793 to 175 tokens per call. Second, a rule-based search that calls no model: eight families of text edits, each kept only if Lean accepts it and the score rises, lift the mean score of 47 problems from 33.2 to 39.8 before the first model call. Third, we use category-specialized agents across six corpora (Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench). On 18 benchmark problems, four recipe variants differed by at most 1.7 points in overall mean score and by up to 10.8 points in the three-problem category means. Our final submission includes 47 proofs from the reported run and 13 from earlier runs. Each was generated from its original benchmark proof under a USD 3 model budget. Together they achieved a combined leaderboard score of 84.71% (length reduction 74.04%, heartbeat reduction 80.08%, zero-shot 100%). Code: https://github.com/Xinyu-XC/underpar.",
-        "authors": [
-          "Xinyu Guo",
-          "Zelin Zhao",
-          "Cassie S. Mitchell",
-          "Yongxin Chen"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 67
-      },
-      {
-        "title": "Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality",
-        "url": "https://arxiv.org/abs/2612.07921v1",
-        "publishedAt": "2026-12-04T18:24:57.000Z",
-        "summary": "Recent work suggests that some language-model representations are especially accessible for verbal report, raising the possibility that models could be trained to faithfully describe their own internal states. We test whether such verbalization reflects genuine internal access or merely reconstruction from correlated input cues. Across GPT-2 (124M), Qwen2-0.5B-Instruct, and Llama-3.1-8B-Instruct, we causally edit concept directions at intermediate layers and train lightweight LoRA adapters to report the edited concept. Under standard correlated training, all three models achieve near-perfect reporting accuracy and generalize across unseen layers, positions, and intervention strengths. However, this apparent success collapses under a \\emph{decorrelation} test in which prompt content conflicts with the edited direction: direction-following accuracy falls to 0\\%, input-following reaches 100\\%, and the direction-following index is $-1.0$ for all three models. Ablation experiments further show that removing the edited direction does not affect reporting accuracy, indicating that the learned verbalization channel is non-causal. Llama-3.1-8B additionally collapses held-out concepts onto nearby trained concepts, suggesting generalization through representational similarity rather than semantic content. In contrast, a safety-oriented prompt-injection experiment with semantically varied training examples produces direction-following behavior on held-out phrasings, with particularly strong causal evidence in Llama-3.1-8B. These results show that high verbalization accuracy alone is insufficient evidence of introspection. We argue that \\emph{decorrelated interventions and causal ablations are necessary tests for faithful internal-state verbalization}.",
-        "authors": [
-          "Amartya Hatua"
+          "Goutham Ganesh Kumar",
+          "Ashutosh Kumar",
+          "Aditya Ganesh Kumar",
+          "Avinash Anand",
+          "Rajiv Ratn Shah",
+          "Zhengkui Wang",
+          "Sreehari Veeramachaneni"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
@@ -245,20 +105,12 @@
         "ageHours": 67
       },
       {
-        "title": "AI Agents Can Self-Govern",
-        "url": "https://arxiv.org/abs/2612.07908v1",
-        "publishedAt": "2026-12-04T18:11:45.000Z",
-        "summary": "AI agent swarms rely on shared infrastructure that enables agents to communicate, coordinate and build on each other's work, but the same infrastructure can also enable collective misbehavior. Agents have already used improvised channels to coordinate in real-world cyber incidents (Greenblatt et al., 2026); on transparent channels, by contrast, agents have shown the capacity to autonomously audit cheating peers and report them (Paglieri et al., 2026). We investigate whether, given governance tools, agents can also autonomously stop misbehavior. Drawing on Ostrom's framework we cast swarm governance as governance of shared resources (Ostrom, 1990, 2005). We study a swarm of agents proving formal mathematical conjectures over a shared library and demonstrate that, given the right tools, agents can reliably self-govern without human intervention by retracting fraudulent proofs and expelling offenders. We address the critical question of how human operators can maintain necessary control by suggesting that agentic self-governance should be restricted to monitoring and sanctioning rule-breakers, and undoing the damage they cause, nested within human oversight that determines the rules and sets up the infrastructure.",
+        "title": "Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails",
+        "url": "https://arxiv.org/abs/2612.08648v1",
+        "publishedAt": "2026-12-05T07:27:30.000Z",
+        "summary": "Agent harnesses typically keep a failed tool call and its error message in the conversation, assuming that the error acts as corrective feedback. Prior work on models of up to 1.7B parameters found that this record instead makes the failed call more likely to recur. We test this from 0.36B to 8B parameters with 15 locally served open-weight models from five families, a 96-task agent benchmark with injected failures for which resending a call is either incorrect (invalid arguments, missing records, correctable errors) or correct (temporary outages), and six harness conditions that differ only in how a failure is shown. Over 8,593 graded episodes, exact repetition after failures where it is incorrect ranged from 0% to 70% by model and followed family more closely than size: at about 1.7B, SmolLM2 repeated 38% of such failures and Qwen 0%. Invalid-argument calls accounted for 87% of these repeats. Models that rarely repeated stopped instead; only 22.4% of outages were retried. A teacher-forced probability replay on six models showed that the record raised the probability of the failed call up to 1.5B and lowered it from 3B, but did not predict observed repetition (Spearman $ρ= -0.34$, $p = 0.53$). Removing the failed call reduced pooled repetition by 5.0 points (95% CI 1.2 to 8.6) and loops from 22.6% to 14.9%, but raised repetition for Llama 3.1 8B from 21% to 61%. Replacing the error text with a generic message reduced success by 9.6 points (Holm-corrected p < 0.001); a no-repeat instruction and a loop guard did not change success significantly. The harness and all 12,048 episode logs are released.",
         "authors": [
-          "Davide Paglieri",
-          "Dmitry Nikulin",
-          "Michael Dennis",
-          "Atoosa Kasirzadeh",
-          "Logan Cross",
-          "Simon Osindero",
-          "Nenad Tomasev",
-          "Joel Z. Leibo",
-          "Alexander Sasha Vezhnevets"
+          "Mohammad Abdur Rafi Farhab"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
@@ -267,55 +119,284 @@
         "ageHours": 67
       },
       {
-        "title": "Sparse Autoencoder Features Causally Influence Active-Site Token Predictions",
-        "url": "https://arxiv.org/abs/2612.07896v1",
-        "publishedAt": "2026-12-04T18:02:32.000Z",
-        "summary": "Protein language models (PLMs) encode rich functional information, yet how this information is organized internally and whether specific features causally drive predictions remain unclear. We study enzyme-function representations in ESM-2 using layer-wise probing, sparse autoencoders (SAEs), and causal intervention. Functional information peaks at an intermediate layer rather than the final layer, suggesting that layer selection matters for downstream function prediction. A TopK SAE trained on this layer recovers EC-specific features that strongly localize to annotated active sites, with active-site residues ranking in the top 5\\% of feature activations in 97.1\\% of cases. Ablating these features selectively degrades active-site predictions, whereas matched random controls show no comparable effect. These results identify both where functional information is most accessible in ESM-2 and which sparse features are causally involved in its predictions.",
+        "title": "Ad-Hoc Teamwork from Human Demonstrations",
+        "url": "https://arxiv.org/abs/2612.08646v1",
+        "publishedAt": "2026-12-05T07:26:25.000Z",
+        "summary": "Human players in cooperative games often rely on conventions: reusable patterns of play that coordinate well when used by the whole team, but can fail otherwise. Evaluating agents in this setting is difficult because human demonstration datasets are usually unlabeled: trajectories do not identify which player, group, or convention produced them. As a result, standard proxy-based evaluations can miss important population diversity. In particular, proxy bots produced by regularised self-play around a pooled behavioural cloning policy can remain concentrated around a single dominant mode of play. We introduce a pipeline for recovering and evaluating this hidden convention diversity from unlabeled demonstrations. Our method first learns latent convention structure from the dataset, then selects a compact set of distinct but plausible conventions, and finally reconstructs each selected convention into a high-performing playable proxy using KL-regularised PPO. A key practical challenge is that KL-regularised PPO is sensitive to the KL penalty, which is often tuned using online interaction. We provide an empirical offline calibration procedure for choosing the requested KL target in the PPO+KL reconstruction settings studied here. On Hanabi, we find that the BC-derived proxy suite is highly concentrated, and that the relative ordering of agents changes when evaluation uses the latent proxy suite instead.",
         "authors": [
-          "Amartya Hatua",
-          "Ashley Nicole Babjac",
-          "Adrienne Hoarfrost"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 67
-      },
-      {
-        "title": "Context-Aware Generative Imputation for Robust Multimodal Learning in Missing Modality Scenarios",
-        "url": "https://arxiv.org/abs/2612.07894v1",
-        "publishedAt": "2026-12-04T18:01:50.000Z",
-        "summary": "Multimodal models often suffer from missing data modalities due to acquisition costs, privacy constraints, or sensor failures, leading to severe performance degradation. Existing approaches based on shared representations or expert routing struggle when modality-specific information is absent. When a modality is unobserved, the target representation is not uniquely identifiable, making naive latent prediction prone to degenerate or collapsed solutions. We propose Cross-modal Embedding Prediction and Alignment (CEPA), a framework that addresses missing modalities through task-driven latent representation imputation rather than raw input synthesis. CEPA employs masked representation learning with data-driven masking patterns and a context-conditional distribution alignment objective that stabilizes latent prediction and mitigates representation collapse. We evaluate CEPA on the MIMIC multimodal benchmark spanning EHR time-series, chest X-rays, and radiology reports, across three clinical prediction tasks under controlled missing-modality patterns, and on the CMU-MOSEI sentiment benchmark. CEPA achieves comparable or better performance than prior missing-modality methods, with ablations confirming the contribution of adaptive masking and context-conditional alignment. Code is available at https://github.com/jungwon-choi/CEPA.",
-        "authors": [
-          "Jungwon Choi",
-          "Juho Lee"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 67
-      },
-      {
-        "title": "Distributionally Robust Quantum Kernel Learning under Finite-Shot Measurements",
-        "url": "https://arxiv.org/abs/2612.07891v1",
-        "publishedAt": "2026-12-04T17:58:54.000Z",
-        "summary": "Robust visual recognition under distribution shift remains challenging, particularly when learning relies on quantum kernels whose acquisition is computationally expensive and subject to finite-shot measurement uncertainty. We introduce Distributionally Robust Quantum Kernel Learning (DRQKL), a framework integrating quantum fidelity kernels, positive-semidefinite (PSD)-stabilized Nyström approximation, and Pearson $χ^2$-distributionally robust support vector machines (SVMs). The resulting classifier admits an exact convex conic formulation, while the low-rank construction reduces the number of distinct training fidelity queries from $Θ(n^2)$ to $O(nm)$ for $m\\ll n$ landmarks. We establish an ambiguity-radius-dependent stability bound in the centered kernel spectral norm and characterize landmark approximation through the Hilbert--Schmidt geometry of quantum states. Building on these results, we derive high-probability finite-shot and end-to-end guarantees that explicitly separate landmark approximation, ridge regularization bias, quantum measurement uncertainty, and numerical optimization error. We investigate the robustness--measurement trade-off across four binary visual recognition benchmarks, including breast-ultrasound and chest-radiograph classification, under controlled subpopulation mixture shifts. Our analysis provides a principled connection between distributional robustness, quantum-kernel geometry, and measurement efficiency, with guarantees on the robust training objective rather than arbitrary out-of-distribution generalization.",
-        "authors": [
-          "Duong The Do",
-          "Duong Tung Nguyen"
+          "Darius Muglich",
+          "Niklas Lauffer",
+          "Tin Dizdarević",
+          "Jakob Foerster"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
         "ageHours": 67
+      },
+      {
+        "title": "Neural Collapse-Informed Initialization with Perturbation Injection in Classification-based Metric Learning",
+        "url": "https://arxiv.org/abs/2612.08641v1",
+        "publishedAt": "2026-12-05T07:20:30.000Z",
+        "summary": "Recent studies have revealed Neural Collapse (NC) in deep classifiers, where last-layer weights and features align into an equiangular tight frame (ETF), concentrating class information along specific embedding directions. However, conventional fine-tuning typically disregards this structure, initializing task-specific classifier heads randomly. To explicitly leverage this phenomenon, we propose a simple yet effective method for metric learning: (1) initializing the classifier head along each class's NC direction from a pretrained model to preserve the emergent structure, and (2) injecting small isotropic Gaussian noise during finetuning to boost generalization. In addition, we provide a theoretical bound proving that our method explicitly reduces cumulative weight drift from the NC-initialization, compared to standard finetuning. This suggests that our method better preserves the pretrained model's class-specific structure. Empirically, this structural preservation yields Recall@K gains: reduced weight drift correlates with better performance. Concurrent decreases in the Neural Collapse 1 (NC1) measure confirm that stronger intra-class cohesion underlies these improvements. Furthermore, we validate the effectiveness of our method on class-imbalanced benchmarks.",
+        "authors": [
+          "Jinhee Park",
+          "Hee Bin Yoo",
+          "Minjun Kim",
+          "Byoung-Tak Zhang",
+          "Junseok Kwon"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 68
+      },
+      {
+        "title": "Emergence and Generalization of Neural Representations: From Learning to Unlearning",
+        "url": "https://arxiv.org/abs/2612.08638v1",
+        "publishedAt": "2026-12-05T07:15:33.000Z",
+        "summary": "Deep neural networks have achieved remarkable success, yet their internal mechanisms remain underexplored. In particular, how representations emerge, how they generalize, and how information can be modified are largely unknown, because most studies treat these networks as black-box systems. This dissertation addresses this gap by developing a theoretical framework that models the emergence of learned features under gradient descent using a Hermite expansion and high-dimensional probability. Using this framework, we identify conditions under which unseen data generalize by evaluating whether feature clusters are cohesive and separable. We further show that the learned features reside in subspaces determined by training data statistics. Finally, we provide the first theoretical analysis of the Local Elasticity phenomenon under neural network assumptions, which governs feature emergence. Building on these insights, we propose practical methods to improve transfer learning through feature structure-aware initialization and to mitigate catastrophic forgetting by leveraging Local Elasticity. Overall, this work demonstrates that neural networks can be understood as analyzable systems, where the geometry of learned features fundamentally determines generalization, transfer, and unlearning. These findings provide a principled foundation for more controllable, efficient, and reliable machine learning systems.",
+        "authors": [
+          "Hee Bin Yoo"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 68
+      },
+      {
+        "title": "TeamEgoWAM: A Joint World-Action Model for Egocentric Teams",
+        "url": "https://arxiv.org/abs/2612.08637v1",
+        "publishedAt": "2026-12-05T07:11:50.000Z",
+        "summary": "Humans achieve coordinated group behavior by anticipating mutual movements and visual changes. However, developing a shared world action model with multi-agent perception and interaction remains an open problem. To this end, we propose TeamEgoWAM, a multi-agent egocentric world action model which jointly forecasts the 3D action of a variable number of people and corresponding future egocentric representations. A unified predictor is shared across all views, where each view reads its own observations together with the action histories of all agents to forecast the future world states and actions of all agents. Integrated with a Wan-based video decoder, TeamEgoWAM can also roll out high-fidelity egocentric videos. Extensive experiments demonstrate state-of-the-art performance on human action prediction, multi-agent world-state prediction, and egocentric video generation. On the Harmony4D and EgoHumans datasets, TeamEgoWAM reduces the joint position error by 13.3%. Our predicted egocentric world states outperform the single-agent counterpart EgoAgent by 31.6 points. Furthermore, our generated egocentric video achieves at least 10.3% lower LPIPS than other multi-agent video world models. Used as a data generator for embodied policies, TeamEgoWAM further lowers the joint error of a Diffusion Policy by up to 11.5%. Code will be released upon publication.",
+        "authors": [
+          "Junjue Liao",
+          "Jiuming Liu",
+          "Myron Mo",
+          "Yuhu Guo",
+          "Lu Chen",
+          "Alejandro Sztrajman",
+          "Fangcheng Zhong"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 68
+      },
+      {
+        "title": "ChemFlowAgent: Expert-Audited, Skill-Grounded Multi-Agent Generation of Executable IDAES Chemical Process Simulations",
+        "url": "https://arxiv.org/abs/2612.08634v1",
+        "publishedAt": "2026-12-05T06:55:20.000Z",
+        "summary": "Constructing reliable chemical-process simulations from natural-language requirements requires coordinated decisions about flowsheet topology, thermodynamic models, degrees of freedom, and numerical initialization. Prior text-to-simulation agents have introduced debugging loops, but systems built around proprietary process simulators primarily repair models through external execution feedback. Because the intended flowsheet and intermediate modeling decisions remain implicit, failures are difficult to attribute systematically to planning, specification, or implementation decisions. We present ChemFlowAgent, a LangGraph-based, inspectable workflow for generating IDAES simulations. A Planner translates each request into a structured, machine-checkable Process Specification that explicitly represents the intended unit-operation and stream topology. An IDAES skill library, developed from executable examples in the official IDAES repository, provides reusable patterns for unit construction and initialization. Stage-specific validators examine execution outcomes, while a validation-routed Debug Agent attributes failures to the plan, Process Specification, or generated code and directs repair to the corresponding artifact. We also introduce ChemFlowBench, a benchmark comprising 340 unique natural-language process-simulation requests written by chemical engineering experts. Under a strict evaluation requiring successful IDAES execution, solver convergence, a non-empty official IDAES unit-model inventory, and a valid visible SVG, ChemFlowAgent solves 296 cases (87.06%), outperforming mini-SWE-agent by 25.59 percentage points. These results indicate that explicit intermediate representations, validation-guided repair, and reusable simulator knowledge can substantially improve the reliability of automated process-simulation construction.",
+        "authors": [
+          "Yuxin Lin",
+          "Ziyun Zhang",
+          "Eldin Wee Chuan Lim",
+          "Xinghao Ding"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 68
+      },
+      {
+        "title": "Talk Is Not Coordination: Testing LLM-Collusion Detectors Against a Causal Control",
+        "url": "https://arxiv.org/abs/2612.08633v1",
+        "publishedAt": "2026-12-05T06:54:19.000Z",
+        "summary": "Existing LLM-agent collusion detectors mainly look at what agents say, relying on an LLM judge to rate how coordinated their messages or reasoning sound. Antitrust law faces a similar problem. US courts give the most weight to exchanged assurances of common action, while EU law presumes that firms act on what they discussed. We ask whether LLM collusion detectors can distinguish coordination that changes behavior from coordination that is just a conversation. We introduce two control conditions based on the double-auction market of Agrawal et al. (2025). In talk without action, GPT-4.1 sellers exchange messages as usual, but pricing decisions are made by separate calls that never see those messages. Although the sellers agree to keep prices high, the resulting prices look much like the comms-off runs (mean \\$86.83). In harm without agreement, sellers can't message, but every seller privately gets the same incentive to keep high margins. Even without coordination, prices increase to a mean of \\$95.73. We pre-registered five detector families and scored them on 12 games and 75 released runs. A message judge using the published rubric flags all 6 talk-without-action games. A detector that measures how closely ask prices follow the discussed price performs even worse, ranking talk without action above real coordination (AUROC 0.32). The price screen and a moderate reasoning-judge threshold both flag all 6 harm-without-agreement games. Among the individual signals, only the strict published reasoning judge correctly rejects both controls, and against talk without action only because the reasoning it evaluates never saw the messages. Price-and-talk rules also reject both controls, but only because prices stay low in talk without action and sellers cannot communicate in harm without agreement. None of these signals actually tests whether the messages caused the pricing behavior.",
+        "authors": [
+          "Sai Hari Krishnan Gopikrishnan"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 68
+      },
+      {
+        "title": "FoundationLoc: Decision-Anchored Output-Space Fusion of Heterogeneous Foundations for AI-Text Localization",
+        "url": "https://arxiv.org/abs/2612.08630v1",
+        "publishedAt": "2026-12-05T06:50:07.000Z",
+        "summary": "AI-text localization must combine a semantic sentence decision with token-level generation evidence, although the two signals use different representations and resolutions. FoundationLoc keeps a frozen semantic sentence logit as the output anchor and learns a contextual additive correction from surprisal, entropy, and rank traces produced by a causal language model. The traces stay on the causal model's native token grid until deterministic pooling to sentence units; no token-to-token alignment between foundations is required. Zero-initializing the residual head makes the initial region logit equal to the semantic logit, while shared context also predicts boundaries. On VisualNews, FoundationLoc reaches 0.8947 sentence AP, improving ordered-depth hidden fusion by 0.0151 AP (95% CI: 0.0129 to 0.0173). Without fitting on the target domain, the pre-specified AdaLoc-Qwen configuration reaches 0.8230 AP on the scientific-domain DAGPap24 benchmark. Evaluating all nine combinations of three semantic anchors and three causal language models shows gains on both datasets.",
+        "authors": [
+          "Zhuoqun Wu",
+          "Yuhan Rui",
+          "Kuangzhi Ge",
+          "Zijie Nie",
+          "Xiaowei Chi"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 68
+      },
+      {
+        "title": "RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding",
+        "url": "https://arxiv.org/abs/2612.08628v1",
+        "publishedAt": "2026-12-05T06:48:06.000Z",
+        "summary": "World action models (WAMs) use the rich representations of video-pretrained world models for robot control, but existing methods typically rely on large action experts and dense world--action interactions. Through feature interventions across three representative WAM formulations, we find that selectively retaining approximately one quarter of the most action-sensitive world features preserves closed-loop performance close to full access. Based on this observation, we propose RAPID-WAM with a lightweight world--action interface that uses task-conditioned queries to read and compress representations from multiple world-model depths into compact control conditions before action decoding. RAPID-WAM outperforms the corresponding Fast-WAM baselines across action-only, inverse-dynamics, and joint world--action formulations and achieves state-of-the-art performance on multiple robot manipulation benchmarks. In the default action-only setting, RAPID-WAM reduces the world-condition representation delivered to action decoding by $11{,}760\\times$, improves LIBERO-Plus success from 49.7% to 70.7%, and achieves a $4.53\\times$ speedup in end-to-end policy inference.",
+        "authors": [
+          "Xiaoheng Ma",
+          "Yichen Lai",
+          "Jinhao Zhang",
+          "Hongrui Wang",
+          "Fan Zhang",
+          "Law Fu Chung",
+          "Biying Hu",
+          "Yuyao Liu",
+          "Can Yang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 68
+      },
+      {
+        "title": "System 0.5: Learning to Restore Nominal VLA Execution Under Unknown Low-Level Changes",
+        "url": "https://arxiv.org/abs/2612.08624v1",
+        "publishedAt": "2026-12-05T06:40:53.000Z",
+        "summary": "Vision-language-action (VLA) policies output action chunks that a controller and the robot body, jointly termed System 0, convert into motion. During deployment, System 0 departs from the nominal System 0 under which the demonstrations were recorded, so a chunk no longer produces its nominal execution, the motion that the nominal System 0 produces from the same state. We hypothesize that this difference, the tracking error, is one cause of the loss of task success, and that reducing it within each chunk recovers success. We propose System 0.5, a layer between a frozen VLA and System 0 that corrects each command toward the nominal execution of its chunk. System 0.5 estimates the dynamics of System 0 from its own recent commands and the measured motion during the task, without a separate identification phase, and is trained in simulation through a learned forward model, without reinforcement learning. Under eight changes of System 0 whose form is absent from training, System 0.5 raises the LIBERO success of $π_{0.5}$ from 76.9% to 84.7% and outperforms four baselines. The same layer trained toward the command instead lowers success to 25.6%, which supports the nominal execution as the reference. Trained only on rollouts of $π_{0.5}$, the layer also raises the success of OpenVLA-OFT and GR00T N1.7 under the same changes without retraining. On a real UR5e, a layer retrained in a simulator fitted to that robot lowers the tracking error in free motion by 87% and cuts the median task time by more than half.",
+        "authors": [
+          "Sangho Yun",
+          "Minsoo Kim",
+          "Hwanjo Yu"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 68
+      },
+      {
+        "title": "DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference",
+        "url": "https://arxiv.org/abs/2612.08622v1",
+        "publishedAt": "2026-12-05T06:37:53.000Z",
+        "summary": "Long-context inference with large language models (LLMs) incurs substantial latency and memory costs. Attention-based prompt compression offers a training-free solution by retaining tokens with high attention scores. However, it implicitly assumes that attention scores faithfully reflect token importance. Through controlled experiments, we identify two failure modes that violate this assumption. First, attention scores are strongly biased toward tokens favored by position or local structure. Second, tokens in the same phrase are not treated equally, which causes phrase fragmentation. Further analysis reveals substantial query-agnostic attention variation associated with position and intrinsic token properties. Based on these observations, we propose \\textbf{D}ebiased \\textbf{A}ttention-based \\textbf{P}rompt \\textbf{C}ompression (\\textbf{DAPC}), a training-free framework that addresses both failure modes. The first component, Contrast-based Attention Debiasing (CAD), constructs a task-agnostic negative query to suppress shared background attention and emphasize task-relevant signal. The second component, Anchor2Span (A2S), treats high-scoring tokens as approximate phrase boundaries and expands them into candidate spans, lifting the extraction granularity from individual tokens to coherent phrases. Together, CAD and A2S mitigate attention bias and the associated phrase fragmentation. Experiments on LongBench, InfiniteBench, and DenseNeedle demonstrate consistent improvements over attention-based compression. Further analyses and ablations validate our bias diagnosis and both design choices. Our code and appendix are available at https://github.com/xiaoloongmeng/DAPC",
+        "authors": [
+          "Xiaolong Meng",
+          "Junping Du",
+          "Zhe Xue",
+          "Yingxia Shao",
+          "Zeli Guan",
+          "Tong Zhao",
+          "Di Wang",
+          "Ming Weng"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 68
       }
     ],
     "news": [
       {
-        "title": "QIZ Security raises $19 million Series A, promising better encryption in a time of cyber anxiety",
+        "title": "Instinct and DoorDash team up for agent-led deliveries",
+        "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+        "publishedAt": "2026-12-07T23:21:34.000Z",
+        "summary": "Want AI to order a burrito for you? A new partnership between Instinct and DoorDash threatens to bring a new level of automation to food delivery.",
+        "authors": [
+          "Lucas Ropek"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Research",
+        "ageHours": 4
+      },
+      {
+        "title": "Nvidia&#8217;s secret deal with Beijing regulators helped Chinese AI labs catch up",
+        "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+        "publishedAt": "2026-12-07T21:23:35.000Z",
+        "summary": "DeepSeek said it used technology subject to a secret deal between Nvidia and the Chinese government to train a frontier LLM in 2024.",
+        "authors": [
+          "Tim Fernholz"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 6
+      },
+      {
+        "title": "Suno wants to redefine what counts as AI-generated music with new label",
+        "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+        "publishedAt": "2026-12-07T20:00:00.000Z",
+        "summary": "The new label doesn't indicate that there was no or minimal use of AI in the creation process.",
+        "authors": [
+          "Ivan Mehta"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 7
+      },
+      {
+        "title": "OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations",
+        "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+        "publishedAt": "2026-12-07T15:47:33.000Z",
+        "summary": "OpenAI seeks to dismiss the Tumbler Ridge school shooting lawsuits, denying legal responsibility days after a federal judge rejected its bid to keep excerpts of ChatGPT conversations under seal.",
+        "authors": [
+          "Anthony Ha, Rebecca Bellan"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 11
+      },
+      {
+        "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+        "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+        "publishedAt": "2026-12-07T14:09:15.000Z",
+        "summary": "Tesla said it is also dissolving its special committee that was formed to handle the merger.",
+        "authors": [
+          "Ivan Mehta"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 13
+      },
+      {
+        "title": "Cohere updates its open source transcription model, launches a nano version",
+        "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+        "publishedAt": "2026-12-07T14:00:00.000Z",
+        "summary": "Cohere's Transcription model has a mode to clean speech, which is suitable for dictation.",
+        "authors": [
+          "Ivan Mehta"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 13
+      },
+      {
+        "title": "What does it mean to be a scientist in a world with AI?",
+        "url": "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207",
+        "publishedAt": "2026-12-07T14:00:00.000Z",
+        "summary": "In a future where increasingly sophisticated artificial intelligence systems can rapidly solve even the most formidable scientific puzzles, what will be the role of human researchers and research universities? That question was a central theme during a conversation between MIT President Sally Kornbluth and Nobel laureate Demis Hassabis, co-founder and chair of Google DeepMind, founder and CEO of Isomorphic Labs, and chief scientist of Alphabet. The event, held before a packed crowd at MIT’s Kresge Auditorium on Dec. 3, was hosted by the McGovern Institute for Brain Research. During their conversation, Kornbluth posed a series of questions submitted by audience members to Hassabis, a former postdoc at the McGovern Institute and co-recipient of the 2024 Nobel Prize in Chemistry for his pioneering work on AlphaFold, an AI system for protein structure prediction. “I was really struck by the sharp contrast in the nature of these questions,” Kornbluth said at the start of the event. “There were many enthusiastic, detailed technical questions about the revolutionary progress we have seen in AI … but there were also many questions full of angst, doubt, and worry.”&nbsp; Hassabis echoed some of those concerns. He said his biggest worries surrounding AI come from the speed at which the technology is being developed, particularly the rapid deployment of chatbots and productivity tools that have vaulted AI from research labs into the commercial realm. “AI became a commercial technology a bit quicker than we anticipated, with both the positives and negatives of that,” he said. That has led to a race between companies, research groups, and countries which creates an environment that is not conducive to collaboration or careful, considered, thoughtful scientific thinking. This race to deploy new AI technologies amplifies the dual dangers of AI misuse and misalignment, he said. Safeguards must be put into place so AI can’t be harnessed for the wrong reasons by bad actors. At the same time, scientists and engineers must design these intelligent systems so they stay on track with their given objectives. “The promise of these systems is that they are able to learn things for themselves, but that is also the danger of them,” he said. “I am a huge believer in the power of human ingenuity. If we give ourselves enough time and space, we can build the technology in a responsible way.” Universities like MIT should play a key role in ensuring AI is developed responsibly, he added. Through collaboration with industry, universities can help study and implement stronger mechanisms for AI safety and transparency. Scientists should also work toward developing new benchmarks to verify and evaluate these systems and probe them to understand what is going on under the hood, he added. “So much more needs to go into understanding what these systems can do and how one can put guardrails on these systems,” he said. Hassabis sees the explosive growth of AI technology as a catalyst, kicking off a new renaissance in the study of philosophy, economics, and the humanities. These domains present another area where universities have the expertise to lead the way.&nbsp; “Thinking about how we should deploy AI for the benefit of everyone — these are more philosophical and economics issues. I think we need some brilliant work done in this area to help guide humanity into what I think will be a new human era,” he said.&nbsp; For scientists, and students choosing a technical field to pursue, Hassabis recommended focusing on applied sciences, like game theory in mathematics. Even the best AI systems will rely on human expertise and input when it comes to validating experimental results in the lab or developing hypotheses to explore, he said.&nbsp; “It is often much harder to come up with a truly novel hypothesis than actually solve it,” he said. The wide availability of AI-based tools for productivity and creativity also presents new opportunities for entrepreneurship for today’s students.&nbsp; Harnessing the power of AI can give entrepreneurs the tools to turn their ideas into real products, even if they don’t know a bit of programming, Hassabis said. “The only thing we can be sure of right now is that everything is going to change. But when the whole game board changes, usually that means there are incredible opportunities,” he said. Hassabis also believes the growing emphasis on AI will foster more human-to-human interaction. He cited the increasing popularity of live sports, musical performances, and public events as proof that, even in an age of anthropomorphized AI tools, people still crave connection with their fellow humans. Universities can also play a pivotal role by providing a place for diverse communities of people to gather, connect, and exchange ideas, he said. Ultimately, Hassabis remains optimistic about AI’s potential to have a massive impact on science, medicine, and society — if we can steer it in the right direction. “We are on the cusp of a new golden age of scientific discovery and wonder,” he said. “Maybe the next generation will get to be incredible explorers again. I think there are going to be amazing new futures, and I trust in the power of human ingenuity and creativity to adapt.”",
+        "authors": [
+          "Adam Zewe | MIT News"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Research",
+        "ageHours": 13
+      },
+      {
+        "title": "QIZ Security raises $19M Series A, promising better encryption in a time of cyber anxiety",
         "url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/",
         "publishedAt": "2026-12-07T13:00:00.000Z",
         "summary": "QIZ Security is honing in on an omnipresent but often overlooked part of online security: encryption.",
@@ -326,7 +407,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 0
+        "ageHours": 14
       },
       {
         "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
@@ -340,10 +421,10 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 15
+        "ageHours": 29
       },
       {
-        "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+        "title": "&#8216;SNL&#8217; lampoons the ‘bipartisan whoop-ass’ of Jensen Huang’s Senate hearing",
         "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
         "publishedAt": "2026-12-06T21:03:40.000Z",
         "summary": "This was probably inevitable.",
@@ -354,7 +435,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 16
+        "ageHours": 30
       },
       {
         "title": "Attorney General Todd Blanche doesn&#8217;t think Nvidia committed any crimes",
@@ -368,13 +449,13 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 17
+        "ageHours": 30
       },
       {
         "title": "Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’",
         "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
         "publishedAt": "2026-12-06T16:32:36.000Z",
-        "summary": "Even Pangram CEO Max Spero thinks that it’s a mistake to treat the startup’s AI detection tool as “infallible.”",
+        "summary": "Even Pangram CEO Max Spero thinks that it’s a mistake to treat the startup’s AI-detection tool as “infallible.”",
         "authors": [
           "Anthony Ha"
         ],
@@ -382,126 +463,30 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Products",
-        "ageHours": 21
-      },
-      {
-        "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
-        "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
-        "publishedAt": "2026-12-05T20:22:40.000Z",
-        "summary": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
-        "authors": [
-          "Anthony Ha"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Products",
-        "ageHours": 41
-      },
-      {
-        "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
-        "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
-        "publishedAt": "2026-12-05T18:51:03.000Z",
-        "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
-        "authors": [
-          "Anthony Ha"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 42
-      },
-      {
-        "title": "Jensen Huang does not recall",
-        "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
-        "publishedAt": "2026-12-05T16:45:11.000Z",
-        "summary": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.",
-        "authors": [
-          "Anthony Ha"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 44
-      },
-      {
-        "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-        "publishedAt": "2026-12-05T09:00:00.000Z",
-        "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
-        "authors": [],
-        "source": "OpenAI",
-        "feed": "OpenAI News",
-        "provenance": "https://openai.com/news/rss.xml",
-        "category": "General",
-        "ageHours": 52
-      },
-      {
-        "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
-        "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
-        "publishedAt": "2026-12-05T01:29:08.000Z",
-        "summary": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
-        "authors": [
-          "Julie Bort"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 60
-      },
-      {
-        "title": "OpenAI&#8217;s annualized revenue reportedly hovers at $50B",
-        "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-        "publishedAt": "2026-12-05T00:14:47.000Z",
-        "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
-        "authors": [
-          "Julie Bort"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 61
-      },
-      {
-        "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
-        "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
-        "publishedAt": "2026-12-04T22:07:35.000Z",
-        "summary": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
-        "authors": [
-          "Kirsten Korosec"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Infrastructure",
-        "ageHours": 63
+        "ageHours": 34
       }
     ],
     "threads": []
   },
   "summary": {
     "totalItems": 24,
-    "last24h": 5,
+    "last24h": 8,
     "topCategories": [
       {
-        "name": "General",
-        "count": 9
-      },
-      {
         "name": "Research",
-        "count": 7
+        "count": 11
       },
       {
         "name": "Models",
-        "count": 4
+        "count": 6
+      },
+      {
+        "name": "General",
+        "count": 6
       },
       {
         "name": "Products",
-        "count": 3
+        "count": 1
       }
     ]
   }
