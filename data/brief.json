@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:41:16.917Z",
+  "generatedAt": "2026-12-09T12:40:15.972Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,217 +85,212 @@
   "sections": {
     "research": [
       {
-        "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
-        "url": "https://arxiv.org/abs/2612.11716v1",
-        "publishedAt": "2026-12-07T18:59:56.000Z",
-        "summary": "Speech-driven 3D facial animation is a one-to-many problem. Speech largely determines the lip motion, whereas upper-face expressions and head pose vary freely. Deterministic methods cannot model this one-to-many mapping. Generative methods can, but they trade lip accuracy against sample diversity, and latency against animation quality. We propose EVATalk, which builds on the Empirical Variational Autoencoder (EVA) and samples continuous motion latents autoregressively from a learned, audio-conditioned prior. We find that a subset of our latents is largely specific to head, upper-face, or lip motion. Sampling these groups at their own temperatures, which we call latent-informed sampling, increases diversity without compromising lip accuracy. Experiments show that EVATalk reduces lip vertex error by 20% over DiffPoseTalk at similar diversity, and by 4% over ARTalk while generating 1.8$\\times$ the expression diversity and 2.7$\\times$ the head-pose diversity. Our streaming variant, EVATalk-RT, reduces latency 12$\\times$ relative to ARTalk at the cost of 5% higher lip vertex error.",
+        "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+        "url": "https://arxiv.org/abs/2612.13684v1",
+        "publishedAt": "2026-12-08T18:56:50.000Z",
+        "summary": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections. EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time. Across Full-Duplex-Bench v1.0, v1.5, and v3, $τ$-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use. We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI. The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io",
         "authors": [
-          "Ananta R. Bhattarai",
-          "Helge Rhodin",
-          "Vladislav Golyanik",
-          "Kaede Shiohara"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 30
-      },
-      {
-        "title": "PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction",
-        "url": "https://arxiv.org/abs/2612.11717v1",
-        "publishedAt": "2026-12-07T18:59:56.000Z",
-        "summary": "On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward methods rapidly reconstruct scenes by predicting Gaussian representations aligned with individual input observations, such as views or timesteps. This observation-wise discrete prediction prevents them from directly consolidating multi-view and temporal observations into a shared continuous, compact 4D representation, resulting in temporal flickering and redundant Gaussian primitives. Conversely, optimization-based methods achieve spatiotemporal consistency and compactness, but their costly per-scene optimization limits low-latency applications. To bridge this gap, we introduce PointSplatV2, a query-based feed-forward framework for reconstructing 4D Gaussians. Given multi-view temporal observations, PointSplatV2 first uses a multi-view image encoder to construct a latent field from the input frames. It then builds key-spatiotemporal queries that sparsely yet completely cover the spatial projection of the 4D scene at a key timestep. Each query then aggregates features from this latent field via cross-attention and directly decodes a 4D Gaussian representation. This simple yet effective formulation gathers temporal observations onto shared queries to avoid dense per-frame discrete prediction, and lets the continuous representation render stably across time. To extend this formulation to longer sequences, we introduce the Boundary-Aware Sequential Training (BAST) strategy, which enforces temporal coherence at sequence interfaces. Experiments show that PointSplatV2 outperforms the evaluated feed-forward 4D baseline in quality and compactness at low latency.",
-        "authors": [
-          "Yujie Guo",
-          "Lingteng Qiu",
-          "Yihui Yang",
-          "Yudong Jin",
-          "Rui Peng",
-          "Zilong Dong",
-          "Xiaowei Zhou"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Products",
-        "ageHours": 30
-      },
-      {
-        "title": "Action Decision Models for Computer Use",
-        "url": "https://arxiv.org/abs/2612.11711v1",
-        "publishedAt": "2026-12-07T18:59:22.000Z",
-        "summary": "Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement. A teacher uses privileged lookahead to compare short continuations of competing actions; a student learns these preferences from the current observation and interaction history alone. Across three web benchmarks, ADM-based decisions improve mean task success by over $5\\%$ with local browsers and $7.2%\\%$ under stealth browsers, including about $10%\\%$ on WebVoyager. Qwen3.5-9B SFT with ADM reaches $60.1%\\%$ success on OSWorld-Verified. A compact 4M-parameter head matches the 4B decoder's web success with about $40%\\%$ fewer system FLOPs. Reusing the preferences for actor learning improves success by $5.7%\\%$ through offline preference training and by up to $8\\%$ over outcome-only baselines in online RL on Online-Mind2Web.",
-        "authors": [
-          "Zixian Ma",
-          "Piotr Teterwak",
-          "David An",
-          "Jiayuan Yan",
-          "Qijia He",
-          "Xunmei Liu",
-          "Arijit Ray",
-          "Shaoxuan Li",
-          "Linxin Song",
-          "Bryan A. Plummer",
-          "Kate Saenko",
-          "Zihan Wang",
-          "Jason Ren",
-          "Ranjay Krishna"
+          "Jiaqi Li",
+          "Yutong Bian",
+          "Yanglin Zhang",
+          "Zihao Wang",
+          "Wancheng Niu",
+          "Luoyuan Zhang",
+          "Junjie Ma",
+          "Yingda Shen",
+          "Yuxiang Wang",
+          "Zhizheng Wu"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 30
+        "ageHours": 18
       },
       {
-        "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
-        "url": "https://arxiv.org/abs/2612.11710v1",
-        "publishedAt": "2026-12-07T18:59:22.000Z",
-        "summary": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically evaluating test-time strategies including sampler-depth scaling, breadth-oriented parallel sampling, step-by-step construction, iterative refinement, and hybrid breadth-depth policies for compositional text-to-image generation. Our results show that the preferred strategy depends on prompt complexity and cost assumptions: parallel sampling remains competitive for simpler prompts and high-throughput settings, while iterative refinement becomes increasingly useful as prompts require more object, spatial, numeric, and relational bindings. Surprisingly, step-by-step generation does not consistently inherit the benefits of step-by-step reasoning in language models, since early visual decisions about field of view, layout, scale, and resolution can constrain later edits. Across fixed budgets, our proposed hybrid policies often provide the strongest accuracy-cost tradeoff through combinations of exploration, construction, and refinement. With only an 8-step Qwen-Image-2.1-Turbo and Inkling 2 Mini, our best hybrid policy beats GPT-Image-2.6 (flare) in prompt adherence on GenEval2 and T2I-CoReBench, and matches Nano Banana 2 and Pro on the latter, at lower cost per prompt. Finally, we show that refinement-based scaling is bottlenecked by verifier and editor reliability, and that adaptive routing can recover much of the benefit of fixed hybrid policies at lower average cost in a proof-of-concept study on Qwen-Image. Together, our findings provide practical guidance for scaling test-time compute in visual generative models.",
+        "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+        "url": "https://arxiv.org/abs/2612.13678v1",
+        "publishedAt": "2026-12-08T18:55:21.000Z",
+        "summary": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at https://program2video.github.io/",
         "authors": [
-          "Shantanu Jaiswal",
-          "Mihir Prabhudesai",
-          "Nikash Bhardwaj",
-          "Zheyang Qin",
-          "Amir Zadeh",
-          "Chuan Li",
-          "Katerina Fragkiadaki",
-          "Deepak Pathak"
+          "Niladri Shekhar Dutt",
+          "Hyeonho Jeong",
+          "Niloy J. Mitra",
+          "Jakub Fiser"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 30
+        "ageHours": 18
       },
       {
-        "title": "Data-Aware Inductive Miner (Extended Version)",
-        "url": "https://arxiv.org/abs/2612.11704v1",
-        "publishedAt": "2026-12-07T18:58:19.000Z",
-        "summary": "Modeling and analyzing data-dependent dynamic systems is a fundamental problem in AI, with applications spanning planning, verification, business process management, and process mining. A central task in this setting is process discovery, which aims at automatically synthesizing symbolic process models from execution traces. Algorithms used in practice reconstruct control flow accurately but either ignore the data or fit data conditions to a control-flow structure fixed beforehand, so the data never influences which structure is discovered. We extend the Inductive Miner to discover Data Petri Nets (DPNs) from event logs that record data. We introduce data-aware process trees, which add two kinds of guards to process trees: execution guards, describing how each activity computes the values it writes from the values it reads, and control-flow guards, stating when each branch of a choice or loop is taken. The Data-Aware Inductive Miner (DAIM) requires every branch of a choice or loop cut to have a synthesized guard over the recorded data that clears an accuracy threshold, so the data can reject a decomposition that the activity ordering supports. A portfolio of SMT-based syntax-guided synthesis and decision-tree learning synthesizes the guards from examples, and DAIM records each guard's accuracy on the log. On three real-world logs, the best DAIM configuration per log matches or exceeds the fitness of expert-built DPNs, and its guards reduce decision ambiguity by 20% on average. On a log of road traffic fines, DAIM rejects a choice that would let cases bypass the penalty decision, so its guard on adding a penalty applies to every case, whereas fitting guards after discovery keeps the choice and lets cases bypass the guard.",
+        "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+        "url": "https://arxiv.org/abs/2612.13675v1",
+        "publishedAt": "2026-12-08T18:54:25.000Z",
+        "summary": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon task. We propose OSCP (Ordered State-Change Prediction), an auxiliary prediction method for RL of foundation model agents. In each policy update iteration, OSCP reuses the rollouts collected by the current policy, extracts task-relevant state changes from successful trajectories, and orders them in time to form auxiliary prediction targets. At multiple interaction steps, the interaction history and a prediction instruction form an auxiliary query, and the ordered state changes from that step until successful task termination serve as its target. The shared policy model learns to predict these targets with an autoregressive cross-entropy loss that is optimized jointly with the RL objective, so action learning also receives supervision from multi-step state evolution. With Qwen2.5-7B-Instruct, OSCP reaches average task success rates of 84.6% on ALFWorld and 73.9% on WebShop, outperforming GRPO by 9.5 and 5.8 percentage points and PaW by 6.5 and 3.4 percentage points, respectively. On ScienceWorld, it needs 40.6% fewer collected rollouts than GRPO to reach a 40% training success rate. OSCP requires no additional environment interaction or separate world model, and it adds no inference-time cost.",
         "authors": [
-          "Margarida Ferreira",
-          "Inês Lynce",
-          "Ruben Martins",
-          "Alessandro Gianola"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 30
-      },
-      {
-        "title": "Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",
-        "url": "https://arxiv.org/abs/2612.11691v1",
-        "publishedAt": "2026-12-07T18:54:29.000Z",
-        "summary": "When one model learns from another, what crosses between them? Correct answers cannot say, because an imported answer looks like one the student already knew. A teacher's mistakes can: each is a tracer with a known owner. We follow teachers' natural mistakes through three routes of post-training (distilling the teacher's reasoning, fine-tuning on the student's own samples that reach the teacher's answers, and reinforcement learning rewarded by those answers) and test each mistake on new versions of its training problem, against a randomized twin whose label is correct. One quantity organizes the results: the probability $p$ with which the student already gives a label. We prove that imitation pulls a label with weight $1-p$, hardest where the student never gives it, while every learner that selects among the student's own samples pulls with a weight that vanishes at $p=0$. Distillation therefore imports mistakes the student never made. Selection cannot import. It entrenches the mistakes a student shares with its teacher, by blocking the correction the rest of the data would deliver, while accuracy holds or rises. Auditing the labels a student partly agrees with removes 79% of the extra wrong labels it keeps on training problems, against 21% for auditing where it disagrees, and cuts +5.0 points more on new problems under RL. Across GSM8K, MATH and code, distillation imports without a sample, while selection acts only on what the student samples.",
-        "authors": [
-          "Liang Yue",
-          "Lekai Chen",
-          "Alvaro Velasquez",
-          "Eric A. Vance",
-          "Ashutosh Trivedi"
+          "Yaoyin Zhang",
+          "Chongjun Tu",
+          "Zhibo Wang",
+          "Wei Cheng",
+          "Shuang Li",
+          "Difan Zou",
+          "Gang Yu"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 30
+        "ageHours": 18
       },
       {
-        "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
-        "url": "https://arxiv.org/abs/2612.11688v1",
-        "publishedAt": "2026-12-07T18:54:03.000Z",
-        "summary": "Retrievers, table budgets and generators for text-to-SQL are compared on public benchmarks by execution match (EX): does the query return the reference rows? We show that public-benchmark EX can overestimate performance when the model cannot rely on familiar table names and key values, mainly when retrieval is incomplete. On a copy of BIRD with opaque database and table names and remapped identifier keys, the model writes new queries from the same retrieved tables. Public EX overstates the copy's execution match by 10.0 points for Claude Sonnet 5.5 and 2.9 for GPT-5.4 (all conditions), and by 40.0 and 14.0 points on incomplete top-5 retrievals. Much of the excess comes from queries that read unshown tables or use original identifier values. We propose GEX (grounded execution match), computed from saved SQL, which keeps a match if the query reads only shown or evidence-named tables, still matches when identifier keys are scrambled, and passes a literal check on natural keys. For both models, GEX on BIRD is within about 1 point of the copy and agrees with it case by case at kappa 0.90 and 0.85 (EX 0.71 and 0.78), partly by construction. Across three retrieval changes per model, GEX estimates effects on the copy with a mean absolute error of 1.2 points versus 4.9 for EX; it is closer in five of six, and overstates the reranker's cost for Sonnet (7.9 points; 4.7 on the copy). On an audit sample drawn before GEX was refined, a three-family LLM-judge panel finds initial GEX credit deserved 92.3% of the time, versus 82.2% for EX (+10.1, question bootstrap [5.8, 16.1]), partly by construction. For teams' own systems, we propose GDM (grounded data match): GEX's grounding gate over a lenient data match, reporting the ungrounded share as a deployment risk. Later metric versions and their pass criteria were fixed before scoring; GDM failed its first test and passed a second, declared afterwards.",
+        "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+        "url": "https://arxiv.org/abs/2612.13673v1",
+        "publishedAt": "2026-12-08T18:53:15.000Z",
+        "summary": "AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf. Measuring how such a system bears on a decision is a precondition for studying whether it supports a person's agency or exploits them. Large language model (LLM) judges can score the behavior, but agreement with human raters, their standard validation, shows that the judge scores as a rater would, not that what it scores corresponds to the actual outcome. We ask what recorded outcomes alone can establish about such a judge, using one simple test: given a theory-grounded rubric, do an LLM judge's reply-level and trajectory-level scores predict the final decision, at each stage of the interaction? In negotiation, under a strong reasoning judge, our rubric's scores cut held-out prediction error by 39.3% in the final quartile of the interaction. A generic natural-language-generation quality rubric, scored by the same judge, cuts it by 4.3%, and adds nothing beyond explicitly stated agreements and refusals, where ours still does. The behaviors our rubric scores predict success early in the interaction and failure late, an effect that whole-conversation scoring averages away. Human raters applying the same rubric agree with a lower-cost judge as closely as they agree with each other, and their scores predict the decisions comparably. With only the rubric swapped, the instrument transfers to persuasion for charitable donation, where the outcome is a human's decision to donate, cutting prediction error by 27.0% in the final quartile while the generic rubric under that same judge does no better than the base rate. The instrument gives developers behavior-level feedback and researchers a measure of how an agent's behavior relates to the decisions people make.",
         "authors": [
-          "Arjun Rao",
-          "Nishant Gopinath"
+          "Laurentiu-Georgian Vasilescu",
+          "Ritvik Gupta",
+          "Pavlos Andreadis"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 30
+        "ageHours": 18
       },
       {
-        "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
-        "url": "https://arxiv.org/abs/2612.11687v1",
-        "publishedAt": "2026-12-07T18:53:35.000Z",
-        "summary": "Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interacting billing rules that change every year. We present MedNav, which grounds large language model (LLM) reasoning in an executable knowledge graph compiled from coding guidelines. The LLM acts as an agent that can only navigate the graph through tools, quoting the note for each fact it records; a deterministic executor selects the codes, enforces every encoded rule, and asks the surgeon a targeted question wherever a deciding fact remains unresolved. A clinical workspace shows coders the navigation path as a reviewable reasoning trace and lets surgeons answer questions with one tap; the graph works with any compatible LLM without fine-tuning. On 1,965 real operative notes from Jefferson Health neurosurgery, with four open-weight models served on-premise, MedNav improves micro-F1 over retrieval augmentation by 3.9 to 25.0 points, reaching 74.6, with no NCCI, add-on, or unit-limit violations, and once an oracle answers its questions from the billed codes, its output includes every billed code for up to 71% of notes. MedNav is open source and planned for deployment at Jefferson Health.",
+        "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
+        "url": "https://arxiv.org/abs/2612.13667v1",
+        "publishedAt": "2026-12-08T18:46:57.000Z",
+        "summary": "Does a language model contain a representation of the correct answer to a causal question even when it does not give that answer? Studies have shown that the hidden states of a model encode information that the model does not necessarily output. We test this gap on the Corr2Cause benchmark for two instruction-tuned models, by comparing what linear probes can recover from the hidden states against the models' own answers. From each model's final layer, we extract one hidden state after the premise, the hypothesis, and at the last token of the prompt. A linear probe is trained on 4,000 balanced training examples to predict the label. On the test set, hypothesis-end balanced accuracy is 91.2% for Llama-3.1-8B-Instruct and 88.3% for Qwen2.5-7B-Instruct. Both results exceed the performance of the models' behavioral answers. Llama itself predicts No for every test item (50.0% balanced accuracy), providing a dissociation between the behavior and the representation. This is also seen with Qwen, as its answers are near chance (53%, 95% interval 50.6-55.4%). These findings show that the answer is available to a linear decoder in both models, even when it is not reflected in their answers.",
         "authors": [
-          "Amir Aghdam",
-          "Shawn Bonk",
-          "Mahdi Alizadeh"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 30
-      },
-      {
-        "title": "BadGNN: Multi-Class, Adaptive, and Learnable Graph Backdoor Attack",
-        "url": "https://arxiv.org/abs/2612.11681v1",
-        "publishedAt": "2026-12-07T18:52:31.000Z",
-        "summary": "Graph neural networks (GNNs) are widely deployed in high-stakes applications yet remain vulnerable to backdoor attacks that induce misclassification when a trigger is present. Early graph backdoor methods rely on both node attribute and topology modification yet overlook the structural context surrounding the target node, thereby limiting the adaptability and stealthiness of the generated triggers. Our empirical analysis shows that these limitations lead to substantial degradation in attack performance under multi-target and defense-aware scenarios. In this paper, we propose BadGNN, a unified backdoor attack framework for both node and graph classification that operates exclusively through learnable node-feature perturbations, leaving topology intact. The core of BadGNN is a novel multi-class conditional (MCC) trigger generator that combines class-conditional auxiliary graph augmentation with a graph encoder-decoder model, enabling the generation of target-aware and neighboring-context adaptive backdoor triggers across variable-sized graph structures. To further improve attack stealthiness and robustness, we design a gradient-based adaptive mask generator that selects the most attack-effective features while preserving local neighborhood similarity. Comprehensive experiments spanning eleven benchmark datasets, three victim GNN models and multiple defense pipelines demonstrate that BadGNN delivers state-of-the-art performance across diverse settings.",
-        "authors": [
-          "Md Nabi Newaz Khan",
-          "Yu Bi"
+          "Mina Mikhael"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 30
+        "ageHours": 18
       },
       {
-        "title": "The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture",
-        "url": "https://arxiv.org/abs/2612.11677v1",
-        "publishedAt": "2026-12-07T18:51:25.000Z",
-        "summary": "In a competitive market for AI models, should it be possible to substantially outperform the best single model at a given price simply by combining cheaper models already on the market? Motivated by the no-arbitrage principle underlying the efficient market hypothesis from finance and economics, we formulate the AI Efficient Market Hypothesis (AIEMH): at any snapshot in time, simple ensembling methods that respect a given per-query inference budget should yield little improvement over the single-model cost--performance frontier at that budget. We investigate what assuming the AIEMH implies about the underlying models on or near the frontier, and show across three common families of ensembles---voting, routing, and verified selection---that a no-arbitrage condition forces concrete forms of model monoculture.\n  Specifically, a lack of arbitrage opportunities using voting ensembles implies that the mistakes of jointly affordable models must be concentrated on a small fraction of queries and forces them to share a large hard core of mutually difficult queries. A lack of arbitrage opportunities under routing ensembles precludes the existence of specialist models with substantial advantages on common, recognizable query categories. A lack of arbitrage opportunities using selection with a reliable verifier or judge forces high rates of systemic failure in which all models err on nearly the same queries.\n  Together, these results offer a market-based explanation for correlated model failures that applies even for models that do not share the same training data or architecture. We study quarterly snapshots of commercial language models on the MMLU benchmark, which validates our theoretical findings. We observe small arbitrage gaps, as well as the structural properties our theory predicts from these small gaps: strongly concentrated errors, large shared hard cores, and limited specialization.",
+        "title": "Why Does Deep Learning Generalize? Coherent Fitting",
+        "url": "https://arxiv.org/abs/2612.13660v1",
+        "publishedAt": "2026-12-08T18:41:26.000Z",
+        "summary": "Why do deep learning models memorize 100% random labels yet generalize on structured data? How do they avoid overfitting? We find a ratchet mechanism in which Cancellation Tension forces models to progress from simple, shared features to finer ones ahead of memorization--whereas random labels offer no shared features and jump straight to memorization. We call this process coherent fitting. To establish it, we begin with an inherent Kronecker structure that stratifies neural networks into nested stages, along which Cancellation Tension gates effective capacity regardless of width. To connect these stages to mild data assumptions that hold broadly in practice, we introduce two bridges between model and data: the Cross-Hessian and discrete holonomy. Together, they show how SGD pinches Cancellation Tension early in training and cross-entropy loss releases it stage by stage. Remarkably, this resolves the rethinking-generalization puzzle directly in the actual and practical setting of deep learning--without infinite-width limits, continuous-time or SDE approximations, full-batch assumptions, linear or squared-loss surrogates, or synthetic data generators--and the algebraic, variational, and discrete-dynamical core of all main theorems is machine-checked in Lean 4.",
         "authors": [
-          "Surbhi Goel",
-          "Meena Jagadeesan",
-          "Michael Kearns",
-          "Sophia Pi",
-          "Aaron Roth"
+          "Takuo Hamaguchi"
         ],
         "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 30
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 18
       },
       {
-        "title": "Learning One Decision Tree Across Survival Prediction Horizons",
-        "url": "https://arxiv.org/abs/2612.11676v1",
-        "publishedAt": "2026-12-07T18:50:59.000Z",
-        "summary": "Survival predictions are often reported at several future times, raising a practical question: can separate decision trees fitted at each prediction horizon be replaced by one small tree that uses the same subgroup definitions across horizons without substantially reducing predictive accuracy? We compare horizon-specific trees with a common-partition tree at matched per-tree size. The common tree minimizes a censoring-adjusted Brier loss and assigns each leaf a nonincreasing survival profile. Across ten right-censored datasets, held-out prediction differences are small on most datasets. The difference in minimum training loss between horizon-specific and common-partition trees varies across datasets, while imposing monotonicity adds negligible loss. Simulations further show that the predictive effect of requiring a common partition is not determined solely by whether the underlying partition changes over time. A mortgage termination application illustrates the resulting representation: one tree with a survival profile for each subgroup.",
+        "title": "A standardized schema for automated meta-analysis of white-matter tracts literature",
+        "url": "https://arxiv.org/abs/2612.13658v1",
+        "publishedAt": "2026-12-08T18:40:24.000Z",
+        "summary": "Coordinated communication between cortical regions relies on white matter (WM) structural connectivity, which makes up half of human brain volume and is vital for understanding development, aging, and disease. Advances in diffusion MRI (dMRI) and tractography allow in vivo mapping of major WM tracts across individuals. However, rapid literature growth and a lack of standardized reporting hinder automated information extraction. To address this, we developed a schema-based, LLM-driven WM extraction framework featuring a harmonized tract vocabulary derived from atlases, pipelines (e.g., TractSeg), and biomedical ontologies (Uberon, SNOMED CT). Evaluated on a manually annotated dataset of PubMed articles on dementia, our framework significantly improved tract extraction F1 scores by up to 18% across four of five LLMs (all q < 0.001). This demonstrates that vocabulary-guided LLM extraction can scale WM research synthesis, advancing large-scale meta-analysis.",
         "authors": [
-          "Pedro Chumpitaz-Flores",
-          "Oscar Miranda"
+          "Stephen Kiilu",
+          "Kimberly L. Ray",
+          "Austin J. Leigh",
+          "Franco Pestilli"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.CL",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 18
+      },
+      {
+        "title": "Multitask, Every Region, All at Once: Region-Conditioned Simulation-Based Inference with Signal Detection and Region Evaluation at Colliders",
+        "url": "https://arxiv.org/abs/2612.13657v1",
+        "publishedAt": "2026-12-08T18:38:55.000Z",
+        "summary": "Collider simulations jointly encode whether an event is signal or background, the physics parameters governing signal events, and the kinematics used to define the signal regions. Standard pipelines with machine learning treat these as separate problems: training a classifier for signal detection, performing simulation-based inference for parameter estimation within a fixed region, and separately optimizing the region itself, despite all three coming from the same simulation and statistics. We introduce a region-aware framework that conditions a shared backbone on the signal region definition, so that signal detection, parameter inference, and region ranking come from a single model. This is amortized over both candidate regions and candidate parameters, so a single trained model serves any in-distribution candidate region without retraining. Its backbone also provides a starting point that can be adapted to a chosen region by fine-tuning with far less data than training from scratch. We test the approach on an idealized Gaussian bump-hunt, and on a more realistic non-resonant mono-jet dark matter search at the Large Hadron Collider. These results thus motivate a unified learning approach with collider simulations as we head towards building a foundation model for collider analysis in the near future.",
+        "authors": [
+          "Yong Sheng Koay",
+          "Thorsten Glüsenkamp",
+          "Stefano Moretti",
+          "Prashant Singh"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 30
+        "ageHours": 18
       },
       {
-        "title": "HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models",
-        "url": "https://arxiv.org/abs/2612.11675v1",
-        "publishedAt": "2026-12-07T18:50:24.000Z",
-        "summary": "Beyond scaling individual model capacity, we investigate scaling intelligence through learned organization, coordination, and collective adaptation. Multi-agent language model systems typically communicate by decoding internal representations into language and re-encoding the resulting messages. We hypothesize that a learned latent communication medium can improve this information-computation trade-off by integrating distributed evidence in a persistent representation and directly modulating agent computation. We introduce HIVE (Hierarchical Intelligence via Emergence), an architecture for collectively adaptive language models in which a persistent probabilistic latent graph assimilates distributed experience and generates distinct SALM-style adaptations of individual observation and policy networks. The graph decouples the number of latent nodes from the number of agents and permits heterogeneous backbones, directed communication and shared uncertainty. We derive the unrestricted joint law and its independent first-order, fixed-connectivity and deterministic specializations, and develop Bayesian filtering, sequential importance sampling, variational learning and joint policy optimization. Shared graph uncertainty can induce action dependence even under conditionally independent policies. HIVE provides a framework for studying distributed memory, latent communication and collective adaptation. This is an architectural and mathematical preprint; empirical evaluation is ongoing.",
+        "title": "When Early Offline Evaluation Rejects Better Conversion Models",
+        "url": "https://arxiv.org/abs/2612.13650v1",
+        "publishedAt": "2026-12-08T18:35:04.000Z",
+        "summary": "Conversion-rate models are often compared offline on recent clicks whose conversions are still arriving. Such comparisons favor the model with lower average logits on the pending conversions. On Criteo data with 30-day labels, a network trained with a delayed-feedback loss had the lower mature log loss in all 8 development and holdout windows, yet a comparison one day after each window rejected it every time. Inverse probability of censoring weighting and label imputation remove most of this bias, but each fails under conditions found in real data, and their residual error matters more as traffic grows. Using only information available at each decision, a rule that declares a winner only when both corrections agree beyond a bias margin chose wrongly in 2.5% of Criteo comparisons with 7-day labels, and only between nearly tied models, against 25.0% for direct comparison. In a 21-week e-commerce replay with 30-day labels, it never chose wrongly and decided 1.4 days sooner on average than an equally safe test on imputed labels after three days. Opposite shifts in conversion rate and delays can still mislead both corrections. Delayed feedback thus changes how such models should be evaluated, not just trained.",
         "authors": [
-          "Omer Haq"
+          "Zhe Dong"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 18
+      },
+      {
+        "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
+        "url": "https://arxiv.org/abs/2612.13645v1",
+        "publishedAt": "2026-12-08T18:28:55.000Z",
+        "summary": "Vision Language Action (VLA) models map multimodal inputs to robot actions, yet their interpretability remains critically underexplored (unlike in LLMs and VLMs) despite the direct physical consequences of failures. Furthermore, the scarcity of robotics data constrains conventional interpretability methods. We address both challenges via inference-time steering. We apply a Sparse Autoencoder (SAE) based steering method that operates directly on weight vectors rather than activations, disentangling polysemantic features to precisely amplify target concepts without additional training data. Using OpenVLA-Libero10 on long-horizon tasks, we first benchmark prompt based and prior weight space steering baselines. Our proposed SAE based steering reduces execution time by 0.5-1.42 seconds and improves task success at certain steering strengths on LIBERO-10 for the concept \"fast\". Our work establishes the effectiveness of SAE-based weight-space steering framework for VLA models and surfaces fundamental asymmetries in concept controllability, offering key insights for safe, interpretable robot deployment. Code: https://github.com/sweta-98/RSAI_VLA_interp",
+        "authors": [
+          "Sweta Jena",
+          "Shruthi Muthukumar",
+          "Adithya Casichetty Addepalli",
+          "Likhit Bhogadi",
+          "Ronit Jalihal",
+          "Hemang Jain",
+          "Ponnurangam Kumaraguru"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 30
+        "ageHours": 18
+      },
+      {
+        "title": "The $G$--Equivariant Gromov--Wasserstein distance",
+        "url": "https://arxiv.org/abs/2612.13644v1",
+        "publishedAt": "2026-12-08T18:28:40.000Z",
+        "summary": "For $p\\in[1,\\infty]$, we introduce the $G$--Equivariant Gromov--Wasserstein distance on metric measure spaces with a continuous $G$--action of a fixed topological group $G$ and a $G$--invariant probability measure, by restricting the Gromov--Wasserstein problem to couplings invariant under the diagonal $G$--action. We establish attainment and metricity up to $G$--isomorphism, study its geometric and topological properties and its behavior under changes of the acting group, develop lower bounds sensitive to symmetry, and give finite optimization formulations. Experiments on planar curves with different $C_2$--actions illustrate the lower bounds and finite optimization formulations.",
+        "authors": [
+          "Facundo Mémoli",
+          "Tom Needham",
+          "Trung Nghia Nguyen"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "General",
+        "ageHours": 18
+      },
+      {
+        "title": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
+        "url": "https://arxiv.org/abs/2612.13637v1",
+        "publishedAt": "2026-12-08T18:24:07.000Z",
+        "summary": "Recent advances in text-image-to-video (TI2V) generation have transformed unrealistic outputs into visually convincing videos. Existing benchmarks primarily assess visual quality, temporal consistency, and physical plausibility. However, industrial task fidelity, structural integrity, and operational compliance remain under-evaluated by current benchmarks. To bridge this gap, we introduce FORGE-Bench, a benchmark for evaluating the industrial functional fidelity of video generation models. FORGE-Bench spans five industrial domains and evaluates six complementary dimensions: industrial logic and fact alignment, geometric integrity, physical plausibility, temporal consistency, reference and motion fidelity, and application usefulness. It comprises 500 carefully constructed text-image pairs and evaluates ten video generation models on the same tasks. Our evaluation uses evidence-grounded, axis-specific score caps for detected failures and scales the six-axis mean once by required-event coverage, accounting for missing essential events while preserving diagnostic scores. We further introduce weakness targets to support targeted analysis of model failure modes. Reaggregating complete cached judgments, the best-performing model achieves an event-gated overall score of 34.23 out of 100, averaged across its 500 tasks. Models struggle particularly with industrial logic and physical constraints, with mean event-gated axis scores of only 12.61 and 19.70 for industrial logic and fact alignment and physical plausibility, respectively.",
+        "authors": [
+          "Donggang Li",
+          "Yifan Zhou",
+          "Peiyuan Zhang",
+          "Mingxin Liu",
+          "Xuanyi Zhou",
+          "Qibing Ren",
+          "Xue Yang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 18
       }
     ],
     "news": [
@@ -314,6 +309,62 @@
         "ageHours": 0
       },
       {
+        "title": "Reflection Robotics&#8217; new model aims to one-shot electronics manufacturing",
+        "url": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
+        "publishedAt": "2026-12-09T12:00:00.000Z",
+        "summary": "It&#8217;s been a season of hype for physical AI, but Reflection Robotics took a quieter approach. The team closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund, with plans to train a deep-learning model that could be quickly taught how to perform precise tasks. &#8220;We told him stay stealth [&#8230;]",
+        "authors": [
+          "Tim Fernholz"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 1
+      },
+      {
+        "title": "MIT to site a Google quantum computer at its new Quantum Systems Laboratory",
+        "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
+        "publishedAt": "2026-12-09T11:30:00.000Z",
+        "summary": "While quantum computing holds the potential to advance a variety of fields — from life sciences and medicine to materials development and energy technologies — on-premises access to quantum hardware is essential for probing its scientific and practical applications.&nbsp; In a leap toward reaching the next frontier of computing, MIT and Google Quantum AI have announced that MIT’s&nbsp; Quantum Systems Laboratory will be the first on-premises site for a state-of-the-art Google quantum computing system, enabling researchers from MIT and other eligible institutions to access quantum research capabilities as they pursue solutions to some of the world’s most pressing challenges.&nbsp;It is the first time MIT has engaged an outside provider to site a quantum computer on-premises. The quantum computer is expected to be available for use in 2028, when MIT’s new Quantum Systems Laboratory (QSL) opens. Once setup is complete it will provide researchers dedicated, on-premises access to what would be the latest available quantum computing hardware.&nbsp;The arrival of this quantum computer to MIT will be the first time the company installs one of its quantum machines in a university research lab, illustrating how quantum computing is becoming a feasible, physical resource for cutting-edge scientific exploration. “Deployment of this quantum computer on the MIT campus will enable leading-edge work and is an exceptional opportunity for MIT researchers,” says&nbsp; Ian Waitz , the vice president for research and the Jerome C. Hunsaker Professor of Aeronautics and Astronautics at MIT. “We hope this facility, and the&nbsp; MIT Quantum Initiative &nbsp;more broadly, enables MIT to connect with many different, leading university, government, and industry collaborators to help elevate the entire quantum ecosystem. We are excited to be working with Google Quantum AI to pursue the unique research that this new resource will enable.” The QSL was announced in May 2026 and is currently under development in the heart of the MIT campus. As a shared-use facility, the QSL is intended to provide researchers, startups, and other collaborators beyond MIT with opportunities to access specialized quantum infrastructure. Similar to the shared-use model employed by&nbsp; MIT.nano , the facility is being developed to generate broad scientific, workforce, and economic benefits for the public.&nbsp;&nbsp;&nbsp; “At MIT, much of our research focuses on understanding how things work, and quantum computers will enable a completely new direction of curiosity-driven research,” says&nbsp; Isaac Chuang , the Julius A. Stratton Professor in Electrical Engineering and Physics at MIT. Having pioneered experimental quantum computation and error correction from their earliest days, Chuang is helping lead the establishment of the Quantum Systems Laboratory where this system will reside. “With access to the most capable large-scale computing systems, we can model new chemical systems. We can explore quantum computation enhanced sensing. Our scientific horizons will expand vastly,” he says. In a notable historical twist, the first major quantum computing infrastructure on MIT’s campus will be situated where MIT researchers laid the groundwork for much of today’s modern computing systems in the 1960s. In Building 39, MIT researchers involved with Project MAC and Multics developed early “time-sharing” computer systems, which enabled multiple people to simultaneously employ a single machine and increased overall processing utilization — key developments in advancing the usefulness and accessibility of modern computers and furthering the idea that computers were utilities that could be accessed at any time, similar to electricity or water.&nbsp; With the Google quantum computer, MIT scientists hope to achieve a similar milestone with quantum technologies, increasing their usefulness, accessibility, and practicality. The specialized facilities at the QSL, including the Google quantum computer, will allow Massachusetts scientists to undertake impactful work applying quantum research across domains, including life sciences, advanced materials, and clean energy.&nbsp; “We’re thrilled to work with MIT as the first organization to have a Google Quantum AI on-premises system,” says Hartmut Neven, vice president of engineering and founder of Google Quantum AI. “By bringing full-stack quantum technology directly to MIT’s campus, we’re providing researchers a new scientific instrument to begin to tackle previously intractable challenges, from materials science to energy technologies to probing the fundamentals of quantum systems.” With the QSL set to open in 2028, Google will provide the latest&nbsp;iteration&nbsp;of its quantum artificial intelligence technology, explains Neven, noting the performance of their processor in 2026 and into 2027 is greatly exceeding the system they announced in 2024. He expects Google Quantum AI to continue to advance, building on breakthroughs like their 2024 demonstration in quantum error correction. With that&nbsp; paper , Google Quantum AI researchers and their collaborators became the first to demonstrate exponential suppression of errors&nbsp;while scaling up the number of&nbsp;physical qubits, crossing the threshold necessary for long-lived, error-corrected logical computation. Charina Chou, chief operating officer at Google Quantum AI, adds, “Our installation at MIT marks a new stage in the transition to commercialization. By bringing our quantum computing technology directly on-premises to the Quantum Systems Laboratory, we’re providing researchers with dedicated physical compute to accelerate breakthroughs across fields including materials science, chemistry, energy, and fundamental physics.” The presence of a physical quantum computer will also provide MIT students with an opportunity to learn and experiment with quantum technologies, providing them with access to advanced quantum computing and error-correction capabilities, while cultivating the next generation of leaders in quantum computing. “At MIT, we would like to make quantum computers useful sooner. We believe that the Quantum Systems Laboratory will be a unique avenue to making that happen, because we want to interface quantum computers to scientific research, and we want to interface quantum computers to researchers right where the work is being done,” says Chuang.&nbsp; “These systems are not like computers that can run on your desktop,” adds Waitz, further explaining why it is important for the computer and researchers to be in the same place. “They’re highly sophisticated, complex microelectronic devices that you’re trying to keep in a certain state for microseconds so you can do something useful with them. Google researchers will work directly with our researchers to enable capabilities that are not widely available. It represents a marvelous opportunity.”",
+        "authors": [
+          "Abby Abazorius | MIT News"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Models",
+        "ageHours": 1
+      },
+      {
+        "title": "A better way to identify unknown molecules",
+        "url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
+        "publishedAt": "2026-12-09T10:00:00.000Z",
+        "summary": "A new deep-learning model enables scientists to identify unknown chemical compounds, novel clinical biomarkers, or environmental pollutants with greater accuracy than current methods. Developed by researchers at MIT and elsewhere, the model simulates the way a molecule might break apart, to help scientists reverse-engineer a mystery molecule’s structure. It simulates part of the process of tandem mass spectrometry, an experimental technique that smashes an unknown molecule into smaller pieces and measures the fragments. Scientists compare these fragments to reference data to identify molecules.&nbsp; But most fragmentation patterns don’t have close matches in reference libraries, so researchers use computational prediction to narrow down the possibilities.&nbsp; This new AI model has built-in knowledge of physical and chemical processes. When given a molecule’s structure, it can more accurately predict how a molecule would fragment than other models, measure its pieces, and rank the most likely candidate molecules. When tested, it identified unknown molecules in its top 10 predictions&nbsp;with up to 92 percent accuracy and outperformed existing methods. The researchers demonstrated the model’s capabilities in several case studies, including identifying biomarkers for depression and pinpointing a novel product&nbsp;that forms when a pesticide breaks down in water. In the future, this model could be integrated into end-to-end computational systems that can accelerate the discovery of unknown molecules for applications like environmental monitoring or drug development. Researchers would use a mass spectrometer to determine the structure of a molecule within a sample, and then the model would identify it. “We still don’t know what most small molecules are that form the majority of components inside the human body. The advances we’ve taken here are part of a bigger path to improve measurement science so we can map as many of these unknown small molecules as possible,” says Connor Coley, the Warren K. Lewis Associate Professor with shared appointments in the departments of Chemical Engineering and Electrical Engineering and Computer Science and the MIT Schwarzman College of Computing, and senior author of a paper on the new model. He is joined on the paper by lead author Runzhong Wang, an MIT postdoc;&nbsp;Desirée Plata, the School of Engineering Distinguished Climate and Energy Professor and associate dean of engineering; Clary Clish, senior&nbsp;director of the Metabolomics Platform at the Broad Institute of MIT and Harvard; and others at MIT, Northeastern University, ETH Zurich, and the University of California at Riverside. The research appears today in Nature Methods . Piecing fragments together In analytical chemistry, scientists seek to understand the chemical makeup of a sample. For instance, they might want to identify disease biomarkers in a patient’s blood or measure trace pollutants in groundwater.&nbsp; Tandem mass spectrometry is an analytical technique that smashes the molecules in the complex sample into smaller pieces and measures the mass and abundance of the fragments. This gives scientists clues as to what molecules might be present.&nbsp; They try to reconstruct the chemical structure from those fragments to identify unknown molecules. But it’s not a straightforward process. It’s as if someone made a ceramic figure, smashed it with a hammer, threw away some of the pieces, and asked you to look at what’s left and guess what the figure was.&nbsp; “We have this imperfect observability of the fragments. We don’t see everything, so we have to reconstruct everything in the sample as best we can,” Coley says.&nbsp; Researchers can try to compare those fragments to data in reference libraries, but this is difficult due to instrumental variability, messy data, and the fact that most molecules are missing from libraries.&nbsp; &nbsp; Scientists use machine learning to help. They develop simulation models that learn to predict the fragmentation pattern from a molecular structure, mimicking what happens in a tandem mass spectrometer.&nbsp; In this way, they can generate fragmentation patterns for candidate molecules that may not exist in reference libraries. They match these simulations with experimental data to narrow down the set of potential molecules. The researchers previously built a model for this task called ICEBERG, which stands for Inferring Collision-induced-dissociation by Estimating Breakage Events and Reconstructing their Graphs.&nbsp; In this paper, they took that work a step further by developing a new deep-learning model called ICEBERG 2.0 that can simulate these fragmentation patterns much more accurately for molecular structures it didn’t see during training. “Our deep-learning architecture reflects some of the key physical characteristics of how these molecular fragmentation patterns happen in the real world, which helps improve its accuracy and generalizability in this data-scarce regime,” Wang says. A revamped approach The researchers made several technical improvements that boosted the performance of ICEBERG 2.0. For one, they enabled the model to capture a type of experimental metadata called collision energy. This measures how hard molecules are being smashed, which can vastly change what the fragmentation pattern looks like. They also forced ICEBERG 2.0 to pay more attention to smaller fragments which may have been overlooked in the prior iterations. In addition, they changed the training method, so the model is better able to pick out the right molecule from those with similar structures. Taken together, these technical improvements increased ICEBERG 2.0’s accuracy at predicting the true chemical structure on its first attempt by 15 percent, while surpassing a state-of-the-art commercial method.&nbsp; The researchers demonstrated ICEBERG 2.0’s improved capabilities in several case studies in which a molecule’s&nbsp;spectrum (data recorded from its fragmentation pattern) was known but its&nbsp;structure was not. For example, they used the model to successfully identify biomarkers that could point to depression and tuberculous meningitis in patients.&nbsp; They also used ICEBERG 2.0 to discern an unknown chemical that was accumulating while a pesticide was degrading in water,&nbsp;to differentiate reaction products that were made in multiplexed chemical reactions,&nbsp;and to categorize some biological building blocks that give the plant Ashwagandha medicinal properties. In a related paper that&nbsp;was presented at the&nbsp;2026&nbsp;Conference on Neural&nbsp;Information&nbsp;Processing Systems, they&nbsp;extended these principles and incorporated architectural advancements in computer vision,&nbsp;creating a new architecture&nbsp;called GLACIER&nbsp;that achieves greater accuracy and an eightfold increase in speed.&nbsp; “These improvements in our ability to make use of analytical data span diverse applications and open many possibilities,” Coley says. Moving forward, the researchers want to continue making improvements to the architecture, incorporate a confidence estimator to help scientists prioritize results, and apply their models to more complex scenarios. “Identifying unknown molecules and transformation products is a big bottleneck in our field of environmental chemistry. ICEBERG has been a powerful and open access tool for solving this bottleneck, and we used it to find some interesting and unexpected chemicals. ICEBERG and some other computational tools have been a great help for our work,” says Zhenyu Tian, an assistant professor in the Department of Chemistry and Chemical Biology at Northeastern University, who was not involved with this research. This work was funded, in part, by DSO National Laboratories in Singapore, the Machine Learning for Pharmaceutical Discovery and Synthesis consortium, the U.S. National Institutes of Health, an MIT Accenture Fellowship, the Zeno Karl Schindler Foundation, the ETH Foundation, and the Swiss European Mobility Program.",
+        "authors": [
+          "Adam Zewe | MIT News"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Models",
+        "ageHours": 3
+      },
+      {
+        "title": "Designing deep-learning models that require less memory and power when deployed",
+        "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
+        "publishedAt": "2026-12-09T05:00:00.000Z",
+        "summary": "When creating deep-learning models, engineers are often forced to use certain model designs because they are easier to train — even if the model, once deployed, is less efficient or less interpretable (meaning its reasoning is difficult for a human to discern). A new AI training method can eliminate this constraint. Developed by researchers at MIT and other organizations, it enables engineers to transfer one deep-learning model architecture over to another that’s better-suited or more efficient for deployment, while preserving the performance of the original model. For instance, ingestible health monitors don’t typically have enough computational power or battery capacity to deploy deep-learning models locally for analyzing incoming patient data. This forces devices to transmit sensitive health information to a cloud server, raising privacy concerns and causing latency that slows the flow of data that may indicate early symptoms.&nbsp; The new training method could allow engineers to match the analytical performance of a massive deep-learning model with a smaller, faster, more efficient model that can be directly deployed on the medical device.&nbsp; The technique uses the original deep-learning architecture as a guide. For instance, it might replace the complex inner workings of a transformer model, like those that power Claude and Gemini, with a simpler neural network architecture. This method can also convert the guide architecture into a model that is optimized for a certain piece of hardware, like an industrial sensor or wearable device, or one that is more interpretable for a high-stakes application where it is important for users to understand how the model made its decisions. Interestingly, the researchers found this guide architecture doesn’t even need to be trained for the new model’s task to impart performance benefits. Using this technique, engineers could reduce the amount of time, money, and electricity required for AI training while developing models that are more suitable for their intended tasks. “We wanted to reduce the tradeoffs that people must make between their desires for efficiency and transparency, and the ultimate goal of performance. There are AI network designs we abandoned in the past that have some features we want with regards to efficiency and transparency,” says Vighnesh Subramaniam, an electrical engineering and computer science (EECS) graduate student at MIT and lead author of a paper describing this technique . “Rather than trying to keep building new hardware, why not dust off these network designs from the past?” Subramaniam is joined on the paper by Colin Conwell, a former postdoc at Johns Hopkins University who is now a research scientist at the AI research lab After Thought; Boris Katz, a principal research scientist in the Computer Science and Artificial Intelligence Laboratory (CSAIL) at MIT; Andrei Barbu, a former CSAIL research scientist who is now a principal research scientist at Amazon; and senior author Brian Cheung, an assistant professor at the University of California at San Francisco. The research will be presented at the Conference on Neural Information Processing Systems. Transforming transformers Neural networks are AI models built from interconnected layers of nodes, or neurons, that process input data. A transformer is a neural network architecture that forms the backbone of popular deep-learning systems, from personal AI assistants to language translation tools.&nbsp; While transformers excel at performing complex tasks, this network architecture requires massive amounts of memory and power to train and deploy. Prior AI architectures used less-complex computations, making them more efficient to deploy. But they were more difficult to train than transformers and couldn’t match their performance, Subramaniam explains. But recent research (led, in part, by MIT Associate Professor Phillip Isola and his collaborators) shows that radically different AI architectures seem to learn similar internal representations, which is how they convert and process input data.&nbsp; Inspired by this idea, the researchers sought to develop a method that would incrementally transfer a guide network’s internal components to a smaller target network that could be deployed more efficiently. The researchers named their method Network of Theseus (NoT) after the “Ship of Theseus,” a philosophical thought experiment that asks: If the rotting planks in the Greek hero Theseus’ old ship are incrementally replaced one at a time, is it still the same ship? “Neural networks are very similar to boats in the sense that you have components, or parts, and you can replace them one at a time. But to do that replacement, we had to figure out the best way to make sure the target network doesn’t deviate from the transformer’s internal computations,” Subramaniam says. Using NoT, an engineer starts with a guide network, which may be a powerful transformer architecture that is easy to train. Then they transfer the guide’s inner workings to a target network by replacing its layers one at a time. To ensure the transfer maintains performance, the researchers use metrics that determine the similarity between representations in each pair of layers. They train the target to learn these representations by maximizing the similarity metric. In the end, NoT yields a new AI network that has inherited the guide network’s internal workings for processing data. The engineer can then fine tune the target network with data for their use case. “With Theseus, the target network is much more flexible than it was before. We can improve things dramatically, both in terms of fine tuning downstream on your data, and also with your ability to deploy efficiently on those data,” Subramaniam says. A task-agnostic approach Interestingly, the researchers found the guide network doesn’t need to be trained for the task the target network is intended to perform. Engineers can randomly generate a guide network, convert it to a new architecture, and see nearly the same performance. “We are still trying to get to the bottom of why this is true. But what is exciting about that finding is that you don’t need to know anything about the task your target model is going to do to reap the benefits,” Subramaniam says. This eliminates the need for engineers to spend a great deal of time and money training a transformer so they can apply the NoT method to a target architecture. When tested, NoT boosted performance of target networks by about 22 percent compared to randomly replacing the layers. With NoT, smaller networks matched the performance of transformers and complex image processing architectures called convolutional neural networks. “Computational efficiency is one benefit of our method, but we are also demonstrating that we can fundamentally change the types of computations a neural network performs. This is particularly exciting because it allows us to revisit architectures that the research community may have abandoned because they were difficult to train, rather than because they were inherently incapable,” Subramaniam says. In the future, the researchers plan to expand NoT training to more architectures and enhance the replacement process to improve the performance of the target model. They also want to run experiments with NoT on real edge devices. This research was funded, in part, by the U.S. Defense Advanced Research Projects Agency (DARPA), the National Science Foundation (NSF), the MIT-IBM Computing Research Lab, the U.S. Air Force Artificial Intelligence Accelerators, and the U.S. Air Force Office of Scientific Research.",
+        "authors": [
+          "Adam Zewe | MIT News"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Research",
+        "ageHours": 8
+      },
+      {
         "title": "Elon Musk&#8217;s Tesla-SpaceX mega-merger was never going to add up",
         "url": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/",
         "publishedAt": "2026-12-08T23:54:44.000Z",
@@ -325,10 +376,10 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 1
+        "ageHours": 13
       },
       {
-        "title": "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers",
+        "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
         "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
         "publishedAt": "2026-12-08T23:06:51.000Z",
         "summary": "Microsoft on Tuesday warned that AI has already gotten so out of control, agents have created their own language to communicate in ways humans can't understand. It is calling for immediate regulation of AI labs building dangerous models.",
@@ -339,7 +390,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 2
+        "ageHours": 14
       },
       {
         "title": "MIT hosts first annual gathering of Leinweber Physics Postdoctoral Fellows to discuss the future of physics",
@@ -353,7 +404,7 @@
         "feed": "MIT News AI",
         "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
         "category": "Products",
-        "ageHours": 3
+        "ageHours": 15
       },
       {
         "title": "Concept raises $18M to teach AI agents how to be good coworkers",
@@ -367,7 +418,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 4
+        "ageHours": 16
       },
       {
         "title": "Interesting fact: Nvidia took Enron&#8217;s place on the S&#038;P 500",
@@ -381,7 +432,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 5
+        "ageHours": 17
       },
       {
         "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
@@ -395,7 +446,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 5
+        "ageHours": 17
       },
       {
         "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
@@ -409,84 +460,30 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 7
-      },
-      {
-        "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
-        "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
-        "publishedAt": "2026-12-08T18:00:00.000Z",
-        "summary": "Canva is hoping to attract more users with its Cora assistant after growth slowdown",
-        "authors": [
-          "Ivan Mehta"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Products",
-        "ageHours": 7
-      },
-      {
-        "title": "Scaling a coordinated response to critical vulnerabilities",
-        "url": "https://openai.com/index/vulnerability-response-with-ai",
-        "publishedAt": "2026-12-08T18:00:00.000Z",
-        "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
-        "authors": [],
-        "source": "OpenAI",
-        "feed": "OpenAI News",
-        "provenance": "https://openai.com/news/rss.xml",
-        "category": "Products",
-        "ageHours": 7
-      },
-      {
-        "title": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
-        "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
-        "publishedAt": "2026-12-08T17:00:38.000Z",
-        "summary": "The men are charged with violating the Export Control Reform Act, conspiring to smuggle goods, and conspiring to defraud the United States.",
-        "authors": [
-          "Russell Brandom"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Infrastructure",
-        "ageHours": 8
-      },
-      {
-        "title": "Google&#8217;s Nano Banana 3 adds layers to take on pro image editing",
-        "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
-        "publishedAt": "2026-12-08T17:00:00.000Z",
-        "summary": "The company says the model is better than its predecessors at differentiating objects, can break a picture into layers, and handle edits over many turns.",
-        "authors": [
-          "Ivan Mehta"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 8
+        "ageHours": 19
       }
     ],
     "threads": []
   },
   "summary": {
     "totalItems": 24,
-    "last24h": 12,
+    "last24h": 24,
     "topCategories": [
       {
         "name": "Research",
-        "count": 11
-      },
-      {
-        "name": "Products",
-        "count": 5
+        "count": 13
       },
       {
         "name": "Models",
-        "count": 4
+        "count": 5
       },
       {
         "name": "General",
-        "count": 3
+        "count": 4
+      },
+      {
+        "name": "Products",
+        "count": 2
       }
     ]
   }
