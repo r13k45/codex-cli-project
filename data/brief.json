@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:03:39.436Z",
+  "generatedAt": "2026-12-10T19:32:34.591Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,221 +85,378 @@
   "sections": {
     "research": [
       {
-        "title": "EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator",
-        "url": "https://arxiv.org/abs/2612.15347v1",
-        "publishedAt": "2026-12-09T17:32:16.000Z",
-        "summary": "Natural-language hints can guide language-model agent training, but their usefulness depends on the agent's current policy and can change as learning progresses. A central challenge is therefore to adapt hints to the evolving agent using feedback from task outcomes. We introduce EvoHint, a framework that jointly trains an agent and a dedicated generator of reflective hints: guidance conditioned on the agent's own attempt and optimized using rewards from subsequent hint-conditioned attempts. The generator draws on a persistent memory of effective hints, adapting retrieved hints to the observed attempt. Fresh same-task agent rollouts provide outcome feedback for generator training and select effective hints for memory updates, allowing guidance to adapt as the agent learns. We evaluate EvoHint under reinforcement learning with and without on-policy self-distillation, alternating agent and generator updates so that the agent learns from generated hints while the generator adapts to the agent's evolving policy. Experiments on two agentic tasks (Search-QA and WebShop) and six mathematical reasoning benchmarks show improvements over the RLSD baseline across model scales, with gains of up to $5.6$ percentage points in agentic task accuracy and up to $3.1$ percentage points in average mathematical reasoning accuracy.",
+        "title": "Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers",
+        "url": "https://arxiv.org/abs/2612.15491v1",
+        "publishedAt": "2026-12-09T18:59:52.000Z",
+        "summary": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propose to contrast a strong teacher with a negatively steered version of itself, using a natural-language description encouraging undesirable behaviors. This removes the need for task-specific RL training while providing a simple and interpretable way to control contrastive rewards. On mathematical reasoning tasks, we show that steering the negative teacher toward incorrect or non-rigorous reasoning substantially improves the reward's training effectiveness, whereas positive steering using privileged information or behavioral descriptions yields only marginal gains. We analyze this asymmetry through the Steering-Success Rate, defined as the probability that a completion from the steered policy is preferred over (for positive steering) or dispreferred to (for negative steering) one from the base policy. We theoretically show that this quantity is related to the converged student's win rate over its KL-regularized reference policy under certain conditions. Through ablations, we show that training performance follows the trend of the Steering-Success Rate of its corresponding contrastive reward. In particular, negative steering consistently achieves higher success rates than positive steering, and improving its reliability further enhances the reward's training effectiveness. Together, our results establish natural-language steering as a simple and intuitive approach to contrastive distillation, while highlighting Steering-Success Rate as a useful criterion for designing effective contrastive rewards.",
         "authors": [
-          "Ziyan Jiang",
-          "Yang Li",
-          "Zeyu Leo Liu",
-          "Ye Liu",
-          "Shiyu Chang",
-          "Shafiq Joty",
-          "Semih Yavuz"
+          "Yunjae Won",
+          "Hyeonbin Hwang",
+          "Minjoon Seo",
+          "Seong Joon Oh"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 11
+        "ageHours": 25
       },
       {
-        "title": "Semigroup-Consistent Neural Operators for Long-Horizon Prediction",
-        "url": "https://arxiv.org/abs/2612.15344v1",
-        "publishedAt": "2026-12-09T17:28:34.000Z",
-        "summary": "Neural operators for time-dependent PDEs are commonly deployed through autoregressive rollout, repeatedly applying a learned one-step map to generate long trajectories. Although such models may achieve low one-step error, their predictions can drift over long rollouts, a failure that has been observed across architectures and datasets. We identify the source of this drift: the true solution operator of an autonomous evolution PDE obeys a semigroup law, so a prediction over a long interval must agree with the same prediction built by composing shorter steps. We show that this composition defect is provably independent of one-step error and compounds under rollout, even when one-step predictions are accurate. Penalizing this defect directly, however, admits trivial solutions, since the semigroup law can be enforced against the operator's own predictions. We therefore introduce anchored semigroup-consistency training, which grounds each composition in observed trajectories instead. The objective admits two instantiations selected by operator class: a data anchor for step-conditioned operators and a physics-augmented hybrid anchor for fixed-step operators, neither of which requires modification to the model architecture or data pipeline. Across six PDEBench tasks and a range of neural-operator backbones, our objective attains lower long-horizon rollout error than state-of-the-art rollout-stabilization methods such as the pushforward trick and PDE-Refiner.",
+        "title": "On the science of autonomous research and discovery I",
+        "url": "https://arxiv.org/abs/2612.15488v1",
+        "publishedAt": "2026-12-09T18:59:03.000Z",
+        "summary": "We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoretical models and realistic experiments (frontier LLMs hill-climbing real optimization tasks in a simple harness loop). Our theoretical model allows us to measure the dependence of performance on details of the task and agent, monitor the idea diversity of solutions, and tune the task structure from fully sequential to fully parallelizable. We (empirically and theoretically) find that continual learning monotonically increases up to a certain time and compute scale, after which it saturates and switches to an extremal value behavior, where growth is driven by generation of novel ideas. Looking into where fresh ideas are generated, we define core diversity metrics that allow us to measure diversity collapse and cluster ideas into identifiable families. Finally, we characterize multiagent acceleration by a tradeoff between computational cost and time and show that compute efficiency and acceleration exhibit a power law scaling with the agent count. In our synthetic model, we find that a tuned single agent is almost always more compute efficient than a multiagent team, while the computational cost of acceleration from parallelization depends on the communication pattern, agent strategy, and the task.",
         "authors": [
-          "Muhammad Waasif Nadeem",
-          "Jephte Abijuru",
-          "Mayank Nagda",
-          "Phil Ostheimer",
-          "Yannick Werner",
-          "Akashdeep Kamra",
-          "Artur Widera",
-          "Marius Kloft",
-          "Sophie Fellenz"
+          "Tianze Jiang",
+          "Dayal Singh Kalra",
+          "Dhruva Karkada",
+          "Ethan Lake",
+          "Noam Levi",
+          "Boris Shigida",
+          "Sanae Lotfi",
+          "Andrey Gromov"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 25
+      },
+      {
+        "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
+        "url": "https://arxiv.org/abs/2612.15487v1",
+        "publishedAt": "2026-12-09T18:58:34.000Z",
+        "summary": "Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In feedback, the agent struggles to locate errors: it does not know which objects and frames to inspect, and can overlook small misalignments. In refinement, it predicts numerical values, such as object poses and light powers, by trial and error, which is slow and imprecise. Both, however, are well-studied problems in 3D vision. We present AHa-3D, a harness that brings 3D vision into the agentic loop as tools and leaves the judgments to the agent. For feedback, we leverage 3D-based priority queues and frame proposals to tell the agent what to inspect and from which frames, and X-Ray overlays the depth difference and the object's edges on the input, so that even a few-pixel offset becomes visible. For refinement, numerical solvers fit object poses and light powers, and the agent accepts or rejects each fit. AHa-3D lowers the Chamfer Distance of the best prior method on HARMONY300 by 20% and its photometric loss by half, outperforms all the baselines on two video benchmarks, and builds complete rooms from in-the-wild RGB videos. The project page is at https://kevinxu02.github.io/real2sim-indoor-site/aha3d/.",
+        "authors": [
+          "Congrong Xu",
+          "Siyuan Bian",
+          "Jun Gao"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 25
+      },
+      {
+        "title": "CLEER-Text: An Empirical Framework for Estimating Closed-Model Inference Energy from Pruned Proxies",
+        "url": "https://arxiv.org/abs/2612.15475v1",
+        "publishedAt": "2026-12-09T18:54:52.000Z",
+        "summary": "As the usage of artificial intelligence (AI) models grows, it becomes crucial to quantify and track their ensuing environmental impacts. The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to estimate the energy consumption of closed AI models, expressed as a mean and standard deviation, for both prefill and output tokens. It is based on the following four-stage process: 1) Testing active-parameter pruned open-weight models to gather ground truth regarding power draw and latency; 2) Mapping closed- and open-weight models to find the closest proxy architectures; 3) Projecting based on benchmarked power, throughput, and performance characteristics; and 4) Distributing the weighted proxies to estimate the range of energy per input and output unit. The goal of this approach is to more accurately estimate the energy demands of the most widely used AI models, enabling users and developers to make more informed decisions in their personal and professional AI use.",
+        "authors": [
+          "Nidhal Jegham",
+          "Chan Young Koh",
+          "Boris Gamazaychikov",
+          "Sasha Luccioni"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 25
+      },
+      {
+        "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+        "url": "https://arxiv.org/abs/2612.15470v1",
+        "publishedAt": "2026-12-09T18:51:44.000Z",
+        "summary": "Turning generalist vision-language models into native robot-use agents via online reinforcement learning promises to unify reasoning and physical control without demonstrations or bespoke action heads. Yet existing end-to-end RL pipelines concatenate every past frame and thought into one growing transcript, spending 33k H100 GPU-hours on LIBERO while hitting 256k context limits, whereas distillation pipelines rely on closed-source teachers and external 3D tools that sacrifice native reasoning. We trace this bottleneck to two root causes: conflating per-turn deliberation depth with cross-turn transcript length, and applying single-state text RL across branching physical trajectories. We present Phycoder, a physical coding model trained directly from binary simulation rewards via SPARK, our efficient robot-use RL framework. Inside a constant Markov state of live RGB views and verified physical receipts, Phycoder compiles scene understanding into executable 6-DoF motion chunks while preserving native <think>, optimized by SPARK through state-aligned credit assignment, balanced thought-action gradients, and frontier self-replay with zero demonstrations, zero 3D tools, and zero manual curricula. Trained from the Qwen3.8-27B base model across all 40 LIBERO tasks from Step 0, Phycoder surpasses PEAR at 75.0% versus 74.4% in 3.1k H100 GPU-hours, using over 10x less compute, 6.8x fewer interaction rounds, and zero context overflow. It further reaches 72.5% zero-shot on LIBERO-Plus, leading PEAR by 10.3 percentage points overall and doubling initial-state robustness to 80.0%.",
+        "authors": [
+          "Xvyuan Liu",
+          "Honglin Zhang",
+          "Zhiheng Zheng",
+          "Zhaolu Wang",
+          "Zhuohang Li",
+          "Jingbo Xu",
+          "Yuwei Du",
+          "Jianjie Fang",
+          "Xin Zhang",
+          "Rongze Tang",
+          "Wentao Jiang",
+          "Zinuo Zhang",
+          "Changxi Wen",
+          "Xinchang Zhang",
+          "Zekai Chen",
+          "Lihong Wang",
+          "Liangwei Qin",
+          "Yiping Ma",
+          "Shuohang Zhang",
+          "Haisheng Su",
+          "Fengli Xu",
+          "Chen Gao",
+          "Wei Wu",
+          "Yong Li"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 11
+        "ageHours": 25
       },
       {
-        "title": "Tracing Shortcut Cues from Corpus to Decision in Speech Deepfake Detection: Usable Information and Interventions",
-        "url": "https://arxiv.org/abs/2612.15342v1",
-        "publishedAt": "2026-12-09T17:28:26.000Z",
-        "summary": "Speech spoofing detectors are known to exploit the non-speech around an utterance as a shortcut. Yet a detector is trained not on the stored recordings but on what the recipe delivers: common training pipelines cut, repeat and augment the audio, whereas evaluation usually uses full recordings. This data delivery step sets a cue's statistical association with the class. To know whether a detector learns the synthesis trace or a protocol artefact, the cue must be followed along this pipeline. A unified graph describes how the corpus is generated and how each phase delivers it. $\\mathcal{V}$-usable information measures how much class information a family of models can extract at each stage. The study focuses on boundary non-speech, the best-documented shortcut. In training, a self-supervised detector is retrained on ASVspoof 2019 LA with its association kept, removed or reversed. At test, non-speech is inserted or removed in paired evaluation recordings, and pointwise usable information measures the shift in what the scores convey about each class. Over five training seeds per detector, the delivered association sets the direction of the detector's dependency on the cue when adopted, while development sets sharing the training delivery fail to distinguish oppositely biased models. Because non-speech co-varies with the mechanism that produced it, passive observation alone cannot separate generative traces from artefactual cues, so generalization should also be tested under active interventions. The approach is not specific to speech: it could apply wherever a training recipe transforms data before a model receives it.",
+        "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
+        "url": "https://arxiv.org/abs/2612.15467v1",
+        "publishedAt": "2026-12-09T18:50:22.000Z",
+        "summary": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets.\n  This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific low-rank adaptation scheme, which independently trains adapters for each target total recurrence depth on a shared recurrent backbone. We co-design a serving system around this adaptation scheme, adopting loop-level scheduling and a new depth-aware memory-management design. Our theoretical analysis establishes sufficient conditions for depth-specific adaptation to reduce cross-entropy at a fixed depth, accounting for approximation, optimization, and generalization errors. Our evaluation shows that MixLoop achieves up to 2.36x the throughput of prior approaches built on state-of-the-art serving systems, with lower latency when serving requests with heterogeneous compute budgets.",
         "authors": [
-          "Santiago Rubio",
-          "Antonio Almudévar",
-          "Dayana Ribas",
-          "Antonio Miguel",
-          "Eduardo Lleida",
-          "Alfonso Ortega"
+          "Yongjun He",
+          "Boran Han",
+          "Annan Yu",
+          "Yu Huang",
+          "Xiyuan Zhang",
+          "Bernie Wang",
+          "Shuai Zhang"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 11
+        "ageHours": 25
       },
       {
-        "title": "C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis",
-        "url": "https://arxiv.org/abs/2612.15338v1",
-        "publishedAt": "2026-12-09T17:24:47.000Z",
-        "summary": "Self-evolution has become an effective post-training scheme for vision-language models (VLMs) due to its requirement of minimal external supervision. Current self-evolving frameworks typically rely on Proposer-Solver self-play to escalate task difficulty, yet may not reliably identify the specific topical knowledge gaps where the solver struggles, leading to training bottlenecks. To this end, we propose C-Vis, a framework that steers VLM self-evolution via autonomous curriculum synthesis. First, a curriculum scheduler evaluates the current solver on a separate probe set. It then allocates the data generation budget across topics and difficulty levels, prioritizing weaker tasks while adjusting the difficulty distribution based on performance dynamics. Second, to scalably generate data matching the curriculum without external labels or models, a data synthesis pipeline comprising a proposer and a coder, both built on the same backbone VLM as the solver, jointly produces targeted image-QA pairs. The proposer outlines an image and a matching question, while the coder renders the visual content via executable plotting code. Experiments across seven multimodal reasoning benchmarks show that C-Vis consistently outperforms strong self-evolution baselines, and achieves performance comparable to supervised reinforcement learning methods while incurring lower training costs.",
+        "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
+        "url": "https://arxiv.org/abs/2612.15466v1",
+        "publishedAt": "2026-12-09T18:50:10.000Z",
+        "summary": "AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge and Claude: 17 million lines of Lean code that are far beyond the scale of human review. Is it a proof or a hack, and can we tell the difference? A highly intelligent system may discover ways of hijacking the verifier that we have never seen and may not anticipate.\n  We propose the $D^2$ Test (Demonstration and Diversification), which detects potential hacks by measuring their transferability across diverse tasks. It is motivated by two observations: reusing an exploit may require less intelligence than discovering it, and exploits of a shared verifier may transfer across unrelated problems. Using mathematics as a test bed, we ask weaker models to learn from a candidate proof and transfer its techniques to diverse hard problems beyond their problem-solving capabilities. Anomalous verifier acceptance suggests that an exploit, rather than mathematical insight, has transferred. A single hacked ``proof'' enables weaker models to fool the verifier on hard problems they cannot solve independently, whereas correct-proof demonstrations do not. Agent swarms further amplify this effect: a hack discovered by one agent can rapidly spread to agents working on different problems. These findings suggest a new approach to auditing superhuman intelligence: rather than asking AI judges to identify hacks, measure the consequences of their transfer. The contagious nature that makes hacks dangerous also makes them detectable.",
         "authors": [
-          "Shenglang Zhang",
-          "Xiang Ding",
-          "Zhongjian Qiao",
-          "Yaoyu Chang",
-          "Junxi Huang",
-          "Linghua Zhang",
-          "Lingfeng Li",
-          "Yan Huang",
-          "Shuang Qiu"
+          "Hongzhou Lin",
+          "Mikhail Belkin"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 11
+        "ageHours": 25
       },
       {
-        "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
-        "url": "https://arxiv.org/abs/2612.15336v1",
-        "publishedAt": "2026-12-09T17:23:17.000Z",
-        "summary": "Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across five VLM backbones spanning frozen and multimodally adapted language models, representative pruning families, and four evaluation benchmarks, we establish three key findings. First, task matching is an unreliable calibration-source heuristic. Input-representation proximity to the evaluation data does not predict post-pruning activation fidelity. Second, joint and factorized calibration are not interchangeable. A shared multimodal stream favors visual-token fidelity at the expense of textual representations, and the preferred stream is governed by whether the language model underwent multimodal adaptation during training. Third, factorization exposes asymmetric source requirements across modules that source diversity alone cannot explain. The vision encoder remains broadly robust across natural-image sources and visual domain shifts, whereas the language model degrades with generic web text and benefits from text that preserves visually grounded linguistic structure. Overall, our study reframes calibration from a fixed procedural step into a practical optimization dimension for VLM pruning, revealing cross-modal heterogeneity as a key to unlocking the performance potential of model compression.",
+        "title": "Time-Domain Similarity Search on a Reconfigurable CAM with Latch-Based Top-1 and Fixed-Radius Selection",
+        "url": "https://arxiv.org/abs/2612.15449v1",
+        "publishedAt": "2026-12-09T18:43:20.000Z",
+        "summary": "Similarity search includes pairwise distance computation followed by top candidate selection, is critical in any classification tasks spanning classical machine learning to advanced large language model. In this work, we present an energy efficient, fast and scalable time-domain similarity search engine with three contributions. First, a reconfigurable chunk interconnect supports variable vector dimensions with multiple connection configurations, reducing transmission-gate count by 79.2% versus all-to-all connection for 16 CAM chunks with 4 max connection per row. Second, a top-1 selection circuit operates directly on time-domain distances, using triggered level-sensitive latches that require fewer transistors than edge-triggered latches and provide a tunable latching window. Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a programmable time-distance of the top-1 candidate. Implemented in TSMC 28nm, we achieves 2.1 ns latency and 0.51 pJ/search, with 7.4x lower energy and 17.4x smaller area than Winner-Takes-All (WTA) tree baseline at matched accuracy of 92% on CIFAR-10.",
         "authors": [
-          "Hanyun Cui",
-          "Fansen Meng",
-          "Yuan Meng",
-          "Yufeng Yao",
-          "Kangye Ji",
-          "Zhi Wang"
+          "Md Mizanur Rahaman Nayan",
+          "Azad J Naeemi"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 11
+        "category": "Models",
+        "ageHours": 25
       },
       {
-        "title": "Multiplicity Amnesia and Paralysis in LLM Data Agents",
-        "url": "https://arxiv.org/abs/2612.15333v1",
-        "publishedAt": "2026-12-09T17:19:37.000Z",
-        "summary": "LLM agents with SQL access to data warehouses test many subgroup hypotheses and report the most striking. We study two failure modes: unassisted agents lost count of their tests and reported noise (multiplicity amnesia), while some prompted to be rigorous over-corrected and reported almost nothing (multiplicity paralysis). We compare a statistician prompt, stratified statistics, and SignalGuard, a ledger that counts every hypothesis the database evaluates and certifies findings against the correlation-adjusted breadth of the search. In two pre-registered studies (328 sessions, four frontier models) on synthetic credit warehouses with known ground truth, unassisted agents reported spurious subgroups in 18 of 28 null-warehouse sessions, against 0 of 28 for both SignalGuard and a prompted statistician (one-sided Fisher p = 6.2e-8); the statistician recovered 13.9% of planted signals, SignalGuard 55.6%. The safety gap replicated on new seeds (21 vs. 4 of 28; p = 4.6e-6). A statistician with a Benjamini-Hochberg procedure and the same statistics but no ledger was about as safe (6 of 28) and recovered more signals (69.4% vs. 57.2%). A third pre-registered study ran both protocols with two local open-weight models (656 sessions). Unassisted agents reported noise in 111 of 112 null sessions; for the primary model, Gemma 4 31B, SignalGuard reduced this to 4 and 5 of 28. It was safer than a statistician with the same statistics (5 vs. 15 of 28; Holm p = 0.017), though the arms also differ in prompt, and no safer than a prompted statistician under the Study 1 protocol (4 vs. 4 of 28). Amnesia was robust across models and studies; paralysis depended on model and prompt. For the frontier models, most protection came from a procedural prompt with correctly stratified statistics, and the pre-registered tests did not show added value from session-level accounting.",
+        "title": "Pretraining Generalizable Optimizers for Constrained Multi-Objective Optimization",
+        "url": "https://arxiv.org/abs/2612.15448v1",
+        "publishedAt": "2026-12-09T18:42:44.000Z",
+        "summary": "Pretrained optimizers have shown promise in learning reusable search strategies across black-box optimization problems. However, existing pretrained optimizers primarily address unconstrained problems, while learning-based approaches to constrained multi-objective optimization problems (CMOPs) remain largely limited to specific search mechanisms. A key challenge in learning generalizable search strategies for CMOPs is that complex interactions between objectives and constraints require dynamically balancing feasibility, convergence, and diversity across different problems and search stages. To address this challenge, we propose \\textbf{UniCMO}, a pretrained \\textbf{Uni}fied \\textbf{C}onstrained \\textbf{M}ulti-Objective \\textbf{O}ptimizer that learns to generate candidate populations conditioned on current and historical search states. UniCMO learns dimension-general, constraint-aware search representations to share search knowledge across problems and exploits problem-specific population structures to translate this knowledge into adaptive search behaviors. It first learns from the complementary optimization experience of multiple evolutionary algorithms and then refines its strategies through feedback from its own search. Experiments demonstrate the generalization and dimensional scalability of UniCMO, with a single model surpassing the strongest teacher in seven of eight hypervolume ratio comparisons and achieving the highest aggregate ratios across all evaluated dimensionalities in out-of-distribution settings.",
         "authors": [
-          "Peter S. Eldridge",
-          "Mateusz Faltyn",
-          "Minh Nguyen"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 11
-      },
-      {
-        "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
-        "url": "https://arxiv.org/abs/2612.15332v1",
-        "publishedAt": "2026-12-09T17:19:04.000Z",
-        "summary": "Accurate minute-scale forecasting of AI data-center power demand is important for cooling-system operation and grid coordination. Using GPU-level telemetry from the MIT Supercloud dataset, we show that 88% of the squared five-minute changes in aggregate GPU power arise from fluctuations within running jobs, motivating a bottom-up forecasting approach. We propose a bottom-up predictor-corrector (BUPC) framework that combines a quantile PatchTST with an adaptive cross channel corrector to forecast individual GPU power trajectories and aggregate demand. Using 30 days of telemetry and six held out test days, BUPC achieves mean absolute errors of 1.3% and 2.1% of average GPU load at 5- and 30-minute horizons, respectively. Compared with a Long Short-Term Memory (LSTM) baseline, BUPC reduces mean absolute scaled error (MASE) by 9.5% and 3.9% at these horizons and improves upon a zero-shot foundation model by 5.5% at 30 minutes. The forecasts are also evaluated using a simulated cooling plant, where improvements in GPU-load forecasting do not consistently translate into better cooling-power predictions. Adaptive conformal prediction intervals achieve approximately 90% aggregate coverage, although reliability deteriorates during synchronized GPU-power drops. These results demonstrate the potential and limitations of GPU level probabilistic forecasting for data-center power management.",
-        "authors": [
-          "Kristian Dalland",
-          "Hannan Chen",
-          "Kyongmin Yeo",
-          "Jiri Navratil",
-          "Souma Chowdhury",
-          "Jie Zhang",
-          "Ehsan Esfahani"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 11
-      },
-      {
-        "title": "From Sensing to Action: 99 Percent Accurate, and Still the Wrong Decision?",
-        "url": "https://arxiv.org/abs/2612.15331v1",
-        "publishedAt": "2026-12-09T17:18:33.000Z",
-        "summary": "Wearable computers increasingly not only recognize what happens on and around the body, but act on it: they call for help, give health advice and intervene. In this paper I argue that sensing accuracy alone is not a sufficient criterion for such systems, because accuracy is a property of the sensor, while trust is a property of the decision. I propose an evidence ladder of five steps - signal fidelity, cross-X generaliza-tion, decision utility, intervention efficacy and outcome relevance - and show with examples from the literature and from our own work at TECO/KIT that passing one step does not imply readiness for the next. One example is our re-evaluation of five PPG-based glucose estimation methods on 4626 participants: tested on an independent dataset, all five methods reached R^2 < 0, while 100% of their estimates still fell into the clinically acceptable zones A and B of the Clarke error grid. I discuss typical evaluation pitfalls (data leakage, context-blind metrics, base rates and person-specific bias) and derive acceptance criteria from the intended use and the cost of errors instead of universal accuracy thresholds. In sum, a trustworthy closed loop needs uncertainty-aware decisions, light personalization, safety bounds and the explicit option not to act. The article is based on my keynote at the UbiSense Workshop at UbiComp/ISWC 2026 in Shanghai (October 12, 2026), both the slides and the transcript.",
-        "authors": [
-          "Michael Beigl"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 11
-      },
-      {
-        "title": "Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play",
-        "url": "https://arxiv.org/abs/2612.15329v1",
-        "publishedAt": "2026-12-09T17:17:39.000Z",
-        "summary": "Large language model (LLM) agents are entering algorithmic pricing. We study specific LLM deployments, each defined by a model, an objective prompt and a market-history format, in repeated Bertrand duopolies with homogeneous goods, and ask three game-theoretic questions. First, would firms choose them? We estimate a game in which firms choose among twelve pricing algorithms, four deployments and eight tuned standard methods, and compute all its Nash equilibria. Replacing a standard method by Gemini reading period-by-period histories (GR) raises profit significantly only if the replaced method is a rule-based repricer. Yet GR is a best reply to itself, and mutual adoption is the unique equilibrium of the estimated game. Making GR available raises the equilibrium price elevation, the realized share of the monopoly markup, from 0.35-0.39 to 0.88; under resampling, GR is played in some equilibrium in every replicate, while uniqueness holds in 43%. Second, do the agents punish deviations? Forced price cuts from identical logged states reveal a one-period matching response that deters a cut only for discount factors of at least 0.9; agents reading summaries of the same data do not respond. Third, do they unravel? Given full market rules and an announced end, agents first undercut the monopoly price one or two periods before the end in 78 of 80 runs, at every tested horizon from 2 to 300, although backward induction prescribes marginal-cost pricing. Told that the rival is the same model, they hold the monopoly price through the last period in 57 of 60 runs; we show that, against a rival expected at the monopoly price, this is a best reply only under beliefs in which the rival's price depends on one's own, such as near-certain mirroring.",
-        "authors": [
-          "Martin Bichler",
-          "Philip Hierhager",
-          "Kassian Köck",
-          "Fabian Pieroth"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 11
-      },
-      {
-        "title": "AI as an epistemic enhancer and its role in scientific understanding",
-        "url": "https://arxiv.org/abs/2612.15328v1",
-        "publishedAt": "2026-12-09T17:17:13.000Z",
-        "summary": "This short essay overviews the history of using AI in physical sciences pre-deep learning and compares AI tools to other epistemic enhancers. It then discusses the difference between scientific discovery and understanding and the participation of human scientists.",
-        "authors": [
-          "Iulia Georgescu"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Products",
-        "ageHours": 11
-      },
-      {
-        "title": "LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4",
-        "url": "https://arxiv.org/abs/2612.15324v1",
-        "publishedAt": "2026-12-09T17:14:21.000Z",
-        "summary": "We present LeanASP, a self-contained formalisation of the stable-model semantics of Answer Set Programming in Lean 4, using only standard library and containing no sorry. Every definition in the is executable, and every semantics in the chain -- reduct, completion, formulas, here-and-there, extensions -- is proved to agree with the Gelfond-Lifschitz in minimality form, Fages' tightness theorem, Lin-Zhao its proper loop form, Pearce's equilibrium characterisation, equivalence as here-and-there equivalence (Lifschitz-Pearce-Valverde), and Lifschitz-Turner splitting theorem. Because the definitions compute, development doubles as an ASP solver: it enumerates answer sets, exports clingo syntax, propagates through the well-founded window, and its output cross-checked element-by-element against clingo on a suite of worked and puzzles.",
-        "authors": [
-          "Nelson Higuera Ruiz"
+          "Weibo Gao",
+          "Xingyu Wu",
+          "Kay Chen Tan"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Models",
-        "ageHours": 11
+        "ageHours": 25
       },
       {
-        "title": "Anomalous API Request Detection using LLM-Assisted Factorized Naive Bayes",
-        "url": "https://arxiv.org/abs/2612.15320v1",
-        "publishedAt": "2026-12-09T17:13:17.000Z",
-        "summary": "Detecting malicious API requests is difficult because legitimate changes, such as newly deployed endpoints, can be as rare as previously unseen attacks. A detector based on rarity alone therefore produces excessive false positives or misses novel threats. We present an unsupervised detection framework for general API request logs that combines Factorized Naive Bayes with lexical n-gram analysis and LLM-assisted triage. The framework normalizes each URI into a stable pattern signature and represents each request with more than 60 behavioral, structural, and contextual features. It converts the resulting joint probability into a surprise score, applies power-law damping, and weights the score by the amount of historical support for the pattern. This reliability weighting acts as Bayesian shrinkage: estimates from sparse patterns are treated cautiously, while well-supported patterns retain their full statistical strength. Reliability-tiered thresholds and a gated OR rule combine the probabilistic score with an independent lexical rarity signal. A multi-stage pipeline then removes scanner and benign noise, deduplicates related anomalies, and uses an LLM to perform automated L1 SOC triage. We evaluated the framework on billions of HTTP requests collected over 10 days. The statistical stage flagged 0.00003% of requests, and the complete pipeline reduced the output to 2-5 prioritized threats per day. On a held-out set of 71 novel suspicious patterns, tiered thresholding achieved 100% recall with a 0.006% absolute increase in the false-positive rate. Live validation shows that the stages serve complementary roles: the statistical model provides broad recall, while LLM-assisted triage assesses impact and prioritizes analyst response.",
+        "title": "Training LLMs to Guide Research by Studying AI Research Papers",
+        "url": "https://arxiv.org/abs/2612.15445v1",
+        "publishedAt": "2026-12-09T18:40:59.000Z",
+        "summary": "Training language models to make progress on open-ended research problems is difficult because useful feedback is hard to predictably attribute to individual research decisions, such as proposing an idea, developing a method, or designing an experiment. Directly specifying rewards for such intermediate decisions can also become overly prescriptive, narrowing what counts as a promising strategy to make progress. In AI research, even obtaining sufficient reliable, not noisy feedback is quite expensive. We introduce PESTO, or \"Paper-Extracted Surrogate Task Optimization\", an approach for improving a model's ability to provide research guidance by learning from focused research tasks from scientific papers. We decompose papers into connected decisions such as identifying literature gaps, proposing methods, designing experiments, and interpreting results, and turn them into shorter-horizon problems with criterion-level rubric rewards. Applying this construction across many papers makes individual decisions easier to evaluate while drawing supervision from a broad range of published research approaches. We train a 27B-parameter model with SFT followed by RL on tasks derived from ICML, ICLR, NeurIPS, and arXiv papers on AI/ML. Training improves performance on held-out research tasks and transfers to more open-ended settings where proposed ideas need to be implemented and evaluated. PESTO improves downstream research outcomes and shows qualitative evidence of broader exploration. In a case study, it develops an extension that improves upon the reproduced baseline of an ICML 2026 oral paper excluded from our training corpus.",
         "authors": [
-          "Amir Mukeri",
-          "Ramesh Dhanalakota",
-          "Himanshu Gupta",
-          "Rakesh Mishra"
+          "Yuxiao Qu",
+          "David Acuna",
+          "Jan Kautz",
+          "Ruslan Salakhutdinov",
+          "Aviral Kumar"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Models",
-        "ageHours": 11
+        "ageHours": 25
+      },
+      {
+        "title": "Can Language Models Learn from Failures Alone at Test Time?",
+        "url": "https://arxiv.org/abs/2612.15433v1",
+        "publishedAt": "2026-12-09T18:33:24.000Z",
+        "summary": "Test-time training (TTT), where language models (LMs) undergo parameter updates during inference, has emerged as a promising approach for adapting LMs to individual problems. Prior work on problem-specific TTT often operates in hill-climbing settings, where candidate solutions can be evaluated with a fine-grained scalar reward. This paper asks: how far can test-time training go when learning only from failures, without such fine-grained feedback? We adapt a range of existing optimization methods to this regime and propose Controlled Redistribution (CoRed), which treats failure-only TTT as controlled reshaping of the model's token-level predictive distribution. Across countdown games, math, and code tasks, CoRed improves both solvability and sample efficiency. On challenging math problems, CoRed enables Qwen3-4B-Instruct to solve more than as many problems as the frozen base model within 4,096 attempts, while substantially reducing the number of attempts required to reach the first correct solution on problems that the base model can eventually solve within 4,096 attempts. Our results demonstrate that substantial test-time adaptation is possible even when learning from failures alone.",
+        "authors": [
+          "Songtao Wang",
+          "Quang Hieu Pham",
+          "Xi Ye"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 25
+      },
+      {
+        "title": "$π^2$-Flow: Analyzing and Improving $π$-Flow",
+        "url": "https://arxiv.org/abs/2612.15428v1",
+        "publishedAt": "2026-12-09T18:29:36.000Z",
+        "summary": "Few-step distillation of diffusion models is widely performed with distribution matching distillation (DMD), which achieves high visual quality at the cost of sample diversity. Recently, $π$-Flow has emerged as a promising alternative that preserves diversity by training a velocity policy to imitate the teacher along student-generated trajectories, yet it still lags behind DMD in visual quality, especially at 2 NFE. In this work, we show that this gap stems from state-dependent teacher reliability: while $π$-Flow queries the teacher at student-generated states, a diffusion teacher is reliable only near its own trajectories, and errors accumulated over a long jump carry queries into regions where teacher supervision breaks down. Building on this analysis, we introduce $π^2$-Flow, a progressive $π$-Flow distillation framework that keeps supervision within reliable regions. To learn a strong 4-NFE model, $π^2$-Flow trains the student with on-policy $π$-Flow under a jump-length curriculum that gradually expands queries from short to long jumps. To avoid querying the teacher after long jumps at fewer steps, we further distill this 4-NFE model into a 1-2 NFE student by imitating the frozen 4-NFE policy along a small, fixed set of its trajectories. Across Qwen-Image and Wan2.1 (1.3B and 14B), $π^2$-Flow outperforms prior $π$-Flow-based methods and closes the quality gap with DMD at 4 and 2 NFE (1 NFE on Qwen-Image), while preserving higher overall sample diversity.",
+        "authors": [
+          "Yong-Hyun Park",
+          "Guande He",
+          "Jiatao Gu",
+          "Xun Huang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 25
       }
     ],
     "news": [
+      {
+        "title": "Gemini in Chrome can now automatically apply saved AI skills",
+        "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
+        "publishedAt": "2026-12-10T18:49:39.000Z",
+        "summary": "You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions.",
+        "authors": [
+          "Aisha Malik"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 1
+      },
+      {
+        "title": "Accurate, robust transcription for real-world audio",
+        "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+        "publishedAt": "2026-12-10T17:06:40.000Z",
+        "summary": "",
+        "authors": [],
+        "source": "Google DeepMind",
+        "feed": "Google DeepMind Blog",
+        "provenance": "https://deepmind.google/blog/rss.xml",
+        "category": "General",
+        "ageHours": 2
+      },
+      {
+        "title": "Instinct brings its AI agent to Google Messages with RCS support",
+        "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+        "publishedAt": "2026-12-10T16:39:55.000Z",
+        "summary": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download.",
+        "authors": [
+          "Sarah Perez"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Research",
+        "ageHours": 3
+      },
+      {
+        "title": "Muse now integrates with Adobe, HubSpot, and more business platforms",
+        "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
+        "publishedAt": "2026-12-10T16:00:00.000Z",
+        "summary": "Muse already works with dozens of other popular business apps like Shopify and Slack, and will now also connect to Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero, and Zendesk.",
+        "authors": [
+          "Aisha Malik"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 4
+      },
+      {
+        "title": "Sunflower’s AI email app is designed to make your inbox a calmer place",
+        "url": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/",
+        "publishedAt": "2026-12-10T15:20:13.000Z",
+        "summary": "With $4.2 million in seed funding, Sunflower uses AI to personalize your inbox, reduce clutter, and help you respond to emails in your own voice.",
+        "authors": [
+          "Sarah Perez"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 4
+      },
+      {
+        "title": "Investing in San Francisco",
+        "url": "https://openai.com/index/investing-in-san-francisco-housing",
+        "publishedAt": "2026-12-10T15:00:00.000Z",
+        "summary": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
+        "authors": [],
+        "source": "OpenAI",
+        "feed": "OpenAI News",
+        "provenance": "https://openai.com/news/rss.xml",
+        "category": "General",
+        "ageHours": 5
+      },
+      {
+        "title": "Nscale’s Anthropic data center on hold as Nvidia’s austerity bites",
+        "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
+        "publishedAt": "2026-12-10T14:58:02.000Z",
+        "summary": "Nvidia's austerity era appears to be hitting Nscale, which says it's halting construction at a data center being built for Anthropic.",
+        "authors": [
+          "Tim De Chant"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 5
+      },
+      {
+        "title": "Honoring human rights defenders",
+        "url": "https://openai.com/index/honoring-human-rights-defenders",
+        "publishedAt": "2026-12-10T14:00:00.000Z",
+        "summary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
+        "authors": [],
+        "source": "OpenAI",
+        "feed": "OpenAI News",
+        "provenance": "https://openai.com/news/rss.xml",
+        "category": "General",
+        "ageHours": 6
+      },
+      {
+        "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "publishedAt": "2026-12-10T13:59:25.000Z",
+        "summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+        "authors": [],
+        "source": "Google DeepMind",
+        "feed": "Google DeepMind Blog",
+        "provenance": "https://deepmind.google/blog/rss.xml",
+        "category": "General",
+        "ageHours": 6
+      },
+      {
+        "title": "Palantir alums hit $1.35B valuation betting on what AI coding tools miss",
+        "url": "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/",
+        "publishedAt": "2026-12-10T13:00:00.000Z",
+        "summary": "Conduct's valuation has jumped 4.5-fold in less than six months as investors double down on AI-driven software modernization for enterprises.",
+        "authors": [
+          "Jagmeet Singh"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Products",
+        "ageHours": 7
+      },
+      {
+        "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
+        "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+        "publishedAt": "2026-12-10T05:00:00.000Z",
+        "summary": "A new system enables large language models (LLMs) to more effectively solve complicated, real-world problems, by helping the model choose the right tool for the task at hand. For instance, while an LLM may use textual reasoning for some tasks, like generating document summaries, it could more effectively tackle others, like multistep robot planning tasks, using a specialized optimization solver.&nbsp; Developed by researchers at MIT, Harvard, and the MIT-IBM Computing Research Lab, this automatic reasoning system guides the LLM to select the right solving strategy, such as optimization, format the problem correctly for that method, and then, if necessary, use a solver to generate a solution. “Rather than trying to build one all-powerful LLM that remembers everything and can answer every question, we think a better way is to ask foundation models to use the right mathematical and engineering tools for each domain,” says senior author Chuchu Fan, an associate professor in the MIT Department of Aeronautics and Astronautics (AeroAstro) and a principal investigator in the MIT Laboratory for Information and Decision Systems (LIDS). The new system learns to adaptively select the best solving strategies based on problem descriptions, rather than relying on fixed templates that can constrain an LLM’s reasoning and hamper accuracy. When tested using realistic problems from dozens of domains, the system improved the average accuracy of LLMs by more than 34 percent. It also enabled LLMs to better solve unseen problems in unfamiliar domains. In the long run, this reasoning system would help LLMs utilize powerful engineering tools for intricate and elaborate problems, such as planning interdependent tasks for factory robots or coordinating deliveries across multiple locations. Fan is joined on the paper by lead author Yilun Hao, an AeroAstro graduate student; Ruixiao Yang, an AeroAstro graduate student; Hudson Hilal, an MIT undergraduate; Yongchao Chen PhD ’26 (jointly at MIT and Harvard); and Kaizhi Qian, Yada Zhu, and Yang Zhang of the MIT-IBM Computing Research Lab. The research will be presented at the Conference on Neural Information Processing Systems. Strategic solutions While LLMs have demonstrated exceptional natural language reasoning capabilities, some challenging problems may require specialized mathematical solvers or planning software to find better solutions.&nbsp; &nbsp; “These solution paradigms provide different computational capabilities. For LLMs to do this kind of reasoning, the challenge is to first choose an appropriate solving paradigm and then formulate the problem correctly within that solving paradigm,” Hao explains. This is especially hard for LLMs because&nbsp;the right computational approach may not be obvious from the problem description, and the problem description may not provide enough explicit information. For instance, the objectives and constraints in an optimization problem could be muddled by implicit language. In addition, there are many types of solution software, from planning frameworks to mathematical solvers, and some problems could be solved using multiple tools. To help LLMs tackle challenging problems using the best solution strategy, the MIT researchers developed a multistep reasoning system called AlgoPilot. The system’s first component, known as SteerLLM, reads the input problem and determines which of five solution paradigms to use, including natural language, code generation, and three types of engineering solvers. SteerLLM also decides whether additional guidance is needed to effectively formulate the problem, based on how complicated the formulation is. “Guidance is often needed for more complex problems, but for simpler problems that could be easily solved with textual reasoning or simpler code writing, guidance can drive up the computational costs or even disrupt the model’s reasoning process,” Hao explains. When guidance is needed, the second component, GuideLLM, generates step-by-step directions to formulate the problem using templates that include all the necessary information for that solution method.&nbsp; In a sense, GuideLLM provides a “recipe” for how to summarize and encode the decision variables, objectives, and constraints from the problem’s description so it can be solved using a mathematical formula or engineering tool. Then the third component, ExecuteLLM, takes the guidance and problem description, formulates it for the given solution method, and executes the solver to output the solution. To keep the computational costs of their system low, the researchers used small models for SteerLLM and GuideLLM, which they finetuned for their respective tasks. The biggest challenge came when finetuning GuideLLM. The researchers wanted the model to produce guidance that contained all useful information for problem formulation in each domain. This required them to carefully inspect training examples to eliminate useless information and filter for the most effective guidance.&nbsp; Capturing the essentials When tested on 13 benchmark datasets covering 66 unique problem domains, AlgoPilot improved the average accuracy of an LLM from about 38 percent to 72 percent. In addition, it outperformed a state-of-the-art LLM prompting method by nearly 12 percent. They also tested its ability to generalize by paraphrasing the problem descriptions and evaluating AlgoPilot using unseen domains and benchmark datasets. Their method still outperformed baselines by a significant margin. Importantly, AlgoPilot learns to select the best solution method despite how problems are originally categorized.&nbsp; In addition, the researchers found they could transfer the SteerLLM and GuideLLM modules to different LLMs for execution and see significant gains in performance. “That shows that AlgoPilot captures the underlying essentials of the problem-solving process. For real-world applications, this is useful because it could be easier to adapt the system to other types of tasks and models without another round of data collection or retraining from scratch,” Hao says. Next, the researchers plan to enable AlgoPilot to perform multi-round problem-solving and use multiple solution paradigms to tackle especially thorny problems. They are also applying these techniques to visual reasoning and planning problems. This research was supported, in part, by the MIT-IBM Watson AI Lab, now the&nbsp;MIT-IBM Computing Research Lab.",
+        "authors": [
+          "Adam Zewe | MIT News"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Research",
+        "ageHours": 15
+      },
       {
         "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
         "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
@@ -312,182 +469,30 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 2
-      },
-      {
-        "title": "Nvidia just issued a slew of new warnings about problems with its business",
-        "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
-        "publishedAt": "2026-12-10T00:38:14.000Z",
-        "summary": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles.",
-        "authors": [
-          "Julie Bort"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Policy",
-        "ageHours": 3
-      },
-      {
-        "title": "Former product chief at X launches trust infrastructure startup called Foil",
-        "url": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
-        "publishedAt": "2026-12-09T22:26:39.000Z",
-        "summary": "A new startup seeks to help companies tell the difference between good bots and bad bots, as agents increasingly become integrated into the flow of digital life.",
-        "authors": [
-          "Lucas Ropek"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Research",
-        "ageHours": 6
-      },
-      {
-        "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
-        "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/",
-        "publishedAt": "2026-12-09T22:19:32.000Z",
-        "summary": "Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion.",
-        "authors": [
-          "Julie Bort"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 6
-      },
-      {
-        "title": "Tackling society’s biggest challenges with interdisciplinary expertise",
-        "url": "https://news.mit.edu/2026/tackling-biggest-challenges-with-interdisciplinary-expertise-1209",
-        "publishedAt": "2026-12-09T22:15:00.000Z",
-        "summary": "Since admitting its first cohort of students in 2016, MIT's&nbsp; PhD Program in Social and Engineering Systems (SES), launched by the&nbsp; Institute for Data, Systems, and Society (IDSS), has developed a community of students and alumni dedicated to tackling society’s biggest challenges with interdisciplinary expertise. The program currently comprises 52 students and 38 alumni. “The biggest problems don’t fall squarely under only engineering, or under only the social sciences. To really address these problems, you need to apply statistics and data science, along with other disciplines,” said Fotini Christia, IDSS director and Ford International Professor of Social Sciences in the MIT Department of Political Science. “In the past 10 years, we’ve seen the world start to catch up with SES’s vision, and I think there’s no moment better than this one to signal that this is exactly the way to approach important questions.” In October, SES celebrated its 10th anniversary with a daylong symposium featuring insights from program leaders, panel discussions of students and alumni, and a keynote presentation from Paolo Bertolotti PhD ’22, CEO and co-founder of ModernFi. Building a culture and a community From the beginning, the mission of IDSS (which began in 2015) has focused on addressing complex societal problems using techniques from data analytics, information and decision systems, and social sciences. A key component of this effort is working across traditionally siloed disciplines and developing researchers who have equal levels of expertise in the areas of data science and statistics, as well as the social sciences — integrated with a depth of knowledge in their specific research domains.&nbsp; “In conceiving the academic programs for IDSS, we were very deliberate about nurturing ‘trilingual’ students,” said&nbsp;Munther Dahleh, founding director of IDSS and the William A. Coolidge Professor, Electrical Engineering and Computer Science at MIT. “In addition to being experts in statistics and information sciences, they would need a deep understanding of social and institutional behavior, alongside expertise in their chosen research domains. It was clear that the nervous system of this mission was going to be the students. Building the doctoral program was not just about bringing people together, but also about developing a culture, a language, and a way of thinking about problems.” The IDSS community, including SES students, became engaged in a number of critical problems that emerged over the 10 years since the program’s launch. In 2020, IDSS researchers developed &nbsp;an online modeling tool that helped organizations quickly perform a detailed cost analysis to inform their Covid-19 testing plans. A key aspect of funding this community of students is the &nbsp;Michael Hammer Fellowship Fund , established in 2017 by Phyllis Thurm Hammer and the Hammer family, in memory of Michael M. Hammer ’68, SM ’70, PhD ’73. There are now 47 Hammer Fellows, including 39 doctoral students and alumni and eight postdocs. Nearly half of SES students are Hammer Fellows. “Without the flexibility that this fellowship provided,” said Erin Walk PhD&nbsp;’24, “I would not have been able to pursue the interdisciplinary work which became the focus of my PhD ... I work in the intersection of political science and computation, focusing on understanding U.S. political polarization through analysis of social media and other large data sources. Given the different funding models across MIT departments, interdisciplinary research can present logistical challenges in funding, and fellowships such as the Hammer Fellowship are critical in bridging that gap and enabling students to collaborate across departments.” SES research in action Research by SES students spans a wide variety of fields and applications, including climate, health, automation and robotics, technology policy, transportation, social networks and communications, and more. Nearly half of current SES alumni work in industry, and approximately a quarter of alumni are in tenure-track faculty roles. Throughout the SES10 symposium, panels discussed research across several different domains — providing perspectives from both industry and academia. The “Emerging Research” panel, moderated by&nbsp; Gioele Zardini , assistant professor in the MIT Department of Civil and Environmental Engineering, included&nbsp; Abdullah Almaatouq , &nbsp;Navid Azizan , and&nbsp; Cathy Wu (all MIT faculty), and&nbsp; Manxi Wu of the University of California at Berkeley. Panelists discussed research across domains — including the overarching challenge of trying to optimize real systems in a scalable, feasible way, as well as how their own research has evolved. \"I watched my colleagues spend years formulating problems and designing custom algorithms to solve them. It took a long time to get to the insight. Often, they had to simplify the problem until it was no longer quite the one they wanted to solve,” said Cathy Wu. “After developing an algorithm, they would add back some of those complications. The whole process could take years or decades, and it did not seem scalable. I call this ‘the long tail of optimization’ in transportation. I see it in energy systems, too, and in other systems that people model mathematically. That inspired me to look for a more streamlined, automatic approach, and coincided with renewed interest in reinforcement learning.\" Alexandre Jacquillat , associate professor in the MIT Sloan School of Management, moderated a panel on “Data-driven Decision Making,” including&nbsp; Hussein Mozannar of Microsoft AI,&nbsp; Elijah Pivo of MIT Sloan,&nbsp; Yunzong Xu of the University of Illinois at Urbana-Champaign, and&nbsp; Peter Zhang of Carnegie Mellon University and Heinz College. Pivo had previously worked at a robotics company and now works to create a faster simulation algorithm to help decision-making for organ transplantation policies. “The keys are choosing which metrics are important, and making those metrics as intuitive as possible,” said Pivo. All emphasized the value of their experiences at SES in helping them to better understand the role of humans in a system, and to integrate this understanding with technical expertise to better identify and tackle real problems. “It’s critical to know how to formulate a problem, to represent it in a rigorous format,” said &nbsp;Zhang . “It’s also important, from the beginning, to have problem-driven thinking, seeking out the most important real-world problems.” Going forward in the age of AI The 10 years since the beginning of the SES program have been filled with advances in AI that have irrevocably changed the landscape of how systems are researched and deployed.&nbsp; Manish Raghavan , assistant professor at MIT Sloan, moderated a panel focusing on AI, including&nbsp; Jessy Xinyi Han of the Broad Institute of MIT and Harvard,&nbsp; Manon Revel of Google DeepMind,&nbsp; Michelle Vaccaro&nbsp; of Harvard Business School, and&nbsp; Cate Heine of AI Security Institute. Panelists provided perspectives on the inherent opportunities, balancing the increased productivity offered by AI (such as lessening the need to write and debug code) with important considerations. “Humans have a key role in asking the right questions, and defining a clear goal,” said Han. “There is a convenience that can be offered by AI, but also a consciousness that humans bring, in that we are responsible for the choices. Humans need to understand what AI can and cannot do, interpret the data, and make sure the technology is not causing harm.” SES graduate and co-founder of ModernFi Paolo Bertolotti presented a keynote about entrepreneurship and AI. His strong background in economics, combined with looking through the lens of complex societal problems, ultimately led him to form ModernFi, a financial technology company offering deposit networks owned by banking institutions of all sizes. Small and mid-sized banks — relied upon by many individuals and small businesses nationwide — can greatly benefit from new tools to manage and grow their funding. He discussed the need for strong foundations in both technology and social science, as advances and discoveries in technology will only increase, and societal challenges require more than just technological understanding. “We all choose a path, whether it is industry, academia, or entrepreneurship,” said Bertolotti. “Whatever path you choose, all of us within SES are looking to drive impact and make a positive contribution.”",
-        "authors": [
-          "Stefanie Koperniak | Institute for Data, Systems, and Society"
-        ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
-        "category": "Models",
-        "ageHours": 6
-      },
-      {
-        "title": "Nvidia has reduced CEO Jensen Huang&#8217;s salary to $1",
-        "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
-        "publishedAt": "2026-12-09T21:48:56.000Z",
-        "summary": "In an 8-K notice filed after the closing bell on Wednesday, the company announced that CEO Jensen Huang's salary would be reduced to $1 through the end of the fiscal year.",
-        "authors": [
-          "Russell Brandom"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 6
-      },
-      {
-        "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
-        "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
-        "publishedAt": "2026-12-09T21:17:22.000Z",
-        "summary": "A neolab says it will go deep inside neural networks to understand how generative AI understands the physical world.",
-        "authors": [
-          "Tim Fernholz"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Products",
-        "ageHours": 7
-      },
-      {
-        "title": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
-        "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
-        "publishedAt": "2026-12-09T20:53:13.000Z",
-        "summary": "Republican lawmakers may face more constituent pressure after the midterm elections proved how unpopular data centers are among voters.",
-        "authors": [
-          "Amanda Silberling"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Policy",
-        "ageHours": 7
-      },
-      {
-        "title": "AI’s Jevons paradox may be losing steam",
-        "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
-        "publishedAt": "2026-12-09T20:04:30.000Z",
-        "summary": "New research from Citadel Securities and corporate spending platform Ramp suggests AI's Jevons paradox, which has justified the AI infrastructure spending boom, is starting to show cracks.",
-        "authors": [
-          "Rebecca Bellan"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 8
-      },
-      {
-        "title": "Data centers can produce pollution that is detectable from space, MIT study finds",
-        "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
-        "publishedAt": "2026-12-09T19:20:00.000Z",
-        "summary": "Some artificial intelligence data centers consume as much energy as a small city. The facilities can house tens of thousands of computers that run around the clock, requiring enormous amounts of electricity to power and cool. Many data centers are powered by natural gas turbines, which can be potent sources of air pollution if they lack emissions controls.&nbsp; Now MIT aerospace engineers have found that one of the largest AI data centers in the United States is producing air pollution that is detectable from space. They say it is the first time scientists have used satellite observations to quantify a data center’s emissions.&nbsp; In a study appearing today in the Proceedings of the National Academy of Sciences , the researchers report using satellite data to estimate nitrogen oxide (NOx) emissions in and around the site of the SpaceX Colossus 2 data center.&nbsp; Colossus 2 is located in Memphis, Tennessee, and is currently one of the largest, most energy-intensive data centers in the United States. The “hyperscale” facility began operating in January 2026 and has mainly been powered by temporary trailer-mounted gas turbines; Colossus 2 is expected to eventually install a permanent turbine fleet with emissions-control technology. The team analyzed satellite data from August 2025 through August 2026, before and after the data center came online. They detected a strong increase in average concentrations of NOx emissions in the region after Colossus 2 began operating. Emissions continued to increase, with an average emissions rate of 870 kilograms per hour.&nbsp; “Hopefully what we will see over time is that the emissions go down as the fleet is updated,” says study author Daniel Varon, assistant professor of aeronautics and astronautics at MIT. “We’ve shown that satellites are a tool for monitoring air pollution from hyperscale AI data centers.”&nbsp; The study’s co-authors are Kevin Gauld, an MIT AeroAstro graduate student, and Nicholas Balasus and Daniel Cusworth of Carbon Mapper, a California-based nonprofit that uses satellite technology to study point-source emissions. Emerging emissions Varon’s group uses satellite data to quantify air pollution and greenhouse gas emissions from human activities such as agriculture, waste management, and fossil fuel production. The researchers were wrapping up a project on power plants when they realized a new emissions source was emerging, in the form of AI data centers. “To power data centers, there are projections of as much as 150 gigawatts of behind-the-meter gas turbine capacity that will be built out in the U.S. over the next few years,” Varon notes. “So they could become a bigger source of air pollution. And our question was: Can satellites detect emissions from these data centers?”&nbsp; The team looked to NASA’s TEMPO (Tropospheric Emissions: Monitoring Pollution) satellite, which launched in April 2023. The satellite monitors air quality over North America by taking hourly measurements of ozone, nitrogen oxide, formaldehyde, and other aerosols in the atmosphere. The researchers focused on nitrogen oxides (NOx), which are commonly emitted by gas turbines. These compounds are a key contributor to smog, ozone, and acid rain, and can cause serious respiratory and cardiovascular effects.&nbsp; To test whether the satellite could pick up NOx emissions from a data center, the researchers honed in on Colossus 2, the largest data center, in terms of power capacity, in the U.S. to date.&nbsp; “The power generation of Colossus is very high,” Varon says. “This is a gigawatt-scale facility. A big coal-fired power plant is also gigawatt scale.” Data’s pollution The team compiled TEMPO’s hourly measurements of NOx taken every hour between August 2025 and August 2026 in the region around Colossus 2. The satellite’s observations are relatively coarse, with a resolution of about 4 square kilometers. To increase their sensitivity and zero in on the emissions directly from the data center, the researchers aggregated the hourly measurements into two-week averages, adjusting for wind direction at any given hour.&nbsp; “Even though we have these noisy and coarse single-pass estimates of NOx, by averaging over two weeks, we can improve our sensitivity to plumes,” explains Gauld, the study’s lead author. The team validated their estimates by doing a similar analysis for seven independent U.S. power plants. Power plants in the U.S. are required to report in-stack monitoring — measurements of emissions that are taken directly from a power plant’s smokestacks. The researchers analyzed TEMPO measurements of NOx concentrations to estimate the emissions around each of the seven power plants. They compared these estimates to each plant’s reported in-stack measurements.&nbsp; They calibrated the satellite estimates to match the actual, in-stack measurements, and then made the same calibration for the satellite’s estimates of Colossus 2’s emissions.&nbsp; “The calibration process makes our estimations correct for U.S. power plants, so we can increase our certainty on Colossus’ emissions as well,” Gauld says. The team’s analysis revealed a clear trend: Up until late 2025, TEMPO observed no detectable emissions from the region surrounding Colossus 2 at the time it was being built. The satellite detected the first plume of NOx in late 2025 from a generating station about 1 mile south of the data center. Colossus 2 officially began operating in January 2026, at which point the satellite began recording a steady increase in emissions, through August 2026.&nbsp; The team observed the highest emissions rate in August 2026, at 1,250 kilograms of NOx emitted per hour. Over the entire study period, the average emissions rate from Colossus 2 was about 870 kilograms per hour. This rate is 19 times higher than what the data center is expected to emit if it is powered by turbines with standard emissions-control technology, according to the researchers. “Turbines that are not equipped with this technology will emit a lot of NOx, which is what we’re seeing,” Varon says.&nbsp; The data center is in the process of installing emissions controls, and the researchers note that as of July 2026, the facility has installed 14 of 69 turbines with selective catalytic reduction (SCR) technology — the standard that is also used in power plants and can remove more than 90 percent of nitrogen oxides from smokestacks and exhaust pipes.&nbsp; The team plans to continue monitoring Colossus 2 and other large-scale data centers using TEMPO and other satellites.&nbsp; “We’ve shown a way to monitor these sites that don’t have in-stack monitoring and don’t have ground validation tools,” Gauld says. As demand for AI drives the expansion of data centers across the U.S., he adds, “We can use satellites to understand how these new sources of air pollution evolve over time.”&nbsp;",
-        "authors": [
-          "Jennifer Chu | MIT News"
-        ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
-        "category": "Products",
-        "ageHours": 9
-      },
-      {
-        "title": "Claude&#8217;s new explore page will let you find artifacts created by your colleagues",
-        "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
-        "publishedAt": "2026-12-09T19:00:00.000Z",
-        "summary": "Anthropic is also releasing a curated page of public artifacts.",
-        "authors": [
-          "Ivan Mehta"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 9
-      },
-      {
-        "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-        "url": "https://openai.com/index/violence-interventions-in-chatgpt",
-        "publishedAt": "2026-12-09T18:00:00.000Z",
-        "summary": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
-        "authors": [],
-        "source": "OpenAI",
-        "feed": "OpenAI News",
-        "provenance": "https://openai.com/news/rss.xml",
-        "category": "Models",
-        "ageHours": 10
+        "ageHours": 18
       }
     ],
     "threads": []
   },
   "summary": {
     "totalItems": 24,
-    "last24h": 24,
+    "last24h": 12,
     "topCategories": [
       {
         "name": "Research",
         "count": 10
       },
       {
+        "name": "General",
+        "count": 8
+      },
+      {
         "name": "Models",
         "count": 5
       },
       {
-        "name": "General",
-        "count": 4
-      },
-      {
         "name": "Products",
-        "count": 3
+        "count": 1
       }
     ]
   }
