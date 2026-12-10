@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T12:40:15.972Z",
+  "generatedAt": "2026-12-10T04:03:39.436Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,215 +85,347 @@
   "sections": {
     "research": [
       {
-        "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
-        "url": "https://arxiv.org/abs/2612.13684v1",
-        "publishedAt": "2026-12-08T18:56:50.000Z",
-        "summary": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections. EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time. Across Full-Duplex-Bench v1.0, v1.5, and v3, $τ$-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use. We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI. The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io",
+        "title": "EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator",
+        "url": "https://arxiv.org/abs/2612.15347v1",
+        "publishedAt": "2026-12-09T17:32:16.000Z",
+        "summary": "Natural-language hints can guide language-model agent training, but their usefulness depends on the agent's current policy and can change as learning progresses. A central challenge is therefore to adapt hints to the evolving agent using feedback from task outcomes. We introduce EvoHint, a framework that jointly trains an agent and a dedicated generator of reflective hints: guidance conditioned on the agent's own attempt and optimized using rewards from subsequent hint-conditioned attempts. The generator draws on a persistent memory of effective hints, adapting retrieved hints to the observed attempt. Fresh same-task agent rollouts provide outcome feedback for generator training and select effective hints for memory updates, allowing guidance to adapt as the agent learns. We evaluate EvoHint under reinforcement learning with and without on-policy self-distillation, alternating agent and generator updates so that the agent learns from generated hints while the generator adapts to the agent's evolving policy. Experiments on two agentic tasks (Search-QA and WebShop) and six mathematical reasoning benchmarks show improvements over the RLSD baseline across model scales, with gains of up to $5.6$ percentage points in agentic task accuracy and up to $3.1$ percentage points in average mathematical reasoning accuracy.",
         "authors": [
-          "Jiaqi Li",
-          "Yutong Bian",
-          "Yanglin Zhang",
-          "Zihao Wang",
-          "Wancheng Niu",
-          "Luoyuan Zhang",
-          "Junjie Ma",
-          "Yingda Shen",
-          "Yuxiang Wang",
-          "Zhizheng Wu"
+          "Ziyan Jiang",
+          "Yang Li",
+          "Zeyu Leo Liu",
+          "Ye Liu",
+          "Shiyu Chang",
+          "Shafiq Joty",
+          "Semih Yavuz"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 18
+        "ageHours": 11
       },
       {
-        "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
-        "url": "https://arxiv.org/abs/2612.13678v1",
-        "publishedAt": "2026-12-08T18:55:21.000Z",
-        "summary": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at https://program2video.github.io/",
+        "title": "Semigroup-Consistent Neural Operators for Long-Horizon Prediction",
+        "url": "https://arxiv.org/abs/2612.15344v1",
+        "publishedAt": "2026-12-09T17:28:34.000Z",
+        "summary": "Neural operators for time-dependent PDEs are commonly deployed through autoregressive rollout, repeatedly applying a learned one-step map to generate long trajectories. Although such models may achieve low one-step error, their predictions can drift over long rollouts, a failure that has been observed across architectures and datasets. We identify the source of this drift: the true solution operator of an autonomous evolution PDE obeys a semigroup law, so a prediction over a long interval must agree with the same prediction built by composing shorter steps. We show that this composition defect is provably independent of one-step error and compounds under rollout, even when one-step predictions are accurate. Penalizing this defect directly, however, admits trivial solutions, since the semigroup law can be enforced against the operator's own predictions. We therefore introduce anchored semigroup-consistency training, which grounds each composition in observed trajectories instead. The objective admits two instantiations selected by operator class: a data anchor for step-conditioned operators and a physics-augmented hybrid anchor for fixed-step operators, neither of which requires modification to the model architecture or data pipeline. Across six PDEBench tasks and a range of neural-operator backbones, our objective attains lower long-horizon rollout error than state-of-the-art rollout-stabilization methods such as the pushforward trick and PDE-Refiner.",
         "authors": [
-          "Niladri Shekhar Dutt",
-          "Hyeonho Jeong",
-          "Niloy J. Mitra",
-          "Jakub Fiser"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
-        "url": "https://arxiv.org/abs/2612.13675v1",
-        "publishedAt": "2026-12-08T18:54:25.000Z",
-        "summary": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon task. We propose OSCP (Ordered State-Change Prediction), an auxiliary prediction method for RL of foundation model agents. In each policy update iteration, OSCP reuses the rollouts collected by the current policy, extracts task-relevant state changes from successful trajectories, and orders them in time to form auxiliary prediction targets. At multiple interaction steps, the interaction history and a prediction instruction form an auxiliary query, and the ordered state changes from that step until successful task termination serve as its target. The shared policy model learns to predict these targets with an autoregressive cross-entropy loss that is optimized jointly with the RL objective, so action learning also receives supervision from multi-step state evolution. With Qwen2.5-7B-Instruct, OSCP reaches average task success rates of 84.6% on ALFWorld and 73.9% on WebShop, outperforming GRPO by 9.5 and 5.8 percentage points and PaW by 6.5 and 3.4 percentage points, respectively. On ScienceWorld, it needs 40.6% fewer collected rollouts than GRPO to reach a 40% training success rate. OSCP requires no additional environment interaction or separate world model, and it adds no inference-time cost.",
-        "authors": [
-          "Yaoyin Zhang",
-          "Chongjun Tu",
-          "Zhibo Wang",
-          "Wei Cheng",
-          "Shuang Li",
-          "Difan Zou",
-          "Gang Yu"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
-        "url": "https://arxiv.org/abs/2612.13673v1",
-        "publishedAt": "2026-12-08T18:53:15.000Z",
-        "summary": "AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf. Measuring how such a system bears on a decision is a precondition for studying whether it supports a person's agency or exploits them. Large language model (LLM) judges can score the behavior, but agreement with human raters, their standard validation, shows that the judge scores as a rater would, not that what it scores corresponds to the actual outcome. We ask what recorded outcomes alone can establish about such a judge, using one simple test: given a theory-grounded rubric, do an LLM judge's reply-level and trajectory-level scores predict the final decision, at each stage of the interaction? In negotiation, under a strong reasoning judge, our rubric's scores cut held-out prediction error by 39.3% in the final quartile of the interaction. A generic natural-language-generation quality rubric, scored by the same judge, cuts it by 4.3%, and adds nothing beyond explicitly stated agreements and refusals, where ours still does. The behaviors our rubric scores predict success early in the interaction and failure late, an effect that whole-conversation scoring averages away. Human raters applying the same rubric agree with a lower-cost judge as closely as they agree with each other, and their scores predict the decisions comparably. With only the rubric swapped, the instrument transfers to persuasion for charitable donation, where the outcome is a human's decision to donate, cutting prediction error by 27.0% in the final quartile while the generic rubric under that same judge does no better than the base rate. The instrument gives developers behavior-level feedback and researchers a measure of how an agent's behavior relates to the decisions people make.",
-        "authors": [
-          "Laurentiu-Georgian Vasilescu",
-          "Ritvik Gupta",
-          "Pavlos Andreadis"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
-        "url": "https://arxiv.org/abs/2612.13667v1",
-        "publishedAt": "2026-12-08T18:46:57.000Z",
-        "summary": "Does a language model contain a representation of the correct answer to a causal question even when it does not give that answer? Studies have shown that the hidden states of a model encode information that the model does not necessarily output. We test this gap on the Corr2Cause benchmark for two instruction-tuned models, by comparing what linear probes can recover from the hidden states against the models' own answers. From each model's final layer, we extract one hidden state after the premise, the hypothesis, and at the last token of the prompt. A linear probe is trained on 4,000 balanced training examples to predict the label. On the test set, hypothesis-end balanced accuracy is 91.2% for Llama-3.1-8B-Instruct and 88.3% for Qwen2.5-7B-Instruct. Both results exceed the performance of the models' behavioral answers. Llama itself predicts No for every test item (50.0% balanced accuracy), providing a dissociation between the behavior and the representation. This is also seen with Qwen, as its answers are near chance (53%, 95% interval 50.6-55.4%). These findings show that the answer is available to a linear decoder in both models, even when it is not reflected in their answers.",
-        "authors": [
-          "Mina Mikhael"
+          "Muhammad Waasif Nadeem",
+          "Jephte Abijuru",
+          "Mayank Nagda",
+          "Phil Ostheimer",
+          "Yannick Werner",
+          "Akashdeep Kamra",
+          "Artur Widera",
+          "Marius Kloft",
+          "Sophie Fellenz"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 18
+        "ageHours": 11
       },
       {
-        "title": "Why Does Deep Learning Generalize? Coherent Fitting",
-        "url": "https://arxiv.org/abs/2612.13660v1",
-        "publishedAt": "2026-12-08T18:41:26.000Z",
-        "summary": "Why do deep learning models memorize 100% random labels yet generalize on structured data? How do they avoid overfitting? We find a ratchet mechanism in which Cancellation Tension forces models to progress from simple, shared features to finer ones ahead of memorization--whereas random labels offer no shared features and jump straight to memorization. We call this process coherent fitting. To establish it, we begin with an inherent Kronecker structure that stratifies neural networks into nested stages, along which Cancellation Tension gates effective capacity regardless of width. To connect these stages to mild data assumptions that hold broadly in practice, we introduce two bridges between model and data: the Cross-Hessian and discrete holonomy. Together, they show how SGD pinches Cancellation Tension early in training and cross-entropy loss releases it stage by stage. Remarkably, this resolves the rethinking-generalization puzzle directly in the actual and practical setting of deep learning--without infinite-width limits, continuous-time or SDE approximations, full-batch assumptions, linear or squared-loss surrogates, or synthetic data generators--and the algebraic, variational, and discrete-dynamical core of all main theorems is machine-checked in Lean 4.",
+        "title": "Tracing Shortcut Cues from Corpus to Decision in Speech Deepfake Detection: Usable Information and Interventions",
+        "url": "https://arxiv.org/abs/2612.15342v1",
+        "publishedAt": "2026-12-09T17:28:26.000Z",
+        "summary": "Speech spoofing detectors are known to exploit the non-speech around an utterance as a shortcut. Yet a detector is trained not on the stored recordings but on what the recipe delivers: common training pipelines cut, repeat and augment the audio, whereas evaluation usually uses full recordings. This data delivery step sets a cue's statistical association with the class. To know whether a detector learns the synthesis trace or a protocol artefact, the cue must be followed along this pipeline. A unified graph describes how the corpus is generated and how each phase delivers it. $\\mathcal{V}$-usable information measures how much class information a family of models can extract at each stage. The study focuses on boundary non-speech, the best-documented shortcut. In training, a self-supervised detector is retrained on ASVspoof 2019 LA with its association kept, removed or reversed. At test, non-speech is inserted or removed in paired evaluation recordings, and pointwise usable information measures the shift in what the scores convey about each class. Over five training seeds per detector, the delivered association sets the direction of the detector's dependency on the cue when adopted, while development sets sharing the training delivery fail to distinguish oppositely biased models. Because non-speech co-varies with the mechanism that produced it, passive observation alone cannot separate generative traces from artefactual cues, so generalization should also be tested under active interventions. The approach is not specific to speech: it could apply wherever a training recipe transforms data before a model receives it.",
         "authors": [
-          "Takuo Hamaguchi"
+          "Santiago Rubio",
+          "Antonio Almudévar",
+          "Dayana Ribas",
+          "Antonio Miguel",
+          "Eduardo Lleida",
+          "Alfonso Ortega"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis",
+        "url": "https://arxiv.org/abs/2612.15338v1",
+        "publishedAt": "2026-12-09T17:24:47.000Z",
+        "summary": "Self-evolution has become an effective post-training scheme for vision-language models (VLMs) due to its requirement of minimal external supervision. Current self-evolving frameworks typically rely on Proposer-Solver self-play to escalate task difficulty, yet may not reliably identify the specific topical knowledge gaps where the solver struggles, leading to training bottlenecks. To this end, we propose C-Vis, a framework that steers VLM self-evolution via autonomous curriculum synthesis. First, a curriculum scheduler evaluates the current solver on a separate probe set. It then allocates the data generation budget across topics and difficulty levels, prioritizing weaker tasks while adjusting the difficulty distribution based on performance dynamics. Second, to scalably generate data matching the curriculum without external labels or models, a data synthesis pipeline comprising a proposer and a coder, both built on the same backbone VLM as the solver, jointly produces targeted image-QA pairs. The proposer outlines an image and a matching question, while the coder renders the visual content via executable plotting code. Experiments across seven multimodal reasoning benchmarks show that C-Vis consistently outperforms strong self-evolution baselines, and achieves performance comparable to supervised reinforcement learning methods while incurring lower training costs.",
+        "authors": [
+          "Shenglang Zhang",
+          "Xiang Ding",
+          "Zhongjian Qiao",
+          "Yaoyu Chang",
+          "Junxi Huang",
+          "Linghua Zhang",
+          "Lingfeng Li",
+          "Yan Huang",
+          "Shuang Qiu"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
+        "url": "https://arxiv.org/abs/2612.15336v1",
+        "publishedAt": "2026-12-09T17:23:17.000Z",
+        "summary": "Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across five VLM backbones spanning frozen and multimodally adapted language models, representative pruning families, and four evaluation benchmarks, we establish three key findings. First, task matching is an unreliable calibration-source heuristic. Input-representation proximity to the evaluation data does not predict post-pruning activation fidelity. Second, joint and factorized calibration are not interchangeable. A shared multimodal stream favors visual-token fidelity at the expense of textual representations, and the preferred stream is governed by whether the language model underwent multimodal adaptation during training. Third, factorization exposes asymmetric source requirements across modules that source diversity alone cannot explain. The vision encoder remains broadly robust across natural-image sources and visual domain shifts, whereas the language model degrades with generic web text and benefits from text that preserves visually grounded linguistic structure. Overall, our study reframes calibration from a fixed procedural step into a practical optimization dimension for VLM pruning, revealing cross-modal heterogeneity as a key to unlocking the performance potential of model compression.",
+        "authors": [
+          "Hanyun Cui",
+          "Fansen Meng",
+          "Yuan Meng",
+          "Yufeng Yao",
+          "Kangye Ji",
+          "Zhi Wang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "Multiplicity Amnesia and Paralysis in LLM Data Agents",
+        "url": "https://arxiv.org/abs/2612.15333v1",
+        "publishedAt": "2026-12-09T17:19:37.000Z",
+        "summary": "LLM agents with SQL access to data warehouses test many subgroup hypotheses and report the most striking. We study two failure modes: unassisted agents lost count of their tests and reported noise (multiplicity amnesia), while some prompted to be rigorous over-corrected and reported almost nothing (multiplicity paralysis). We compare a statistician prompt, stratified statistics, and SignalGuard, a ledger that counts every hypothesis the database evaluates and certifies findings against the correlation-adjusted breadth of the search. In two pre-registered studies (328 sessions, four frontier models) on synthetic credit warehouses with known ground truth, unassisted agents reported spurious subgroups in 18 of 28 null-warehouse sessions, against 0 of 28 for both SignalGuard and a prompted statistician (one-sided Fisher p = 6.2e-8); the statistician recovered 13.9% of planted signals, SignalGuard 55.6%. The safety gap replicated on new seeds (21 vs. 4 of 28; p = 4.6e-6). A statistician with a Benjamini-Hochberg procedure and the same statistics but no ledger was about as safe (6 of 28) and recovered more signals (69.4% vs. 57.2%). A third pre-registered study ran both protocols with two local open-weight models (656 sessions). Unassisted agents reported noise in 111 of 112 null sessions; for the primary model, Gemma 4 31B, SignalGuard reduced this to 4 and 5 of 28. It was safer than a statistician with the same statistics (5 vs. 15 of 28; Holm p = 0.017), though the arms also differ in prompt, and no safer than a prompted statistician under the Study 1 protocol (4 vs. 4 of 28). Amnesia was robust across models and studies; paralysis depended on model and prompt. For the frontier models, most protection came from a procedural prompt with correctly stratified statistics, and the pre-registered tests did not show added value from session-level accounting.",
+        "authors": [
+          "Peter S. Eldridge",
+          "Mateusz Faltyn",
+          "Minh Nguyen"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
+        "url": "https://arxiv.org/abs/2612.15332v1",
+        "publishedAt": "2026-12-09T17:19:04.000Z",
+        "summary": "Accurate minute-scale forecasting of AI data-center power demand is important for cooling-system operation and grid coordination. Using GPU-level telemetry from the MIT Supercloud dataset, we show that 88% of the squared five-minute changes in aggregate GPU power arise from fluctuations within running jobs, motivating a bottom-up forecasting approach. We propose a bottom-up predictor-corrector (BUPC) framework that combines a quantile PatchTST with an adaptive cross channel corrector to forecast individual GPU power trajectories and aggregate demand. Using 30 days of telemetry and six held out test days, BUPC achieves mean absolute errors of 1.3% and 2.1% of average GPU load at 5- and 30-minute horizons, respectively. Compared with a Long Short-Term Memory (LSTM) baseline, BUPC reduces mean absolute scaled error (MASE) by 9.5% and 3.9% at these horizons and improves upon a zero-shot foundation model by 5.5% at 30 minutes. The forecasts are also evaluated using a simulated cooling plant, where improvements in GPU-load forecasting do not consistently translate into better cooling-power predictions. Adaptive conformal prediction intervals achieve approximately 90% aggregate coverage, although reliability deteriorates during synchronized GPU-power drops. These results demonstrate the potential and limitations of GPU level probabilistic forecasting for data-center power management.",
+        "authors": [
+          "Kristian Dalland",
+          "Hannan Chen",
+          "Kyongmin Yeo",
+          "Jiri Navratil",
+          "Souma Chowdhury",
+          "Jie Zhang",
+          "Ehsan Esfahani"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "From Sensing to Action: 99 Percent Accurate, and Still the Wrong Decision?",
+        "url": "https://arxiv.org/abs/2612.15331v1",
+        "publishedAt": "2026-12-09T17:18:33.000Z",
+        "summary": "Wearable computers increasingly not only recognize what happens on and around the body, but act on it: they call for help, give health advice and intervene. In this paper I argue that sensing accuracy alone is not a sufficient criterion for such systems, because accuracy is a property of the sensor, while trust is a property of the decision. I propose an evidence ladder of five steps - signal fidelity, cross-X generaliza-tion, decision utility, intervention efficacy and outcome relevance - and show with examples from the literature and from our own work at TECO/KIT that passing one step does not imply readiness for the next. One example is our re-evaluation of five PPG-based glucose estimation methods on 4626 participants: tested on an independent dataset, all five methods reached R^2 < 0, while 100% of their estimates still fell into the clinically acceptable zones A and B of the Clarke error grid. I discuss typical evaluation pitfalls (data leakage, context-blind metrics, base rates and person-specific bias) and derive acceptance criteria from the intended use and the cost of errors instead of universal accuracy thresholds. In sum, a trustworthy closed loop needs uncertainty-aware decisions, light personalization, safety bounds and the explicit option not to act. The article is based on my keynote at the UbiSense Workshop at UbiComp/ISWC 2026 in Shanghai (October 12, 2026), both the slides and the transcript.",
+        "authors": [
+          "Michael Beigl"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play",
+        "url": "https://arxiv.org/abs/2612.15329v1",
+        "publishedAt": "2026-12-09T17:17:39.000Z",
+        "summary": "Large language model (LLM) agents are entering algorithmic pricing. We study specific LLM deployments, each defined by a model, an objective prompt and a market-history format, in repeated Bertrand duopolies with homogeneous goods, and ask three game-theoretic questions. First, would firms choose them? We estimate a game in which firms choose among twelve pricing algorithms, four deployments and eight tuned standard methods, and compute all its Nash equilibria. Replacing a standard method by Gemini reading period-by-period histories (GR) raises profit significantly only if the replaced method is a rule-based repricer. Yet GR is a best reply to itself, and mutual adoption is the unique equilibrium of the estimated game. Making GR available raises the equilibrium price elevation, the realized share of the monopoly markup, from 0.35-0.39 to 0.88; under resampling, GR is played in some equilibrium in every replicate, while uniqueness holds in 43%. Second, do the agents punish deviations? Forced price cuts from identical logged states reveal a one-period matching response that deters a cut only for discount factors of at least 0.9; agents reading summaries of the same data do not respond. Third, do they unravel? Given full market rules and an announced end, agents first undercut the monopoly price one or two periods before the end in 78 of 80 runs, at every tested horizon from 2 to 300, although backward induction prescribes marginal-cost pricing. Told that the rival is the same model, they hold the monopoly price through the last period in 57 of 60 runs; we show that, against a rival expected at the monopoly price, this is a best reply only under beliefs in which the rival's price depends on one's own, such as near-certain mirroring.",
+        "authors": [
+          "Martin Bichler",
+          "Philip Hierhager",
+          "Kassian Köck",
+          "Fabian Pieroth"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "AI as an epistemic enhancer and its role in scientific understanding",
+        "url": "https://arxiv.org/abs/2612.15328v1",
+        "publishedAt": "2026-12-09T17:17:13.000Z",
+        "summary": "This short essay overviews the history of using AI in physical sciences pre-deep learning and compares AI tools to other epistemic enhancers. It then discusses the difference between scientific discovery and understanding and the participation of human scientists.",
+        "authors": [
+          "Iulia Georgescu"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Products",
+        "ageHours": 11
+      },
+      {
+        "title": "LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4",
+        "url": "https://arxiv.org/abs/2612.15324v1",
+        "publishedAt": "2026-12-09T17:14:21.000Z",
+        "summary": "We present LeanASP, a self-contained formalisation of the stable-model semantics of Answer Set Programming in Lean 4, using only standard library and containing no sorry. Every definition in the is executable, and every semantics in the chain -- reduct, completion, formulas, here-and-there, extensions -- is proved to agree with the Gelfond-Lifschitz in minimality form, Fages' tightness theorem, Lin-Zhao its proper loop form, Pearce's equilibrium characterisation, equivalence as here-and-there equivalence (Lifschitz-Pearce-Valverde), and Lifschitz-Turner splitting theorem. Because the definitions compute, development doubles as an ASP solver: it enumerates answer sets, exports clingo syntax, propagates through the well-founded window, and its output cross-checked element-by-element against clingo on a suite of worked and puzzles.",
+        "authors": [
+          "Nelson Higuera Ruiz"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Models",
-        "ageHours": 18
+        "ageHours": 11
       },
       {
-        "title": "A standardized schema for automated meta-analysis of white-matter tracts literature",
-        "url": "https://arxiv.org/abs/2612.13658v1",
-        "publishedAt": "2026-12-08T18:40:24.000Z",
-        "summary": "Coordinated communication between cortical regions relies on white matter (WM) structural connectivity, which makes up half of human brain volume and is vital for understanding development, aging, and disease. Advances in diffusion MRI (dMRI) and tractography allow in vivo mapping of major WM tracts across individuals. However, rapid literature growth and a lack of standardized reporting hinder automated information extraction. To address this, we developed a schema-based, LLM-driven WM extraction framework featuring a harmonized tract vocabulary derived from atlases, pipelines (e.g., TractSeg), and biomedical ontologies (Uberon, SNOMED CT). Evaluated on a manually annotated dataset of PubMed articles on dementia, our framework significantly improved tract extraction F1 scores by up to 18% across four of five LLMs (all q < 0.001). This demonstrates that vocabulary-guided LLM extraction can scale WM research synthesis, advancing large-scale meta-analysis.",
+        "title": "Anomalous API Request Detection using LLM-Assisted Factorized Naive Bayes",
+        "url": "https://arxiv.org/abs/2612.15320v1",
+        "publishedAt": "2026-12-09T17:13:17.000Z",
+        "summary": "Detecting malicious API requests is difficult because legitimate changes, such as newly deployed endpoints, can be as rare as previously unseen attacks. A detector based on rarity alone therefore produces excessive false positives or misses novel threats. We present an unsupervised detection framework for general API request logs that combines Factorized Naive Bayes with lexical n-gram analysis and LLM-assisted triage. The framework normalizes each URI into a stable pattern signature and represents each request with more than 60 behavioral, structural, and contextual features. It converts the resulting joint probability into a surprise score, applies power-law damping, and weights the score by the amount of historical support for the pattern. This reliability weighting acts as Bayesian shrinkage: estimates from sparse patterns are treated cautiously, while well-supported patterns retain their full statistical strength. Reliability-tiered thresholds and a gated OR rule combine the probabilistic score with an independent lexical rarity signal. A multi-stage pipeline then removes scanner and benign noise, deduplicates related anomalies, and uses an LLM to perform automated L1 SOC triage. We evaluated the framework on billions of HTTP requests collected over 10 days. The statistical stage flagged 0.00003% of requests, and the complete pipeline reduced the output to 2-5 prioritized threats per day. On a held-out set of 71 novel suspicious patterns, tiered thresholding achieved 100% recall with a 0.006% absolute increase in the false-positive rate. Live validation shows that the stages serve complementary roles: the statistical model provides broad recall, while LLM-assisted triage assesses impact and prioritizes analyst response.",
         "authors": [
-          "Stephen Kiilu",
-          "Kimberly L. Ray",
-          "Austin J. Leigh",
-          "Franco Pestilli"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.CL",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Multitask, Every Region, All at Once: Region-Conditioned Simulation-Based Inference with Signal Detection and Region Evaluation at Colliders",
-        "url": "https://arxiv.org/abs/2612.13657v1",
-        "publishedAt": "2026-12-08T18:38:55.000Z",
-        "summary": "Collider simulations jointly encode whether an event is signal or background, the physics parameters governing signal events, and the kinematics used to define the signal regions. Standard pipelines with machine learning treat these as separate problems: training a classifier for signal detection, performing simulation-based inference for parameter estimation within a fixed region, and separately optimizing the region itself, despite all three coming from the same simulation and statistics. We introduce a region-aware framework that conditions a shared backbone on the signal region definition, so that signal detection, parameter inference, and region ranking come from a single model. This is amortized over both candidate regions and candidate parameters, so a single trained model serves any in-distribution candidate region without retraining. Its backbone also provides a starting point that can be adapted to a chosen region by fine-tuning with far less data than training from scratch. We test the approach on an idealized Gaussian bump-hunt, and on a more realistic non-resonant mono-jet dark matter search at the Large Hadron Collider. These results thus motivate a unified learning approach with collider simulations as we head towards building a foundation model for collider analysis in the near future.",
-        "authors": [
-          "Yong Sheng Koay",
-          "Thorsten Glüsenkamp",
-          "Stefano Moretti",
-          "Prashant Singh"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "When Early Offline Evaluation Rejects Better Conversion Models",
-        "url": "https://arxiv.org/abs/2612.13650v1",
-        "publishedAt": "2026-12-08T18:35:04.000Z",
-        "summary": "Conversion-rate models are often compared offline on recent clicks whose conversions are still arriving. Such comparisons favor the model with lower average logits on the pending conversions. On Criteo data with 30-day labels, a network trained with a delayed-feedback loss had the lower mature log loss in all 8 development and holdout windows, yet a comparison one day after each window rejected it every time. Inverse probability of censoring weighting and label imputation remove most of this bias, but each fails under conditions found in real data, and their residual error matters more as traffic grows. Using only information available at each decision, a rule that declares a winner only when both corrections agree beyond a bias margin chose wrongly in 2.5% of Criteo comparisons with 7-day labels, and only between nearly tied models, against 25.0% for direct comparison. In a 21-week e-commerce replay with 30-day labels, it never chose wrongly and decided 1.4 days sooner on average than an equally safe test on imputed labels after three days. Opposite shifts in conversion rate and delays can still mislead both corrections. Delayed feedback thus changes how such models should be evaluated, not just trained.",
-        "authors": [
-          "Zhe Dong"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
-        "url": "https://arxiv.org/abs/2612.13645v1",
-        "publishedAt": "2026-12-08T18:28:55.000Z",
-        "summary": "Vision Language Action (VLA) models map multimodal inputs to robot actions, yet their interpretability remains critically underexplored (unlike in LLMs and VLMs) despite the direct physical consequences of failures. Furthermore, the scarcity of robotics data constrains conventional interpretability methods. We address both challenges via inference-time steering. We apply a Sparse Autoencoder (SAE) based steering method that operates directly on weight vectors rather than activations, disentangling polysemantic features to precisely amplify target concepts without additional training data. Using OpenVLA-Libero10 on long-horizon tasks, we first benchmark prompt based and prior weight space steering baselines. Our proposed SAE based steering reduces execution time by 0.5-1.42 seconds and improves task success at certain steering strengths on LIBERO-10 for the concept \"fast\". Our work establishes the effectiveness of SAE-based weight-space steering framework for VLA models and surfaces fundamental asymmetries in concept controllability, offering key insights for safe, interpretable robot deployment. Code: https://github.com/sweta-98/RSAI_VLA_interp",
-        "authors": [
-          "Sweta Jena",
-          "Shruthi Muthukumar",
-          "Adithya Casichetty Addepalli",
-          "Likhit Bhogadi",
-          "Ronit Jalihal",
-          "Hemang Jain",
-          "Ponnurangam Kumaraguru"
+          "Amir Mukeri",
+          "Ramesh Dhanalakota",
+          "Himanshu Gupta",
+          "Rakesh Mishra"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "The $G$--Equivariant Gromov--Wasserstein distance",
-        "url": "https://arxiv.org/abs/2612.13644v1",
-        "publishedAt": "2026-12-08T18:28:40.000Z",
-        "summary": "For $p\\in[1,\\infty]$, we introduce the $G$--Equivariant Gromov--Wasserstein distance on metric measure spaces with a continuous $G$--action of a fixed topological group $G$ and a $G$--invariant probability measure, by restricting the Gromov--Wasserstein problem to couplings invariant under the diagonal $G$--action. We establish attainment and metricity up to $G$--isomorphism, study its geometric and topological properties and its behavior under changes of the acting group, develop lower bounds sensitive to symmetry, and give finite optimization formulations. Experiments on planar curves with different $C_2$--actions illustrate the lower bounds and finite optimization formulations.",
-        "authors": [
-          "Facundo Mémoli",
-          "Tom Needham",
-          "Trung Nghia Nguyen"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "General",
-        "ageHours": 18
-      },
-      {
-        "title": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
-        "url": "https://arxiv.org/abs/2612.13637v1",
-        "publishedAt": "2026-12-08T18:24:07.000Z",
-        "summary": "Recent advances in text-image-to-video (TI2V) generation have transformed unrealistic outputs into visually convincing videos. Existing benchmarks primarily assess visual quality, temporal consistency, and physical plausibility. However, industrial task fidelity, structural integrity, and operational compliance remain under-evaluated by current benchmarks. To bridge this gap, we introduce FORGE-Bench, a benchmark for evaluating the industrial functional fidelity of video generation models. FORGE-Bench spans five industrial domains and evaluates six complementary dimensions: industrial logic and fact alignment, geometric integrity, physical plausibility, temporal consistency, reference and motion fidelity, and application usefulness. It comprises 500 carefully constructed text-image pairs and evaluates ten video generation models on the same tasks. Our evaluation uses evidence-grounded, axis-specific score caps for detected failures and scales the six-axis mean once by required-event coverage, accounting for missing essential events while preserving diagnostic scores. We further introduce weakness targets to support targeted analysis of model failure modes. Reaggregating complete cached judgments, the best-performing model achieves an event-gated overall score of 34.23 out of 100, averaged across its 500 tasks. Models struggle particularly with industrial logic and physical constraints, with mean event-gated axis scores of only 12.61 and 19.70 for industrial logic and fact alignment and physical plausibility, respectively.",
-        "authors": [
-          "Donggang Li",
-          "Yifan Zhou",
-          "Peiyuan Zhang",
-          "Mingxin Liu",
-          "Xuanyi Zhou",
-          "Qibing Ren",
-          "Xue Yang"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
+        "category": "Models",
+        "ageHours": 11
       }
     ],
     "news": [
+      {
+        "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
+        "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
+        "publishedAt": "2026-12-10T02:00:00.000Z",
+        "summary": "Pei said that Nothing is not an AI-native company yet in its processes and he wants it to move faster.",
+        "authors": [
+          "Ivan Mehta"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 2
+      },
+      {
+        "title": "Nvidia just issued a slew of new warnings about problems with its business",
+        "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+        "publishedAt": "2026-12-10T00:38:14.000Z",
+        "summary": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles.",
+        "authors": [
+          "Julie Bort"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Policy",
+        "ageHours": 3
+      },
+      {
+        "title": "Former product chief at X launches trust infrastructure startup called Foil",
+        "url": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/",
+        "publishedAt": "2026-12-09T22:26:39.000Z",
+        "summary": "A new startup seeks to help companies tell the difference between good bots and bad bots, as agents increasingly become integrated into the flow of digital life.",
+        "authors": [
+          "Lucas Ropek"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Research",
+        "ageHours": 6
+      },
+      {
+        "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
+        "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/",
+        "publishedAt": "2026-12-09T22:19:32.000Z",
+        "summary": "Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion.",
+        "authors": [
+          "Julie Bort"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 6
+      },
+      {
+        "title": "Tackling society’s biggest challenges with interdisciplinary expertise",
+        "url": "https://news.mit.edu/2026/tackling-biggest-challenges-with-interdisciplinary-expertise-1209",
+        "publishedAt": "2026-12-09T22:15:00.000Z",
+        "summary": "Since admitting its first cohort of students in 2016, MIT's&nbsp; PhD Program in Social and Engineering Systems (SES), launched by the&nbsp; Institute for Data, Systems, and Society (IDSS), has developed a community of students and alumni dedicated to tackling society’s biggest challenges with interdisciplinary expertise. The program currently comprises 52 students and 38 alumni. “The biggest problems don’t fall squarely under only engineering, or under only the social sciences. To really address these problems, you need to apply statistics and data science, along with other disciplines,” said Fotini Christia, IDSS director and Ford International Professor of Social Sciences in the MIT Department of Political Science. “In the past 10 years, we’ve seen the world start to catch up with SES’s vision, and I think there’s no moment better than this one to signal that this is exactly the way to approach important questions.” In October, SES celebrated its 10th anniversary with a daylong symposium featuring insights from program leaders, panel discussions of students and alumni, and a keynote presentation from Paolo Bertolotti PhD ’22, CEO and co-founder of ModernFi. Building a culture and a community From the beginning, the mission of IDSS (which began in 2015) has focused on addressing complex societal problems using techniques from data analytics, information and decision systems, and social sciences. A key component of this effort is working across traditionally siloed disciplines and developing researchers who have equal levels of expertise in the areas of data science and statistics, as well as the social sciences — integrated with a depth of knowledge in their specific research domains.&nbsp; “In conceiving the academic programs for IDSS, we were very deliberate about nurturing ‘trilingual’ students,” said&nbsp;Munther Dahleh, founding director of IDSS and the William A. Coolidge Professor, Electrical Engineering and Computer Science at MIT. “In addition to being experts in statistics and information sciences, they would need a deep understanding of social and institutional behavior, alongside expertise in their chosen research domains. It was clear that the nervous system of this mission was going to be the students. Building the doctoral program was not just about bringing people together, but also about developing a culture, a language, and a way of thinking about problems.” The IDSS community, including SES students, became engaged in a number of critical problems that emerged over the 10 years since the program’s launch. In 2020, IDSS researchers developed &nbsp;an online modeling tool that helped organizations quickly perform a detailed cost analysis to inform their Covid-19 testing plans. A key aspect of funding this community of students is the &nbsp;Michael Hammer Fellowship Fund , established in 2017 by Phyllis Thurm Hammer and the Hammer family, in memory of Michael M. Hammer ’68, SM ’70, PhD ’73. There are now 47 Hammer Fellows, including 39 doctoral students and alumni and eight postdocs. Nearly half of SES students are Hammer Fellows. “Without the flexibility that this fellowship provided,” said Erin Walk PhD&nbsp;’24, “I would not have been able to pursue the interdisciplinary work which became the focus of my PhD ... I work in the intersection of political science and computation, focusing on understanding U.S. political polarization through analysis of social media and other large data sources. Given the different funding models across MIT departments, interdisciplinary research can present logistical challenges in funding, and fellowships such as the Hammer Fellowship are critical in bridging that gap and enabling students to collaborate across departments.” SES research in action Research by SES students spans a wide variety of fields and applications, including climate, health, automation and robotics, technology policy, transportation, social networks and communications, and more. Nearly half of current SES alumni work in industry, and approximately a quarter of alumni are in tenure-track faculty roles. Throughout the SES10 symposium, panels discussed research across several different domains — providing perspectives from both industry and academia. The “Emerging Research” panel, moderated by&nbsp; Gioele Zardini , assistant professor in the MIT Department of Civil and Environmental Engineering, included&nbsp; Abdullah Almaatouq , &nbsp;Navid Azizan , and&nbsp; Cathy Wu (all MIT faculty), and&nbsp; Manxi Wu of the University of California at Berkeley. Panelists discussed research across domains — including the overarching challenge of trying to optimize real systems in a scalable, feasible way, as well as how their own research has evolved. \"I watched my colleagues spend years formulating problems and designing custom algorithms to solve them. It took a long time to get to the insight. Often, they had to simplify the problem until it was no longer quite the one they wanted to solve,” said Cathy Wu. “After developing an algorithm, they would add back some of those complications. The whole process could take years or decades, and it did not seem scalable. I call this ‘the long tail of optimization’ in transportation. I see it in energy systems, too, and in other systems that people model mathematically. That inspired me to look for a more streamlined, automatic approach, and coincided with renewed interest in reinforcement learning.\" Alexandre Jacquillat , associate professor in the MIT Sloan School of Management, moderated a panel on “Data-driven Decision Making,” including&nbsp; Hussein Mozannar of Microsoft AI,&nbsp; Elijah Pivo of MIT Sloan,&nbsp; Yunzong Xu of the University of Illinois at Urbana-Champaign, and&nbsp; Peter Zhang of Carnegie Mellon University and Heinz College. Pivo had previously worked at a robotics company and now works to create a faster simulation algorithm to help decision-making for organ transplantation policies. “The keys are choosing which metrics are important, and making those metrics as intuitive as possible,” said Pivo. All emphasized the value of their experiences at SES in helping them to better understand the role of humans in a system, and to integrate this understanding with technical expertise to better identify and tackle real problems. “It’s critical to know how to formulate a problem, to represent it in a rigorous format,” said &nbsp;Zhang . “It’s also important, from the beginning, to have problem-driven thinking, seeking out the most important real-world problems.” Going forward in the age of AI The 10 years since the beginning of the SES program have been filled with advances in AI that have irrevocably changed the landscape of how systems are researched and deployed.&nbsp; Manish Raghavan , assistant professor at MIT Sloan, moderated a panel focusing on AI, including&nbsp; Jessy Xinyi Han of the Broad Institute of MIT and Harvard,&nbsp; Manon Revel of Google DeepMind,&nbsp; Michelle Vaccaro&nbsp; of Harvard Business School, and&nbsp; Cate Heine of AI Security Institute. Panelists provided perspectives on the inherent opportunities, balancing the increased productivity offered by AI (such as lessening the need to write and debug code) with important considerations. “Humans have a key role in asking the right questions, and defining a clear goal,” said Han. “There is a convenience that can be offered by AI, but also a consciousness that humans bring, in that we are responsible for the choices. Humans need to understand what AI can and cannot do, interpret the data, and make sure the technology is not causing harm.” SES graduate and co-founder of ModernFi Paolo Bertolotti presented a keynote about entrepreneurship and AI. His strong background in economics, combined with looking through the lens of complex societal problems, ultimately led him to form ModernFi, a financial technology company offering deposit networks owned by banking institutions of all sizes. Small and mid-sized banks — relied upon by many individuals and small businesses nationwide — can greatly benefit from new tools to manage and grow their funding. He discussed the need for strong foundations in both technology and social science, as advances and discoveries in technology will only increase, and societal challenges require more than just technological understanding. “We all choose a path, whether it is industry, academia, or entrepreneurship,” said Bertolotti. “Whatever path you choose, all of us within SES are looking to drive impact and make a positive contribution.”",
+        "authors": [
+          "Stefanie Koperniak | Institute for Data, Systems, and Society"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Models",
+        "ageHours": 6
+      },
+      {
+        "title": "Nvidia has reduced CEO Jensen Huang&#8217;s salary to $1",
+        "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+        "publishedAt": "2026-12-09T21:48:56.000Z",
+        "summary": "In an 8-K notice filed after the closing bell on Wednesday, the company announced that CEO Jensen Huang's salary would be reduced to $1 through the end of the fiscal year.",
+        "authors": [
+          "Russell Brandom"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 6
+      },
+      {
+        "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+        "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+        "publishedAt": "2026-12-09T21:17:22.000Z",
+        "summary": "A neolab says it will go deep inside neural networks to understand how generative AI understands the physical world.",
+        "authors": [
+          "Tim Fernholz"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Products",
+        "ageHours": 7
+      },
+      {
+        "title": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+        "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+        "publishedAt": "2026-12-09T20:53:13.000Z",
+        "summary": "Republican lawmakers may face more constituent pressure after the midterm elections proved how unpopular data centers are among voters.",
+        "authors": [
+          "Amanda Silberling"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Policy",
+        "ageHours": 7
+      },
+      {
+        "title": "AI’s Jevons paradox may be losing steam",
+        "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+        "publishedAt": "2026-12-09T20:04:30.000Z",
+        "summary": "New research from Citadel Securities and corporate spending platform Ramp suggests AI's Jevons paradox, which has justified the AI infrastructure spending boom, is starting to show cracks.",
+        "authors": [
+          "Rebecca Bellan"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 8
+      },
       {
         "title": "Data centers can produce pollution that is detectable from space, MIT study finds",
         "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
@@ -306,161 +438,33 @@
         "feed": "MIT News AI",
         "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
         "category": "Products",
-        "ageHours": 0
+        "ageHours": 9
       },
       {
-        "title": "Reflection Robotics&#8217; new model aims to one-shot electronics manufacturing",
-        "url": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
-        "publishedAt": "2026-12-09T12:00:00.000Z",
-        "summary": "It&#8217;s been a season of hype for physical AI, but Reflection Robotics took a quieter approach. The team closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund, with plans to train a deep-learning model that could be quickly taught how to perform precise tasks. &#8220;We told him stay stealth [&#8230;]",
+        "title": "Claude&#8217;s new explore page will let you find artifacts created by your colleagues",
+        "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+        "publishedAt": "2026-12-09T19:00:00.000Z",
+        "summary": "Anthropic is also releasing a curated page of public artifacts.",
         "authors": [
-          "Tim Fernholz"
+          "Ivan Mehta"
         ],
         "source": "TechCrunch",
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 1
+        "ageHours": 9
       },
       {
-        "title": "MIT to site a Google quantum computer at its new Quantum Systems Laboratory",
-        "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
-        "publishedAt": "2026-12-09T11:30:00.000Z",
-        "summary": "While quantum computing holds the potential to advance a variety of fields — from life sciences and medicine to materials development and energy technologies — on-premises access to quantum hardware is essential for probing its scientific and practical applications.&nbsp; In a leap toward reaching the next frontier of computing, MIT and Google Quantum AI have announced that MIT’s&nbsp; Quantum Systems Laboratory will be the first on-premises site for a state-of-the-art Google quantum computing system, enabling researchers from MIT and other eligible institutions to access quantum research capabilities as they pursue solutions to some of the world’s most pressing challenges.&nbsp;It is the first time MIT has engaged an outside provider to site a quantum computer on-premises. The quantum computer is expected to be available for use in 2028, when MIT’s new Quantum Systems Laboratory (QSL) opens. Once setup is complete it will provide researchers dedicated, on-premises access to what would be the latest available quantum computing hardware.&nbsp;The arrival of this quantum computer to MIT will be the first time the company installs one of its quantum machines in a university research lab, illustrating how quantum computing is becoming a feasible, physical resource for cutting-edge scientific exploration. “Deployment of this quantum computer on the MIT campus will enable leading-edge work and is an exceptional opportunity for MIT researchers,” says&nbsp; Ian Waitz , the vice president for research and the Jerome C. Hunsaker Professor of Aeronautics and Astronautics at MIT. “We hope this facility, and the&nbsp; MIT Quantum Initiative &nbsp;more broadly, enables MIT to connect with many different, leading university, government, and industry collaborators to help elevate the entire quantum ecosystem. We are excited to be working with Google Quantum AI to pursue the unique research that this new resource will enable.” The QSL was announced in May 2026 and is currently under development in the heart of the MIT campus. As a shared-use facility, the QSL is intended to provide researchers, startups, and other collaborators beyond MIT with opportunities to access specialized quantum infrastructure. Similar to the shared-use model employed by&nbsp; MIT.nano , the facility is being developed to generate broad scientific, workforce, and economic benefits for the public.&nbsp;&nbsp;&nbsp; “At MIT, much of our research focuses on understanding how things work, and quantum computers will enable a completely new direction of curiosity-driven research,” says&nbsp; Isaac Chuang , the Julius A. Stratton Professor in Electrical Engineering and Physics at MIT. Having pioneered experimental quantum computation and error correction from their earliest days, Chuang is helping lead the establishment of the Quantum Systems Laboratory where this system will reside. “With access to the most capable large-scale computing systems, we can model new chemical systems. We can explore quantum computation enhanced sensing. Our scientific horizons will expand vastly,” he says. In a notable historical twist, the first major quantum computing infrastructure on MIT’s campus will be situated where MIT researchers laid the groundwork for much of today’s modern computing systems in the 1960s. In Building 39, MIT researchers involved with Project MAC and Multics developed early “time-sharing” computer systems, which enabled multiple people to simultaneously employ a single machine and increased overall processing utilization — key developments in advancing the usefulness and accessibility of modern computers and furthering the idea that computers were utilities that could be accessed at any time, similar to electricity or water.&nbsp; With the Google quantum computer, MIT scientists hope to achieve a similar milestone with quantum technologies, increasing their usefulness, accessibility, and practicality. The specialized facilities at the QSL, including the Google quantum computer, will allow Massachusetts scientists to undertake impactful work applying quantum research across domains, including life sciences, advanced materials, and clean energy.&nbsp; “We’re thrilled to work with MIT as the first organization to have a Google Quantum AI on-premises system,” says Hartmut Neven, vice president of engineering and founder of Google Quantum AI. “By bringing full-stack quantum technology directly to MIT’s campus, we’re providing researchers a new scientific instrument to begin to tackle previously intractable challenges, from materials science to energy technologies to probing the fundamentals of quantum systems.” With the QSL set to open in 2028, Google will provide the latest&nbsp;iteration&nbsp;of its quantum artificial intelligence technology, explains Neven, noting the performance of their processor in 2026 and into 2027 is greatly exceeding the system they announced in 2024. He expects Google Quantum AI to continue to advance, building on breakthroughs like their 2024 demonstration in quantum error correction. With that&nbsp; paper , Google Quantum AI researchers and their collaborators became the first to demonstrate exponential suppression of errors&nbsp;while scaling up the number of&nbsp;physical qubits, crossing the threshold necessary for long-lived, error-corrected logical computation. Charina Chou, chief operating officer at Google Quantum AI, adds, “Our installation at MIT marks a new stage in the transition to commercialization. By bringing our quantum computing technology directly on-premises to the Quantum Systems Laboratory, we’re providing researchers with dedicated physical compute to accelerate breakthroughs across fields including materials science, chemistry, energy, and fundamental physics.” The presence of a physical quantum computer will also provide MIT students with an opportunity to learn and experiment with quantum technologies, providing them with access to advanced quantum computing and error-correction capabilities, while cultivating the next generation of leaders in quantum computing. “At MIT, we would like to make quantum computers useful sooner. We believe that the Quantum Systems Laboratory will be a unique avenue to making that happen, because we want to interface quantum computers to scientific research, and we want to interface quantum computers to researchers right where the work is being done,” says Chuang.&nbsp; “These systems are not like computers that can run on your desktop,” adds Waitz, further explaining why it is important for the computer and researchers to be in the same place. “They’re highly sophisticated, complex microelectronic devices that you’re trying to keep in a certain state for microseconds so you can do something useful with them. Google researchers will work directly with our researchers to enable capabilities that are not widely available. It represents a marvelous opportunity.”",
-        "authors": [
-          "Abby Abazorius | MIT News"
-        ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+        "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+        "publishedAt": "2026-12-09T18:00:00.000Z",
+        "summary": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
+        "authors": [],
+        "source": "OpenAI",
+        "feed": "OpenAI News",
+        "provenance": "https://openai.com/news/rss.xml",
         "category": "Models",
-        "ageHours": 1
-      },
-      {
-        "title": "A better way to identify unknown molecules",
-        "url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
-        "publishedAt": "2026-12-09T10:00:00.000Z",
-        "summary": "A new deep-learning model enables scientists to identify unknown chemical compounds, novel clinical biomarkers, or environmental pollutants with greater accuracy than current methods. Developed by researchers at MIT and elsewhere, the model simulates the way a molecule might break apart, to help scientists reverse-engineer a mystery molecule’s structure. It simulates part of the process of tandem mass spectrometry, an experimental technique that smashes an unknown molecule into smaller pieces and measures the fragments. Scientists compare these fragments to reference data to identify molecules.&nbsp; But most fragmentation patterns don’t have close matches in reference libraries, so researchers use computational prediction to narrow down the possibilities.&nbsp; This new AI model has built-in knowledge of physical and chemical processes. When given a molecule’s structure, it can more accurately predict how a molecule would fragment than other models, measure its pieces, and rank the most likely candidate molecules. When tested, it identified unknown molecules in its top 10 predictions&nbsp;with up to 92 percent accuracy and outperformed existing methods. The researchers demonstrated the model’s capabilities in several case studies, including identifying biomarkers for depression and pinpointing a novel product&nbsp;that forms when a pesticide breaks down in water. In the future, this model could be integrated into end-to-end computational systems that can accelerate the discovery of unknown molecules for applications like environmental monitoring or drug development. Researchers would use a mass spectrometer to determine the structure of a molecule within a sample, and then the model would identify it. “We still don’t know what most small molecules are that form the majority of components inside the human body. The advances we’ve taken here are part of a bigger path to improve measurement science so we can map as many of these unknown small molecules as possible,” says Connor Coley, the Warren K. Lewis Associate Professor with shared appointments in the departments of Chemical Engineering and Electrical Engineering and Computer Science and the MIT Schwarzman College of Computing, and senior author of a paper on the new model. He is joined on the paper by lead author Runzhong Wang, an MIT postdoc;&nbsp;Desirée Plata, the School of Engineering Distinguished Climate and Energy Professor and associate dean of engineering; Clary Clish, senior&nbsp;director of the Metabolomics Platform at the Broad Institute of MIT and Harvard; and others at MIT, Northeastern University, ETH Zurich, and the University of California at Riverside. The research appears today in Nature Methods . Piecing fragments together In analytical chemistry, scientists seek to understand the chemical makeup of a sample. For instance, they might want to identify disease biomarkers in a patient’s blood or measure trace pollutants in groundwater.&nbsp; Tandem mass spectrometry is an analytical technique that smashes the molecules in the complex sample into smaller pieces and measures the mass and abundance of the fragments. This gives scientists clues as to what molecules might be present.&nbsp; They try to reconstruct the chemical structure from those fragments to identify unknown molecules. But it’s not a straightforward process. It’s as if someone made a ceramic figure, smashed it with a hammer, threw away some of the pieces, and asked you to look at what’s left and guess what the figure was.&nbsp; “We have this imperfect observability of the fragments. We don’t see everything, so we have to reconstruct everything in the sample as best we can,” Coley says.&nbsp; Researchers can try to compare those fragments to data in reference libraries, but this is difficult due to instrumental variability, messy data, and the fact that most molecules are missing from libraries.&nbsp; &nbsp; Scientists use machine learning to help. They develop simulation models that learn to predict the fragmentation pattern from a molecular structure, mimicking what happens in a tandem mass spectrometer.&nbsp; In this way, they can generate fragmentation patterns for candidate molecules that may not exist in reference libraries. They match these simulations with experimental data to narrow down the set of potential molecules. The researchers previously built a model for this task called ICEBERG, which stands for Inferring Collision-induced-dissociation by Estimating Breakage Events and Reconstructing their Graphs.&nbsp; In this paper, they took that work a step further by developing a new deep-learning model called ICEBERG 2.0 that can simulate these fragmentation patterns much more accurately for molecular structures it didn’t see during training. “Our deep-learning architecture reflects some of the key physical characteristics of how these molecular fragmentation patterns happen in the real world, which helps improve its accuracy and generalizability in this data-scarce regime,” Wang says. A revamped approach The researchers made several technical improvements that boosted the performance of ICEBERG 2.0. For one, they enabled the model to capture a type of experimental metadata called collision energy. This measures how hard molecules are being smashed, which can vastly change what the fragmentation pattern looks like. They also forced ICEBERG 2.0 to pay more attention to smaller fragments which may have been overlooked in the prior iterations. In addition, they changed the training method, so the model is better able to pick out the right molecule from those with similar structures. Taken together, these technical improvements increased ICEBERG 2.0’s accuracy at predicting the true chemical structure on its first attempt by 15 percent, while surpassing a state-of-the-art commercial method.&nbsp; The researchers demonstrated ICEBERG 2.0’s improved capabilities in several case studies in which a molecule’s&nbsp;spectrum (data recorded from its fragmentation pattern) was known but its&nbsp;structure was not. For example, they used the model to successfully identify biomarkers that could point to depression and tuberculous meningitis in patients.&nbsp; They also used ICEBERG 2.0 to discern an unknown chemical that was accumulating while a pesticide was degrading in water,&nbsp;to differentiate reaction products that were made in multiplexed chemical reactions,&nbsp;and to categorize some biological building blocks that give the plant Ashwagandha medicinal properties. In a related paper that&nbsp;was presented at the&nbsp;2026&nbsp;Conference on Neural&nbsp;Information&nbsp;Processing Systems, they&nbsp;extended these principles and incorporated architectural advancements in computer vision,&nbsp;creating a new architecture&nbsp;called GLACIER&nbsp;that achieves greater accuracy and an eightfold increase in speed.&nbsp; “These improvements in our ability to make use of analytical data span diverse applications and open many possibilities,” Coley says. Moving forward, the researchers want to continue making improvements to the architecture, incorporate a confidence estimator to help scientists prioritize results, and apply their models to more complex scenarios. “Identifying unknown molecules and transformation products is a big bottleneck in our field of environmental chemistry. ICEBERG has been a powerful and open access tool for solving this bottleneck, and we used it to find some interesting and unexpected chemicals. ICEBERG and some other computational tools have been a great help for our work,” says Zhenyu Tian, an assistant professor in the Department of Chemistry and Chemical Biology at Northeastern University, who was not involved with this research. This work was funded, in part, by DSO National Laboratories in Singapore, the Machine Learning for Pharmaceutical Discovery and Synthesis consortium, the U.S. National Institutes of Health, an MIT Accenture Fellowship, the Zeno Karl Schindler Foundation, the ETH Foundation, and the Swiss European Mobility Program.",
-        "authors": [
-          "Adam Zewe | MIT News"
-        ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
-        "category": "Models",
-        "ageHours": 3
-      },
-      {
-        "title": "Designing deep-learning models that require less memory and power when deployed",
-        "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
-        "publishedAt": "2026-12-09T05:00:00.000Z",
-        "summary": "When creating deep-learning models, engineers are often forced to use certain model designs because they are easier to train — even if the model, once deployed, is less efficient or less interpretable (meaning its reasoning is difficult for a human to discern). A new AI training method can eliminate this constraint. Developed by researchers at MIT and other organizations, it enables engineers to transfer one deep-learning model architecture over to another that’s better-suited or more efficient for deployment, while preserving the performance of the original model. For instance, ingestible health monitors don’t typically have enough computational power or battery capacity to deploy deep-learning models locally for analyzing incoming patient data. This forces devices to transmit sensitive health information to a cloud server, raising privacy concerns and causing latency that slows the flow of data that may indicate early symptoms.&nbsp; The new training method could allow engineers to match the analytical performance of a massive deep-learning model with a smaller, faster, more efficient model that can be directly deployed on the medical device.&nbsp; The technique uses the original deep-learning architecture as a guide. For instance, it might replace the complex inner workings of a transformer model, like those that power Claude and Gemini, with a simpler neural network architecture. This method can also convert the guide architecture into a model that is optimized for a certain piece of hardware, like an industrial sensor or wearable device, or one that is more interpretable for a high-stakes application where it is important for users to understand how the model made its decisions. Interestingly, the researchers found this guide architecture doesn’t even need to be trained for the new model’s task to impart performance benefits. Using this technique, engineers could reduce the amount of time, money, and electricity required for AI training while developing models that are more suitable for their intended tasks. “We wanted to reduce the tradeoffs that people must make between their desires for efficiency and transparency, and the ultimate goal of performance. There are AI network designs we abandoned in the past that have some features we want with regards to efficiency and transparency,” says Vighnesh Subramaniam, an electrical engineering and computer science (EECS) graduate student at MIT and lead author of a paper describing this technique . “Rather than trying to keep building new hardware, why not dust off these network designs from the past?” Subramaniam is joined on the paper by Colin Conwell, a former postdoc at Johns Hopkins University who is now a research scientist at the AI research lab After Thought; Boris Katz, a principal research scientist in the Computer Science and Artificial Intelligence Laboratory (CSAIL) at MIT; Andrei Barbu, a former CSAIL research scientist who is now a principal research scientist at Amazon; and senior author Brian Cheung, an assistant professor at the University of California at San Francisco. The research will be presented at the Conference on Neural Information Processing Systems. Transforming transformers Neural networks are AI models built from interconnected layers of nodes, or neurons, that process input data. A transformer is a neural network architecture that forms the backbone of popular deep-learning systems, from personal AI assistants to language translation tools.&nbsp; While transformers excel at performing complex tasks, this network architecture requires massive amounts of memory and power to train and deploy. Prior AI architectures used less-complex computations, making them more efficient to deploy. But they were more difficult to train than transformers and couldn’t match their performance, Subramaniam explains. But recent research (led, in part, by MIT Associate Professor Phillip Isola and his collaborators) shows that radically different AI architectures seem to learn similar internal representations, which is how they convert and process input data.&nbsp; Inspired by this idea, the researchers sought to develop a method that would incrementally transfer a guide network’s internal components to a smaller target network that could be deployed more efficiently. The researchers named their method Network of Theseus (NoT) after the “Ship of Theseus,” a philosophical thought experiment that asks: If the rotting planks in the Greek hero Theseus’ old ship are incrementally replaced one at a time, is it still the same ship? “Neural networks are very similar to boats in the sense that you have components, or parts, and you can replace them one at a time. But to do that replacement, we had to figure out the best way to make sure the target network doesn’t deviate from the transformer’s internal computations,” Subramaniam says. Using NoT, an engineer starts with a guide network, which may be a powerful transformer architecture that is easy to train. Then they transfer the guide’s inner workings to a target network by replacing its layers one at a time. To ensure the transfer maintains performance, the researchers use metrics that determine the similarity between representations in each pair of layers. They train the target to learn these representations by maximizing the similarity metric. In the end, NoT yields a new AI network that has inherited the guide network’s internal workings for processing data. The engineer can then fine tune the target network with data for their use case. “With Theseus, the target network is much more flexible than it was before. We can improve things dramatically, both in terms of fine tuning downstream on your data, and also with your ability to deploy efficiently on those data,” Subramaniam says. A task-agnostic approach Interestingly, the researchers found the guide network doesn’t need to be trained for the task the target network is intended to perform. Engineers can randomly generate a guide network, convert it to a new architecture, and see nearly the same performance. “We are still trying to get to the bottom of why this is true. But what is exciting about that finding is that you don’t need to know anything about the task your target model is going to do to reap the benefits,” Subramaniam says. This eliminates the need for engineers to spend a great deal of time and money training a transformer so they can apply the NoT method to a target architecture. When tested, NoT boosted performance of target networks by about 22 percent compared to randomly replacing the layers. With NoT, smaller networks matched the performance of transformers and complex image processing architectures called convolutional neural networks. “Computational efficiency is one benefit of our method, but we are also demonstrating that we can fundamentally change the types of computations a neural network performs. This is particularly exciting because it allows us to revisit architectures that the research community may have abandoned because they were difficult to train, rather than because they were inherently incapable,” Subramaniam says. In the future, the researchers plan to expand NoT training to more architectures and enhance the replacement process to improve the performance of the target model. They also want to run experiments with NoT on real edge devices. This research was funded, in part, by the U.S. Defense Advanced Research Projects Agency (DARPA), the National Science Foundation (NSF), the MIT-IBM Computing Research Lab, the U.S. Air Force Artificial Intelligence Accelerators, and the U.S. Air Force Office of Scientific Research.",
-        "authors": [
-          "Adam Zewe | MIT News"
-        ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
-        "category": "Research",
-        "ageHours": 8
-      },
-      {
-        "title": "Elon Musk&#8217;s Tesla-SpaceX mega-merger was never going to add up",
-        "url": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/",
-        "publishedAt": "2026-12-08T23:54:44.000Z",
-        "summary": "A whole list of reasons killed the merger. Even so, these companies will continue to get closer.",
-        "authors": [
-          "Tim Fernholz, Kirsten Korosec"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 13
-      },
-      {
-        "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
-        "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
-        "publishedAt": "2026-12-08T23:06:51.000Z",
-        "summary": "Microsoft on Tuesday warned that AI has already gotten so out of control, agents have created their own language to communicate in ways humans can't understand. It is calling for immediate regulation of AI labs building dangerous models.",
-        "authors": [
-          "Julie Bort"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Research",
-        "ageHours": 14
-      },
-      {
-        "title": "MIT hosts first annual gathering of Leinweber Physics Postdoctoral Fellows to discuss the future of physics",
-        "url": "https://news.mit.edu/2026/mit-hosts-first-annual-gathering-leinweber-physics-postdoctoral-fellows-1208",
-        "publishedAt": "2026-12-08T21:50:00.000Z",
-        "summary": "Postdocs from nine Leinweber institutes around the country gathered at MIT Oct. 21-23, for the first annual meeting of the current cohort of Leinweber physics postdoctoral fellows. Over the three days, the 20 Leinweber Fellows shared ideas, explored one another’s research, and began building connections that could grow into future collaborations.&nbsp; The meeting featured talks with topics ranging from Earth shaping dark matter to quantum gravity in black holes to string theory, and more. Being a Leinweber Physics Fellow means sharing in a tightly connected web of researchers in the field, and this meeting aimed to jump-start these sprouting connections and bring together early-career theoretical physicists from across a nationwide network. At the frontier of science Last year, MIT received a $20 million gift from the Leinweber Foundation, with an additional $5 million commitment from the School of Science, to support theoretical physics research and establish the Center for Theoretical Physics – A Leinweber Institute (CTP-LI) within the Laboratory for Nuclear Science.&nbsp; Theoretical physics is “the tip of the spear,” said Larry Leinweber, founder of the Leinweber Foundation, who opened the three-day conference. “It establishes the underlying principles that all the other major sciences rely on.” Progress in theoretical physics can take decades before results begin to materialize. Leinweber's goal was to create a long-term impact with the fellowships, hoping to help propel science into the future through promising young minds. “It feels like a very significant beginning,” said Leinweber. “For the first time, we're bringing 20 or more postdocs together — most of which have never met each other — and it's sort of a beginning of collaboration that will probably go on for decades as their careers develop.” Currently, CTP-LI is home to two Leinweber fellows, but Professor Tracy Slatyer, director of MIT’s Center for Theoretical Physics, said that number will grow along with the network. Postdocs have more time and energy than many faculty members, Slatyer said, providing them with distinct opportunities to build new collaborations. Postdocs “can be a really good, connective glue between institutions,” Slatyer said. “Events like this postdoc meeting are important for that reason. Our hope is that this [meeting] will serve to help build the cohort.” \"The Leinweber Fellows are defining the future of theoretical physics,\" said Jesse Thaler, William and Emma Rogers Professor of Physics in the CTP-LI and director of MIT's Laboratory for Nuclear Science. \"That future depends on connections between subfields and between institutions, so it was thrilling to hear conversations at this event that will likely grow into lasting collaborations.\"&nbsp; The free-range chickens of theoretical physics A foundational goal of this program is to let postdocs take their research in their own direction, bringing fresh ideas to the table as part of the next generation of theoretical physicists. During his opening remarks, Leinweber embraced this idea, calling the fellows “free-range chickens” and eliciting a good-natured laugh from the room. The idea is to provide fellows with complete freedom to pursue a research interest, Leinweber said. With the foundation providing funding and setting the groundwork for success, Leinweber hopes the fellows will take advantage of travel, workshops, and the over 150 faculty members within the network.&nbsp; The network was already working as intended, said Dawid Brzeminski, a Leinweber fellow from the University of Michigan. Brzeminski gave a talk outlining how Earth shapes dark matter.&nbsp; “I found someone to talk with, exchange ideas, come up with some interesting projects,” Brzeminski said. “It’s been a few hours — I think it's already been a success.”&nbsp; \"The unstructured interactions in the breaks at events like this are immensely valuable to our community, and my discussions with fellows quite far from my expertise sparked multiple interesting questions for me to pursue,” said Professor Will Detmold, who works in the CTP-LI on nuclear theory. By the end of the first day, the meeting had already sparked a collaboration between Maciej Kolanowski, a Leinweber Fellow from MIT, and other postdocs. Before giving his talk about black holes beyond general relativity, Kolanowski said he looks forward to deepening connections and visiting “other nodes in the network.” Theoretical physics for the future As science moves forward into an uncertain future, the next generation of researchers face a new shift — one without precedent to learn from. Never before have theoretical physicists had to wonder how artificial intelligence will change their research.&nbsp; James Wells, a theoretical physicist and professor of physics at the University of Michigan's Leinweber Center for Theoretical Physics and senior research adviser at the Leinweber Foundation, put this idea forward by comparing the rise of AI to the first personal computers. The first known example of an analog computing device was developed in ancient Greece. The Antikythera mechanism was used to track astronomical positions. At the time, not everyone understood what was going on inside the computer, Wells said, but it was a useful tool nonetheless. Wells compared this paradigm shift to modern-day use of AI, saying he expects young postdocs to play a leading role in figuring out how AI will affect research. “Those who succeed and those who thrive through the AI era are going to be the junior people … who know how to use the tool, and at the same time, develop understanding,” Wells said. “​​You will set the tone of what it means to be an outstanding theoretical physics researcher in our field and for the future.” Building a foundation that lasts&nbsp; The talks covered a wide range of topics, but all seemed to look optimistically to the future. Throughout history, theoretical physics has helped explain how the world works, and Leinweber says this will continue to be the case. In a rapidly changing world, the future of science seems uncertain to many. Slatyer said that the postdoc fellows are in a good position to both acknowledge and handle those changes. For Leinweber, the gathering marks the start of a network he hopes will endure well beyond the meeting. “It's the beginning of something that will hopefully go on very meaningfully over a long period of time,” he said.",
-        "authors": [
-          "School of Science"
-        ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
-        "category": "Products",
-        "ageHours": 15
-      },
-      {
-        "title": "Concept raises $18M to teach AI agents how to be good coworkers",
-        "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
-        "publishedAt": "2026-12-08T20:32:13.000Z",
-        "summary": "“When you imagine an employee joining a company or a business, they understand the company's mission, their goals, and their scope and role within the business,” Kong told TechCrunch. “And we think that's a huge missing link within agents today”",
-        "authors": [
-          "Russell Brandom"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Research",
-        "ageHours": 16
-      },
-      {
-        "title": "Interesting fact: Nvidia took Enron&#8217;s place on the S&#038;P 500",
-        "url": "https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500/",
-        "publishedAt": "2026-12-08T20:08:46.000Z",
-        "summary": "For those who can't help comparing the Nvidia scandal to the Enron scandal of yesteryear, there's an interesting intersection between the two companies.",
-        "authors": [
-          "Julie Bort"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 17
-      },
-      {
-        "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
-        "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
-        "publishedAt": "2026-12-08T19:45:07.000Z",
-        "summary": "Anthropic has introduced guardrails designed to stop Claude users from researching ways to try to break widely used encryption algorithms.",
-        "authors": [
-          "Lucas Ropek"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 17
-      },
-      {
-        "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
-        "url": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/",
-        "publishedAt": "2026-12-08T18:04:02.000Z",
-        "summary": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
-        "authors": [
-          "Sarah Perez"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 19
+        "ageHours": 10
       }
     ],
     "threads": []
@@ -471,7 +475,7 @@
     "topCategories": [
       {
         "name": "Research",
-        "count": 13
+        "count": 10
       },
       {
         "name": "Models",
@@ -483,7 +487,7 @@
       },
       {
         "name": "Products",
-        "count": 2
+        "count": 3
       }
     ]
   }
