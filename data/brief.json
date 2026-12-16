@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T12:36:42.555Z",
+  "generatedAt": "2026-12-16T06:30:06.971Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,392 +85,385 @@
   "sections": {
     "research": [
       {
-        "title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
-        "url": "https://arxiv.org/abs/2612.22962v1",
-        "publishedAt": "2026-12-14T18:59:51.000Z",
-        "summary": "General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its candidate forward invariant set as the safety certificate. SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization. In the inner problem, we learn a budget-conditioned tracking policy through a differentiable world model. The budget specifies how much tracking performance may be sacrificed to ensure safety. In the outer problem, we search for the optimal budget. Our experiments show that the proposed method enables a single policy to track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments. The demos are at https://supersafe-humanoid.github.io/",
+        "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+        "url": "https://arxiv.org/abs/2612.25148v1",
+        "publishedAt": "2026-12-15T18:59:39.000Z",
+        "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames. We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider. The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression. Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks. It can review a corrected mask, reconsider its target choice, mark the target as absent, and choose when to inspect again. The tracker produces a mask for every frame between inspections. During inference, the agent uses only current and past observations, receives no annotations, and cannot revise predictions already emitted. Unlike approaches that select evidence from the complete video before answering, our framework allows the agent to reconsider its track as the video unfolds. We evaluate the framework on ReasonVOS, MeViS, and Long-RVOS. The framework achieves 79.6% J&F on ReasonVOS, 88.1% on MeViS, and 77.1% on Long-RVOS. In a controlled study on a set of ReasonVOS videos with Qwen3-VL-8B, later decisions yield an absolute J&F gain of 7.5 percentage points over propagating the same initial selection without further intervention. This result highlights the value of revisiting target identity and acting on new visual evidence throughout a video.",
         "authors": [
-          "Sangli Teng",
-          "Huixuan Cheng",
-          "Andy Yat Ho Liu",
-          "Qiayuan Liao",
-          "Koushil Sreenath"
+          "Ardalan Aryashad",
+          "Parsa Razmara",
+          "Tina Khezresmaeilzadeh",
+          "Sajjad Ghiasvand",
+          "Seyedarmin Azizi"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+        "url": "https://arxiv.org/abs/2612.25144v1",
+        "publishedAt": "2026-12-15T18:59:02.000Z",
+        "summary": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution. We introduce PokeBot, a cheap and accessible framework which turns human-driven pokes with force reading and single-phone captures into simulator assets rich in interaction physics that are useful for real2sim2real manipulation. PokeBot provides the missing interaction measurements: a person pushing objects with a US$20 force probe and a phone/tablet with LiDAR depth. Our key insight is that foundation vision models can now recover object geometry and motion from a phone's color video and depth, while humans can choose informative pushes from our strong object interaction intuitions. Together, these enable system identification with a single force sensor, without motion capture, multi-axis force/torque sensors or robots. PokeBot scales to complex environments and objects. Paired with recent advances in monocular agentic scene-reconstruction methods, PokeBot identifies and produces entire structured scenes with sliding and articulated objects, such as a kitchen counter or an office desk. Across 404 held-out pokes on 35 objects and articulated parts, 21 of them in 3 scanned scenes, the fitted twins reduce the interaction motion prediction error on unseen pokes by 58-72% compared with assets whose physics come from VLM guesses. We also demonstrate sim2real transfer of PokeBot assets in 129 real robot rollouts across three different embodiments.",
+        "authors": [
+          "Yuze Cai",
+          "Zehao Wen",
+          "Justin Ely",
+          "Tuhin Basu",
+          "Yash Jangir",
+          "Homanga Bharadhwaj"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
+        "url": "https://arxiv.org/abs/2612.25141v1",
+        "publishedAt": "2026-12-15T18:58:43.000Z",
+        "summary": "Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single model, but improving safety across both capabilities while preserving utility remains challenging. Our analysis shows that directly optimizing both tasks with GRPO and safety rewards improves understanding safety but does not improve image safety, whereas zero-shot prompt rewriting improves image safety but weakens generation quality on benign prompts. We propose SafeUMM, a safety alignment framework for UMMs that combines learned prompt refinement with utility-aware reward design. SafeUMM uses the model's understanding ability to rewrite harmful generation requests into safer alternatives before image synthesis, while leaving benign requests unchanged. To guide this process, we design rewards that balance safety with helpfulness, preservation of benign intent, and image faithfulness. These rewards discourage the model from achieving safety by discarding useful content. Understanding, refinement, and generation are jointly optimized with GRPO using separate advantages for each branch. Experiments on Janus-Pro and BAGEL show that SafeUMM improves safety in both understanding and generation while largely preserving their general capabilities.",
+        "authors": [
+          "Viet Nguyen",
+          "Chi Tran",
+          "Anh Nguyen",
+          "Vishal M. Patel"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.CL",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
+        "url": "https://arxiv.org/abs/2612.25139v1",
+        "publishedAt": "2026-12-15T18:58:23.000Z",
+        "summary": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units first. Every sparsity is thus served by the same weights, and can change from one sampling step to the next. To recover the quality lost to pruning, we train a small adapter with 0.9% of the parameters, conditioned on the current sparsity. On ImageNet 256x256, a single frozen DiT-XL/2 with 40% of its compute removed reaches near-dense quality and outperforms pruning methods that correct the weights separately for each sparsity.",
+        "authors": [
+          "Walter Simoncini",
+          "Dheeraj Varghese",
+          "Pedro M. P. Curvo",
+          "Gertjan J. Burghouts",
+          "Cees G. M. Snoek"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "The Case for Machine Cognition",
+        "url": "https://arxiv.org/abs/2612.25135v1",
+        "publishedAt": "2026-12-15T18:57:25.000Z",
+        "summary": "Learnt artificial systems now display capabilities that invite cognitive description (analogy, planning, apparent theory of mind) alongside failures that no human or animal would show. Research on these systems spans machine learning, psychology, neuroscience, linguistics, and philosophy, each with its own methods, definitions, and standards of evidence. As a result, findings are difficult to compare and sometimes contradictory, and proposals to improve their rigour have themselves developed largely in parallel. We argue that \\textbf{machine cognition}, the study of the cognitive processes (if any) underlying the behaviour of learnt machines, should be established as a branch of cognitive science, complementary to the study of human and non-human animal cognition. Evidence suggests that machines are not wholly distinct from biological cognisers. Yet their characteristics (they can be copied, reset, ensembled, and inspected at will) mean that theories built for organisms account for only part of their behaviour, and that methods built for organisms do not transfer automatically. The remainder must be studied on its own terms, with methods that neither presuppose nor rule out human-like processes. Bringing existing efforts under shared levels of analysis and principles, and building a community around them, would make results easier to interpret, compare, and build upon. To this end, we propose (i) a scope defined by an explanatory gap rather than by contested notions such as intelligence or consciousness; (ii) Marr's levels of analysis, extended with a learning level, as a common framework for stating claims; (iii) methodological principles adapted from cognitive science and related fields; (iv) an agenda of open problems; and (v) concrete changes to how claims about machine cognition are reported and reviewed.",
+        "authors": [
+          "Adrian de Wynter",
+          "Mervat Abassy",
+          "Dominika Agnieszka Długosz",
+          "Xiangjue Dong",
+          "Karolina Drożdż",
+          "Anubhav Jangra",
+          "Jiseon Kim",
+          "Wei Li",
+          "Afra Mashhadi",
+          "Trung V. Phan",
+          "Kunal Samanta",
+          "Sunayana Samavedam",
+          "Tangming Yuan"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "General",
+        "ageHours": 12
+      },
+      {
+        "title": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
+        "url": "https://arxiv.org/abs/2612.25133v1",
+        "publishedAt": "2026-12-15T18:56:58.000Z",
+        "summary": "Machine learning (ML) track-finders present a promising direction for reconstructing multiple exotic and unconventional track signatures, with one approach. This first requires knowing how well they perform the simpler task of reconstructing conventional tracks, but published results use different datasets, particle selections and definitions of a matched track. We compare graph neural network (GNN) and transformer track-finders with the combinatorial Kalman filter (CKF) tracks of the open ColliderML dataset, on simulated top-quark pair events at a pileup of 200, with one common evaluation. We first establish which published models scale to this high-luminosity environment out of the box. To improve performance, we then explore 37 configurations at a pileup of 0, across graph-based models, object condensation, binned track parameters, MaskFormers and others. We select three representative MaskFormers and train them at a pileup of 200. With a matching that requires a track-particle overlap of at least 90%, the most performant of the configurations achieves 93.31% efficiency, compared with 92.73% for the GNN pipeline and 82.92% for the CKF tracks. At high transverse momentum, the CKF tracks are still the most efficient. We release the code, the trained models and the evaluation.",
+        "authors": [
+          "Benjamin Huth",
+          "Daniel Murnane"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry",
+        "url": "https://arxiv.org/abs/2612.25128v1",
+        "publishedAt": "2026-12-15T18:56:04.000Z",
+        "summary": "Audio language models can now name single musical notes and tell which of two notes is higher. Yet their relative pitch, the intervals and chords that make up melody and harmony, lags far behind. We argue that the bottleneck is structural: audio tokens do not expose the translation symmetry of log-frequency pitch. We introduce Pitch-RoPE, a lightweight side stream that brings rotary position embeddings (RoPE) to pitch. It rotates attention by log-frequency, making intervals invariant to transposition. A third-order chroma bispectrum separates chords that share the same pairwise intervals, such as major and minor. A gate reading only the question learns by itself whether a question needs relative pitch, absolute pitch or neither, without routing labels and even for unseen phrasings. Trained on about 49k pitch items from four synthetic waveforms, Pitch-RoPE on Qwen2.5-Omni-7B raises the official PitchBench relative-pitch score from 36.3% for same-data fine-tuning to 51.9% and harmony from 23.2% to 53.5%, leads GPT-6.3 Astra by 47 to 79 points on intervals and chords, and reaches 82.9% and 83.1% on real guitar melodies and chords from MusicListenBench and 86.0% on 34 real instruments never seen in training, while preserving speech and general audio. Ablations confirm that the gain comes from the geometry itself, and the recipe transfers unchanged to other audio language models, as shown on Audio Flamingo 3 and Gemma 4. Code: https://github.com/Haochen-Luo/pitch-rope",
+        "authors": [
+          "Haochen Luo Qi Liu"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 12
+      },
+      {
+        "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+        "url": "https://arxiv.org/abs/2612.25122v1",
+        "publishedAt": "2026-12-15T18:54:04.000Z",
+        "summary": "Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI). However, rising success rates on a repeatedly practiced task can reflect narrow trajectory memorization rather than generalizable competence. To separate transferable capability growth from single-task overfitting, we introduce RoboRSIBench, a benchmark and evaluation framework for embodied RSI. Built on continuous simulation environments, RoboRSIBench comprises 30 dynamic, time-critical, and mobile manipulation tasks across kitchen, biological laboratory, and supermarket domains, organized into a three-tier skill-dependency directed acyclic graph (DAG) with fine-grained physical verification. Under a two-stage Playground-Exam protocol, agents allocate a 6,000-control-step practice budget with graded reset feedback, freeze updated experience as versioned snapshots, and undergo isolated single-attempt evaluation. By contrasting Zero-Shot, Direct Practice, and DAG Transfer across two representative RSI agents -- EmbodiedEvo and RPent -- RoboRSIBench reveals when autonomous practice produces reusable skills versus brittle specialization. Project page: https://scalelab-evolve.github.io/roborsibench.github.io.",
+        "authors": [
+          "Weiye Hu",
+          "Baijun Chen",
+          "Zhangzheng Tu",
+          "Chen Jing",
+          "Zeming Yang",
+          "Zihuan Peng",
+          "Zanxin Chen",
+          "Yuhao Wang",
+          "Shengfang Zhai",
+          "Zihan Yang",
+          "Jiaheng Zhang",
+          "Mingyu Ding",
+          "Weinan Zhang",
+          "Xiaokang Yang",
+          "Yao Mu"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
+        "url": "https://arxiv.org/abs/2612.25112v1",
+        "publishedAt": "2026-12-15T18:50:58.000Z",
+        "summary": "Graphs naturally represent a variety of real-world connected data. Many graph problems map to predictive tasks on nodes and edges. Classical algorithmic methods and supervised machine learning models such as graph neural networks have been used to solve such problems. However, they often underperform, are bottlenecked by expressiveness, or require significant end-user expertise. Recent advances in prior-data fitted networks on tabular data have revolutionized classification and regression on this similar modality. In this paper, we introduce NeoGFM. It is a transformer-based model with neighbour attention trained on synthetic graph prior that support node and link tasks. We introduce a general graph prior generating scheme that creates diverse graphs with complex interactions between node features, targets and topology. We benchmark on 41 real-world datasets using comprehensive evaluation protocols, against classical methods, graph neural networks and other graph foundation models. NeoGFM consistently ranks among the top, while having faster inference and lower memory overhead. We provide detailed analysis of our prior, architecture and training process. All code and weights are open-sourced.",
+        "authors": [
+          "Borun Shi",
+          "Alfred Clemedtson"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking",
+        "url": "https://arxiv.org/abs/2612.25108v1",
+        "publishedAt": "2026-12-15T18:50:03.000Z",
+        "summary": "Continual model merging aims to merge multiple task-specific models in a streaming manner, yielding a merged model that achieves strong overall performance across all tasks. However, existing methods often suffer from the task oblivion issue, where the accuracy on early arrivals collapses as later task-specific models are merged. In this study, we propose an oblivion-resistant continual merging method called Streaming Subspace Tracking (SST) to overcome this issue. In a \"Merging-then-Reconstruction\" framework, SST maintains a shared cumulative task vector and task-specific compact state matrices for each parameter matrix. When a new model arrives, SST updates these rank-$r$ subspaces of the cumulative task vector and transforms all previously stored state matrices so that their represented task-specific components remain consistent with the updated shared components, allowing early task vectors to be reconstructed with lower error. Comprehensive experiments show that SST outperforms existing methods consistently and significantly in continual model merging scenarios.",
+        "authors": [
+          "Yuxin Wu",
+          "Hongteng Xu"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 12
+      },
+      {
+        "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+        "url": "https://arxiv.org/abs/2612.25099v1",
+        "publishedAt": "2026-12-15T18:44:49.000Z",
+        "summary": "Clinical practice guidelines require repeated evidence retrieval, screening, appraisal, synthesis, recommendation formulation, and document preparation. Large language models may reduce drafting burden, but unconstrained generation is poorly suited for guideline development because black-box outputs can hallucinate, obscure the link between evidence and recommendations, and make the reasoning behind generated text difficult to verify. To address these problems, we present CPGLM, a model-independent, agentic prototype for rapid clinical practice guideline drafting. CPGLM connects a search guided by population, intervention, comparator and outcomes (PICO) with a guideline generation pipeline that extracts structured trial evidence from the retrieved studies, derives GRADE-style outcome profiles, identifies minimally important difference (MID) and responder threshold context, constructs Evidence-to-Decision records, drafts recommendations, and performs quality review before rendering a guideline. The design separates deterministic clinical logic from language model tasks. Rules determine recommendation strength, outcome grouping, and traceability checks, whereas the language model supports extraction, narrative annotation, recommendation prose, and adversarial review. Across six tasks and eight model configurations, the benchmark reported mean check pass rates of 100% for evidence-to-recommendation consistency and 28.2% for MID use. A separate retrospective audit of 11 archived outputs found that all 16 numeric threshold records linked to decision records, but only five linked to a recommendation. No reference conclusion was available for comparing recommendation direction in those 11 outputs. These results demonstrate the feasibility of an auditable drafting workflow and identify checks that still require expert interpretation.",
+        "authors": [
+          "Xuan Zhong Feng",
+          "Keying Lyu",
+          "Anas H. Alzahrani"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 12
+      },
+      {
+        "title": "Tokenizer Choice and the Measured AdamW--SGD Gap in Small Language Models",
+        "url": "https://arxiv.org/abs/2612.25092v1",
+        "publishedAt": "2026-12-15T18:43:33.000Z",
+        "summary": "Token-frequency imbalance is one proposed reason AdamW outperforms SGD in language modeling. We examine how tokenizer choice changes the measured SGD-minus-AdamW validation-loss gap in a small GPT-2 model on TinyStories and WikiText-103. Defining rare tokens as a fixed fraction of the vocabulary selects very different shares of token occurrences. We instead use five common limits on the share of training-token occurrences assigned to rare types. At 10,000 steps, Standard BPE has larger rare-target gaps than Shifted and boundary-free BPE at every limit, on both corpora and in all three seeds. At the 1\\% limit on TinyStories, the gaps are 2.00, 0.44, and 0.47 nats per selected target, respectively. Both variants nevertheless have larger mean whole-validation per-target gaps at this horizon. On TinyStories spans labeled rare by one tokenizer but frequent by another, the larger gap per source byte is associated with the tokenizer using rare tokens. Fresh runs also show smaller rare-to-frequent relative parameter updates under Standard than Shifted BPE. Tokenization changes prediction units and modeled information, so these diagnostics neither rank common-text quality nor isolate a frequency mechanism. A smaller rare-target gap is therefore not, by itself, evidence of better optimization.",
+        "authors": [
+          "Anastasiia Barkina",
+          "Arsenii Varaksin",
+          "Dmitrii Koptev",
+          "Dmitrii Rovnyago",
+          "Vitalii Antipovich"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Models",
-        "ageHours": 18
-      },
-      {
-        "title": "Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis",
-        "url": "https://arxiv.org/abs/2612.22960v1",
-        "publishedAt": "2026-12-14T18:59:41.000Z",
-        "summary": "Output-only structural state-parameter identification is complicated by unknown excitation. This study develops an unscented realization of the nonlinear recursive input-rejection estimator (NRIRE), replacing first-order Jacobian moment propagation with two unscented transformations while preserving algebraic input rejection. Neither method requires an input evolution model or an explicit input estimate. The gain minimizes the posterior covariance within the retained input-free linear correction subspace under the adopted moment approximation. Numerical verification establishes the affine-limit equivalence and the input-cancellation identities. Two three-story shear-building benchmarks are investigated: a linear mechanical system with unknown stiffness and damping, and a system with first-story Bouc--Wen hysteresis in which the internal state and three shape parameters are additionally estimated. Both algorithms are independently tuned on training records and evaluated on four held-out realizations per damage and noise condition. All 64 held-out runs complete successfully. Stiffness identification is comparable, while the unscented method reduces the mean final joint parameter error from 13.025% to 10.696% in the damaged hysteretic benchmark under elevated noise. The Jacobian method performs better in the healthy hysteretic benchmark under baseline noise. These preliminary results demonstrate feasibility and scenario-dependent trade-offs, rather than universal superiority. The detailed derivation distinguishes exact input cancellation from approximate nonlinear statistical moments.",
-        "authors": [
-          "Ibrahim Engin Taze",
-          "Martin Masanes Didyk",
-          "Yashar Eftekhar Azam"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
-        "url": "https://arxiv.org/abs/2612.22959v1",
-        "publishedAt": "2026-12-14T18:59:36.000Z",
-        "summary": "Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as one more primitive. Such systems are robust where end-to-end policies are not. However, this robustness comes from calling the LLM at every step, which makes them expensive and slow. We ask whether the LLM is actually needed at every step. To answer this, we split a task into atomic actions (atoms), short motions with one checkable effect. We find that executing an atom requires precise control rather than reasoning, and that analytic primitives and the VLA have different strengths across atom types. Based on this finding, we propose AtomHarness, an agentic robot organized around atoms instead of per-step LLM calls. An LLM planner translates the instruction into a task-level plan, each atom is executed by an analytic primitive or the frozen VLA according to their strengths, and an LLM agent is invoked only to recover from failures. Without task memory or fine-tuning, AtomHarness raises the success rate of a frozen $π_{0.5}$ by 48.0 points on LIBERO-PRO and 15.8 points on RoboTwin 2.0, and matches Harness VLA on LIBERO-PRO with one seventh of the LLM calls and about 80 times fewer input tokens.",
-        "authors": [
-          "Wenrui Bao",
-          "Anh Dao",
-          "Chetan Choudhary",
-          "Huanrui Yang",
-          "Di Wu",
-          "Yuzhang Shang"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
-        "url": "https://arxiv.org/abs/2612.22953v1",
-        "publishedAt": "2026-12-14T18:59:16.000Z",
-        "summary": "World models have become foundational environments for agent training, as training in imagination is more efficient than collecting expensive real-world interactions. However, no existing mechanism can verify whether a deployed agent originated from a specific world model. We propose DreamPrint, the first method to trace agents to the world model they were trained in. We watermark the world model by planting key-dependent signals into the policies of agents trained inside it. The watermark can later be recovered by querying the agent alone to determine whether the agent was trained in a given world model. To embed the watermark, the owner of a world model uses a secret key to select certain latent states, referred to as anchor latents, and pairs each anchor latent with an anchor action. The world model is then slightly biased whenever an agent takes the anchor action near an anchor latent. Through ordinary reinforcement learning, the agent absorbs a preference for the anchor actions near those latents. We evaluate our method across five state-of-the-art world models and obtain high detection rates at low false-positive rates, while retaining the task performance of the marked agents.",
-        "authors": [
-          "Bihe Zhao",
-          "Xun Wang",
-          "Franziska Boenisch",
-          "Adam Dziedzic"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Silent Completion: What Language Models Do with Unstated Physical Premises",
-        "url": "https://arxiv.org/abs/2612.22952v1",
-        "publishedAt": "2026-12-14T18:59:13.000Z",
-        "summary": "Physics problems often leave standard idealisations unstated, such as a frictionless ramp or a uniform rod, and a solver can match the reference key simply by filling in the usual convention. Final-answer grading cannot see that choice. We study this silent completion across four frontier language models by pairing each physics problem with two single-edit versions: one that deletes a physical premise and one that injects a physical contradiction. Across all four models, solvers catch nearly every contradiction yet leave deleted premises largely unflagged, even on open gaps that textbook conventions do not settle. Asking solvers to compare two explicit readings restores gap flagging without raising false alarms, and flagging drops away when the alternative reading does not change the physical answer. Asking models to state their assumptions before solving has a different effect: it makes the adopted premise visible in worked solutions far more often, yet raises false alarms on intact problems and does not improve gap detection. Recording assumption disclosure and gap flags alongside accuracy lets physics benchmarks see which physical choices a model makes, instead of grading only whether it shares an unstated convention.",
-        "authors": [
-          "Arkan Kautsar",
-          "Shibo Jin"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
-        "url": "https://arxiv.org/abs/2612.22951v1",
-        "publishedAt": "2026-12-14T18:59:05.000Z",
-        "summary": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.",
-        "authors": [
-          "Canyu Zhao",
-          "Xunzhi Xiang",
-          "Zhu Yu",
-          "Wenbo Hu",
-          "Kunhao Liu",
-          "Hao Chen",
-          "Mingyu Liu",
-          "Weijie Wang",
-          "Hua Geng",
-          "Duochao Shi",
-          "Liyang Li",
-          "Ying Shan",
-          "Chunhua Shen"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "The Metacognitive Anatomy of Multi-Turn Failures in LLMs",
-        "url": "https://arxiv.org/abs/2612.22939v1",
-        "publishedAt": "2026-12-14T18:57:58.000Z",
-        "summary": "Multi-turn (MT) interactions are central to real-world LLM deployment, yet leading models continue to exhibit MT failures such as loss of context, self-contradiction, and failure to adapt. Such failures are increasingly linked to _metacognitive_ deficiencies such as poor calibration or faulty self-assessment of reasoning efficacy. However, how well LLMs monitor their own behavior across turns, and how such monitoring relates to the occurrence of MT failures, remains poorly understood. Existing diagnoses primarily rely on anecdotal or text-based analyses, revealing little about when or why such issues emerge. We present the first systematic study of how behavioral and internal signatures of metacognition and MT failures manifest and co-evolve across conversational trajectories. Adapting from established paradigms in psychology, we elicit 8 types of metacognitive judgments from LLMs in MT contexts, and relate these to models' internal representations and to the onset of specific MT failure modes. Across several models and MT tasks spanning 10+ domains, we find that: (a) LLMs' metacognitive judgments are weak and domain-bound from the very first turn, although the outcomes they concern can be linearly decoded from pre-judgment hidden states. Only a small fraction of this signal lies along directions models verbalize, suggesting a bottleneck in expression rather than an absence of monitoring-relevant information. (b) MT failure modes are likewise linearly decodable within domains, and their verbalizable signatures accumulate across post-failure turns. (c) MT failures can be preceded by degradation of the verbalizable metacognitive signal, though such coupling is failure mode-specific. Together, our findings challenge the sufficiency of behavioral evaluation for understanding MT failures and LLM metacognition, and identify internal geometries that present promising targets for improving both.",
-        "authors": [
-          "Gabrielle Kaili-May Liu",
-          "Ben Bogin",
-          "Shawn Xu",
-          "Dror Marcus",
-          "Shruthi Prabhakara",
-          "Avinatan Hassidim",
-          "Yossi Matias",
-          "Arman Cohan",
-          "Alon Jacovi",
-          "Mohit Agarwal"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
-        "url": "https://arxiv.org/abs/2612.22935v1",
-        "publishedAt": "2026-12-14T18:57:31.000Z",
-        "summary": "Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because their weights exceed GPU memory, local engines keep only an expert cache on the GPU, where it competes with request state for memory. Decode throughput therefore peaks at an interior batch size that shrinks as contexts grow, and existing engines miss it: serial execution forfeits up to 6.35x decode throughput, and datacenter-style continuous batching loses up to 1.86x. We present BigRabbit, an offloaded MoE serving engine that keeps the batch right-sized throughout serving. BigRabbit rests on three ideas: (1) a performance model that predicts expert misses from only two workload parameters and provably has a unique optimal batch size; (2) an online learner that tracks this optimum, which we prove approximates an offline clairvoyant schedule without knowing future arrivals or output lengths; and (3) a CUDA virtual-memory pool that moves GPU memory between request state and the expert cache without copying, with surplus requests paused to host memory instead of recomputed. Across three consumer GPUs and MoE models from 35B to 320B parameters, BigRabbit averages 1.4% more decode time than an offline schedule that knows request lengths in advance, delivers up to 1.75x the decode throughput of Strata, the fastest open-source baseline, and completes a multi-agent build 1.13x faster than tuned Strata and up to 6.58x faster than other local engines.",
-        "authors": [
-          "Nengneng Yu",
-          "Peiqing Chen",
-          "Yuchen You",
-          "Sixian Xiong",
-          "Yibo Zhao",
-          "Lin Yang",
-          "Zaoxing Liu"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo",
-        "url": "https://arxiv.org/abs/2612.22933v1",
-        "publishedAt": "2026-12-14T18:57:06.000Z",
-        "summary": "Despite growing progress in automating different aspects of language model development, the broader process of model improvement remains largely driven by human researchers. We introduce Zevo, a self-improving multi-agent system that transforms language model development into a continuous, feedback-driven process. Given a user-defined objective, Zevo coordinates the full lifecycle of model improvement, adapting experimental strategies across successive iterations based on validation feedback and accumulated execution experience. To systematically study autonomous model improvement, we introduce four levels of training autonomy and ZevoBench, a benchmark framework with reference training configurations and separate validation and held-out test suites. We evaluate Zevo on general-purpose instruction tuning of a 32B language model and domain-specific model improvement in math, medicine, and law, without imposing preset per-run time or compute budgets to emulate realistic model development. Across 14 runs involving 7 starting models and 50 evaluation sets, Zevo completes 139 training iterations using 3,224 GPU-hours. On independent held-out test sets, models evolved by Zevo and selected based on validation performance outperform their corresponding starting models and human-trained references by an average of 11.79 and 4.57 percentage points, respectively. Importantly, successive experimentation yields further improvements over the first trained checkpoint in all 14 runs, with an average gain of 5.12 percentage points on held-out tests. These results demonstrate the potential of autonomous multi-agent systems to sustain long-horizon experimentation and continuously improve language models beyond initial training. We open-source Zevo and provide an interactive research platform with complete experimental traces to facilitate accessible and reproducible autonomous language model development.",
-        "authors": [
-          "Haoyan Yang",
-          "Sai Akhil Kogilathota",
-          "Xiang Li",
-          "Solha Park",
-          "Tianming Sha",
-          "Jiawei Zhou"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "The minimax regret of convex bandits on an interval",
-        "url": "https://arxiv.org/abs/2612.22929v1",
-        "publishedAt": "2026-12-14T18:56:14.000Z",
-        "summary": "We determine the cost of allowing a convex loss to change between rounds of a one-dimensional bandit problem. With $T$ rounds and convex losses from $[0,1]$ to $[0,1]$, the minimax expected regret against the best fixed point in hindsight is of order $\\sqrt{T\\log(2T)}$. Even a deterministic sequence of quadratics fixed before play forces this rate with exact feedback. The upper bound allows losses chosen as functions of past actions and observations, with conditionally centered noise of bounded variance. For a fixed unknown loss with such noise the order is $\\sqrt T$. In the lower bound the successive minimizers lie in nested intervals. For the upper bound we track the conditional probabilities that the best point in hindsight lies in each of a family of dyadic intervals.",
-        "authors": [
-          "Andrew Gao",
-          "William Gao"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "General",
-        "ageHours": 18
-      },
-      {
-        "title": "Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning",
-        "url": "https://arxiv.org/abs/2612.22921v1",
-        "publishedAt": "2026-12-14T18:54:06.000Z",
-        "summary": "Reinforcement learning agents that learn tasks in sequence tend to overwrite what they learned before. Most existing methods prevent this by deciding in advance what to protect, such as every weight equally or only the actor. However, whether such a fixed choice matches how the agent is actually forgetting has rarely been examined. To examine this, we probe the actor, the critic, and the shared encoder of actor-critic agents throughout continual training. We find that forgetting is far from uniform. The critic's value error rises first, the policy's divergence follows, and the shared representation still encodes past-task information after task performance has collapsed. Yet when the same protection budget is placed on one component at a time, protecting the actor preserves past-task performance and protecting the critic preserves the least. Guided by these findings, we introduce COMPASS (Component-wise Protection Assignment). During training, COMPASS measures how far each component has moved from what it learned on past tasks and spends a single function-space protection budget accordingly. Across task sequences with reward, dynamics, and observation shifts, COMPASS preserves past-task performance as well as the best hand-picked protection while learning new tasks about as quickly as an unprotected agent. Moreover, COMPASS outperforms methods that protect only the actor when training steps per task are limited and the next goal conflicts with the protected goals.",
-        "authors": [
-          "Kisung Shin",
-          "Chang-Hoon Jeong",
-          "Hanwool Sul",
-          "Byoung-Tak Zhang"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 18
-      },
-      {
-        "title": "Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT",
-        "url": "https://arxiv.org/abs/2612.22920v1",
-        "publishedAt": "2026-12-14T18:54:04.000Z",
-        "summary": "Freezing a task-specific adapter does not guarantee unchanged predictions when shared parameters remain trainable. In shared-private parameter-efficient fine-tuning, later tasks can change shared LoRA parameters and thereby alter an earlier task's predictive distribution. We call this change shared drift. We study maintenance in systems where all tasks continue to use the same updated shared state. Private Functional Maintenance (PFM) stores target inputs and logits after initial target training. At each scheduled repair, PFM holds the current shared state fixed and retunes only the earlier task's existing private adapter by knowledge distillation (PFM-KD). In a 36-run TweetEval grid, 30 runs meet the acquisition criterion; 28 of these exhibit persistent harm without maintenance. Estimated score gains with PFM are positive in all 28 cases. In a controlled mixed-task stream, periodic PFM reaches 92.51% QNLI accuracy versus 79.74% without maintenance. On held-out examples, PFM brings predictions closer on average to those made just after initial target training. Under hard routing, each private repair leaves non-target outputs unchanged.",
-        "authors": [
-          "Wanying Dou",
-          "Linkai Peng",
-          "Zhixiang Wang",
-          "Ziliang Hong",
-          "Alexander Misharin",
-          "Ulas Bagci"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Infrastructure",
-        "ageHours": 18
+        "ageHours": 12
       }
     ],
     "news": [
       {
-        "title": "Claude now lets you create widgets on iOS and Android",
-        "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
-        "publishedAt": "2026-12-15T12:24:20.000Z",
-        "summary": "Claude now lets you create custom widgets for your iOS and Android devices — essentially mini-apps that run on your device that you don't have to submit to an app store.",
+        "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+        "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+        "publishedAt": "2026-12-16T03:42:00.000Z",
+        "summary": "Muse app will be available only on iOS in India at launch",
         "authors": [
-          "Ivan Mehta"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 0
-      },
-      {
-        "title": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
-        "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
-        "publishedAt": "2026-12-15T12:00:00.000Z",
-        "summary": "Neuralwatt has built software that it says can let today's data centers handle twice as much inference without needing additional power.",
-        "authors": [
-          "Tim De Chant"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 1
-      },
-      {
-        "title": "Oracle thumbs its nose at AI bears, says it&#8217;s &#8216;fully funded&#8217; through 2030 for its AI build-out",
-        "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
-        "publishedAt": "2026-12-15T00:46:47.000Z",
-        "summary": "Still, Oracle's remaining performance obligations illustrate the gap between capital expenditures and revenue.",
-        "authors": [
-          "Julie Bort"
+          "Jagmeet Singh"
         ],
         "source": "TechCrunch",
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Products",
-        "ageHours": 12
+        "ageHours": 3
       },
       {
-        "title": "Perplexity raises at $35B valuation with participation from Nvidia",
-        "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
-        "publishedAt": "2026-12-14T20:41:52.000Z",
-        "summary": "Perplexity's pivot to enterprise AI is working.",
-        "authors": [
-          "Russell Brandom"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 16
-      },
-      {
-        "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-        "url": "https://openai.com/index/norad-tracks-santa-2026",
-        "publishedAt": "2026-12-14T20:00:00.000Z",
-        "summary": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
-        "authors": [],
-        "source": "OpenAI",
-        "feed": "OpenAI News",
-        "provenance": "https://openai.com/news/rss.xml",
-        "category": "General",
-        "ageHours": 17
-      },
-      {
-        "title": "OpenAI&#8217;s Skydive offers high-speed voice-controlled computer use",
-        "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-        "publishedAt": "2026-12-14T19:38:11.000Z",
-        "summary": "Skydive allows you to control your computer by speaking to OpenAI's models directly.",
-        "authors": [
-          "Tim Fernholz"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 17
-      },
-      {
-        "title": "Apple says Siri Recap and Live Rewind won&#8217;t ship with its latest software update",
-        "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/",
-        "publishedAt": "2026-12-14T19:32:28.000Z",
-        "summary": "Apple says it’s continuing to refine its Audio Intelligence features while rolling out new Siri AI tools across its apps and devices.",
+        "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+        "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+        "publishedAt": "2026-12-15T23:48:41.000Z",
+        "summary": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact.",
         "authors": [
           "Sarah Perez"
         ],
         "source": "TechCrunch",
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Products",
-        "ageHours": 17
+        "category": "General",
+        "ageHours": 7
       },
       {
-        "title": "Dan Huttenlocher to step down as dean of the MIT Schwarzman College of Computing",
-        "url": "https://news.mit.edu/2026/dan-huttenlocher-steps-down-dean-mit-schwarzman-college-computing-1214",
-        "publishedAt": "2026-12-14T18:00:00.000Z",
-        "summary": "Dan Huttenlocher SM ’84, PhD ’88, the inaugural dean of the MIT Schwarzman College of Computing, will be stepping down at the end of June. Since arriving at MIT in August 2019, Huttenlocher has overseen the development and operation of the college, helping position MIT as a leader in an era when advances in computing and artificial intelligence are rapidly reshaping the world. Through Huttenlocher’s leadership, the college’s impact has extended across the Institute. Its twofold mission is to advance programs at the forefront of computing and AI while providing MIT-wide platforms for education and research that enable faculty and departments to move closer to that forefront. “I have a firm belief that advancement in computing, most recently exemplified by the rapid changes in AI, is going to continue presenting opportunities and challenges that impact the entire world. With the college, we are building a part of MIT to continually enable the Institute to improve how the world is transformed by computing and AI,” says Huttenlocher, who is also the Panasonic Professor in the Department of Electrical Engineering and Computer Science. \"Creating the Schwarzman College of Computing was a bold, essential step to prepare MIT to lead in the age of AI,” MIT President Sally Kornbluth says. “As&nbsp;Dan has demonstrated throughout his career, he&nbsp;is remarkably skilled at&nbsp;launching and shaping innovative institutions, and we are fortunate to have had his leadership in bringing the college to life.”&nbsp; Established in 2019 through a $350 million gift from Blackstone CEO and co-founder Stephen A. Schwarzman, the college is headquartered in&nbsp; Building 45 , which opened in the heart of MIT’s campus in late 2023. “Dan has done an extraordinary job turning our vision for the MIT Schwarzman College of Computing into a reality. His leadership has positioned the college at the forefront of AI research, education, and advocacy for the responsible development of this transformative technology. I am deeply grateful for his remarkable contributions,” Schwarzman says.&nbsp; Groundbreaking programs As founding dean, Huttenlocher recruited the college’s leaders and collaborated with them to launch several key initiatives, including the hiring of faculty into 50 new faculty positions — 25 in computer science and artificial intelligence and&nbsp; 25 in positions shared with other academic departments . The shared faculty form a new cohort of “computing bilinguals,” connecting more than 20 departments at MIT with the forefront of computing and AI. Huttenlocher and his team also shaped the design of&nbsp;Building 45, which is intended to connect students and faculty across disciplines and departments.&nbsp; “The building works extremely well. Just to see how many people are in the lobby every day, from so many different areas of MIT, it makes me feel good every time I come into the building because that’s what we were aiming to do,” Huttenlocher says.&nbsp; In addition, under Huttenlocher’s leadership the college developed the&nbsp; Common Ground for Computing Education , a platform that empowers faculty members from multiple departments to develop and teach courses which blend computing and AI with other fields of study, overseen by a steering committee of 18 faculty from all five schools.&nbsp; More than 1,700 students enrolled in Common Ground classes during the 2025-26 academic year. In one such course,&nbsp; 6.C31 (Hack Yourself), students apply computing tools to implement a personal toolkit of positive habits aimed at improving their college experience. Another Common Ground course,&nbsp; 6.S044/24.S00 (AI and Rationality), explores the intersection of computer science and philosophy.&nbsp; Huttenlocher also helped orchestrate the formation of the&nbsp; Social and Ethical Responsibilities in Computing (SERC), a cross-campus initiative that explores how AI and computing can be designed and used in ethical ways that benefit humanity. The program brings faculty and students together through interdisciplinary research, teaching, and engagement opportunities focused on social and responsible computing, and also supports about 15 SERC postdocs each year. “Having worked closely with Dan since the college’s earliest days, I have seen firsthand his exceptional ability to bring&nbsp;people together across disciplines,” says Provost Anantha Chandrakasan. “He has been a tremendous colleague and collaborator, expanding blended degrees, shared faculty appointments, and&nbsp;professional education while championing the social and ethical responsibilities of computing. I am deeply grateful for his leadership&nbsp;in translating an ambitious academic vision into&nbsp;lasting contributions&nbsp;that&nbsp;have laid a strong foundation for the future of education, research, and collaboration across MIT.” Huttenlocher credits his entire leadership team, including Professor Asu Ozdaglar, deputy dean of the college, and Eileen Ng, assistant dean for administration, as being instrumental to the development of these initiatives and the college’s overall success.&nbsp; A novel endeavor The college is unique at MIT because of its combination of horizontal and vertical organization, Huttenlocher says. Its core mission is to lead at the forefront of computing and AI while connecting across every part of the Institute through cross-cutting education and research endeavors. “The college is about advancing computing and AI together with their infusion in other disciplines,” he says. “It has created a self-reinforcing flywheel effect where each of these two components drives advances and success in the other, both for education and research.”&nbsp; The shared computing faculty members exemplify the success of the college’s cross-cutting mission, he says. Hired through a joint search process between the departments and college, these faculty members conduct research at the intersection of computing and a broad range of disciplines, including philosophy, political science, architecture, music, and chemical engineering. They bring shared views and expertise to bear on important societal issues, from the ethics of AI to sustainable biomanufacturing. The creation of the college also enabled the restructuring of the Department of Electrical Engineering and Computer Science (EECS) to create new opportunities for students to study the latest advances in computing and AI and their implications.&nbsp; Those efforts led to the creation of new undergraduate degrees in&nbsp;artificial intelligence and decision-making and electrical engineering with computing. The former, launched in 2022, has grown to become the second-largest major at MIT. Another key component of the college’s mission is the&nbsp; Tayebati Postdoctoral Fellowship Program . Launched in 2024 with a $20 million gift from Parviz Tayebati, an entrepreneur and executive, the program pairs five postdocs each year with joint faculty mentors — one in AI and one in another disciplinary area. The fellowship supports postdocs conducting research that tackles some of the most challenging problems in certain scientific areas. To Huttenlocher, the rapid and constant change in computing and AI underscores the importance of the college and its interdisciplinary endeavors. “The pace at which advances in AI have made the college’s objectives so broadly relevant is shocking,” he says. “We need to be an example of how and why human thought, informed by this new age and technologies, still needs to be at the center of things.” A bridge builder Huttenlocher is no stranger to the challenges of launching new initiatives that help academic institutions adapt to advances in computing and AI. Prior to joining MIT, he served as dean of the Faculty of Computing and Information Sciences at Cornell University from 2009 to 2012, and then became the founding dean of Cornell Tech, a new graduate school the university established on Roosevelt Island in New York City in 2012. “My goal has been to try to position academic institutions to be able to navigate effectively, and lead where appropriate, into the computing age,” he says. “That involves building cross-cutting structures that are rooted in the depths of the disciplines, and that bring disciplines together on an equal footing.” A Chicago native, Huttenlocher was a deep thinker from an early age. As he learned more about technology, he became interested in the similarities between computing and the human brain.&nbsp; That inspired him to pursue a joint major in computer science and cognitive psychology as an undergraduate at the University of Michigan. He then earned a master’s degree and PhD at MIT (in 1984 and 1988, respectively), where he studied speech recognition, object recognition, and computer vision.&nbsp; Huttenlocher joined the faculty at Cornell University in 1988, while also working at the Xerox Palo Alto Research Center (PARC) to help innovations in computing make a more direct, immediate impact on people’s everyday lives.&nbsp; Throughout his tenure as an administrator at Cornell and now at MIT, Huttenlocher has continued to conduct research on computer vision, social media, and understanding AI. He often finds himself working at the intersection of academic subfields.&nbsp; Beyond the research lab, Huttenlocher explored the rise and rapid growth of AI, with co-authors Henry Kissinger, a political scientist and former Secretary of State, who died in 2023, and Eric Schmidt, former Google CEO, through the national bestseller “ The Age of AI: And Our Human Future ,” which was published in 2021.&nbsp; The book investigates how people can harness AI for the benefit of humanity, a topic Huttenlocher has been intensely focused on throughout his role at the college. As he looks to the future, Huttenlocher plans to remain on the EECS faculty with a joint appointment at MIT Sloan and to expand on the groundwork laid in that book through research, teaching, and public engagement. He is keenly interested in exploring issues surrounding&nbsp; AI and accountability . He will also become co-director of the&nbsp; MIT-HPI AI and Creativity Hub , a new endeavor which he helped create to advance human creativity and artificial intelligence, co-led by the MIT Schwarzman College of Computing, MIT Morningside Academy of Design, and Hasso Plattner Institute in Germany. In an email sent today to the MIT community, Chandrakasan wrote that he will be charging a committee to advise him on the search for Huttenlocher’s successor.",
+        "title": "Goodfire, one of OpenAI&#8217;s safety auditors, raises $200M at $2.1B valuation",
+        "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+        "publishedAt": "2026-12-15T23:35:00.000Z",
+        "summary": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
         "authors": [
-          "Adam Zewe | MIT News"
+          "Lucas Ropek"
         ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
-        "category": "Products",
-        "ageHours": 19
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 7
       },
       {
-        "title": "Meet Skydive",
-        "url": "https://openai.com/index/meet-skydive",
-        "publishedAt": "2026-12-14T18:00:00.000Z",
-        "summary": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+        "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
+        "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+        "publishedAt": "2026-12-15T21:34:10.000Z",
+        "summary": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model.",
+        "authors": [
+          "Julie Bort"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 9
+      },
+      {
+        "title": "A new kind of cyberattack is targeting coding agents",
+        "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+        "publishedAt": "2026-12-15T20:49:47.000Z",
+        "summary": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session.",
+        "authors": [
+          "Russell Brandom"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Research",
+        "ageHours": 10
+      },
+      {
+        "title": "Will a cuter robot get physical AI into homes faster?",
+        "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+        "publishedAt": "2026-12-15T20:28:45.000Z",
+        "summary": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
+        "authors": [
+          "Tim Fernholz"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 10
+      },
+      {
+        "title": "AI agents are running into a busywork problem",
+        "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+        "publishedAt": "2026-12-15T19:48:51.000Z",
+        "summary": "AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done.",
+        "authors": [
+          "Russell Brandom"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Research",
+        "ageHours": 11
+      },
+      {
+        "title": "Lyria 4: Evolving music generation into co-production",
+        "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+        "publishedAt": "2026-12-15T18:01:30.000Z",
+        "summary": "",
+        "authors": [],
+        "source": "Google DeepMind",
+        "feed": "Google DeepMind Blog",
+        "provenance": "https://deepmind.google/blog/rss.xml",
+        "category": "Products",
+        "ageHours": 12
+      },
+      {
+        "title": "The judgement bubble",
+        "url": "https://openai.com/index/the-judgement-bubble",
+        "publishedAt": "2026-12-15T18:00:00.000Z",
+        "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+        "authors": [],
+        "source": "OpenAI",
+        "feed": "OpenAI News",
+        "provenance": "https://openai.com/news/rss.xml",
+        "category": "General",
+        "ageHours": 13
+      },
+      {
+        "title": "Dynamic Weird Machine Programming",
+        "url": "https://openai.com/index/dynamic-weird-machine-programming",
+        "publishedAt": "2026-12-15T18:00:00.000Z",
+        "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
         "authors": [],
         "source": "OpenAI",
         "feed": "OpenAI News",
         "provenance": "https://openai.com/news/rss.xml",
         "category": "Models",
-        "ageHours": 19
+        "ageHours": 13
       },
       {
-        "title": "Is insurance the answer?",
-        "url": "https://openai.com/index/is-insurance-the-answer",
-        "publishedAt": "2026-12-14T18:00:00.000Z",
-        "summary": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+        "title": "How Gemini 4 is helping scientists accelerate their research",
+        "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+        "publishedAt": "2026-12-15T17:53:30.000Z",
+        "summary": "",
         "authors": [],
-        "source": "OpenAI",
-        "feed": "OpenAI News",
-        "provenance": "https://openai.com/news/rss.xml",
-        "category": "Research",
-        "ageHours": 19
+        "source": "Google DeepMind",
+        "feed": "Google DeepMind Blog",
+        "provenance": "https://deepmind.google/blog/rss.xml",
+        "category": "Models",
+        "ageHours": 13
       },
       {
-        "title": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
-        "url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
-        "publishedAt": "2026-12-14T17:00:00.000Z",
-        "summary": "Cooling AI chips has become one of the industry’s most stubborn and expensive bottlenecks.",
+        "title": "Nvidia reportedly pauses AI chip shipments to China",
+        "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+        "publishedAt": "2026-12-15T15:11:14.000Z",
+        "summary": "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws.",
         "authors": [
-          "Aditya Mehta"
+          "Rebecca Bellan"
         ],
         "source": "TechCrunch",
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Infrastructure",
-        "ageHours": 20
-      },
-      {
-        "title": "Google&#8217;s new Gemini agent takes on Muse and Instinct",
-        "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
-        "publishedAt": "2026-12-14T17:00:00.000Z",
-        "summary": "Google is making the new Gemini agent available to users in the U.S., Canada, Australia, and South Korea.",
-        "authors": [
-          "Ivan Mehta"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Research",
-        "ageHours": 20
+        "category": "Policy",
+        "ageHours": 15
       }
     ],
     "threads": []
@@ -481,19 +474,19 @@
     "topCategories": [
       {
         "name": "Research",
-        "count": 11
+        "count": 10
       },
       {
         "name": "Models",
-        "count": 5
+        "count": 7
       },
       {
         "name": "General",
-        "count": 3
+        "count": 4
       },
       {
         "name": "Products",
-        "count": 3
+        "count": 2
       }
     ]
   }
