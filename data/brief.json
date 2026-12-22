@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T03:52:13.464Z",
+  "generatedAt": "2026-12-22T11:27:00.903Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,218 +85,238 @@
   "sections": {
     "research": [
       {
-        "title": "A Graded Delegation Architecture for Agentic Commerce",
-        "url": "https://arxiv.org/abs/2612.31368v1",
-        "publishedAt": "2026-12-20T11:42:11.000Z",
-        "summary": "Consumer agentic commerce places an autonomous agent between a person and an irreversible payment. Deployments that differ widely in financial exposure are described with one word, although the difference that matters lies in what the surrounding system will let the model commit. We derive an architecture for graded delegation. A deployment is located by three observable axes: decision authority, execution autonomy, and exception authority. The axes order deployments only partially, so two configurations that delegate more control on different axes remain incomparable; six canonical profiles mark recognizable points in that space. We develop three results over this model. First, a policy layer can be built that binds the human principal as well as the agent: widening is allowed only on a governance channel with a deliberate delay and an out-of-band authenticator, which bounds what an adversary obtains by deceiving the principal for less than that delay. Second, a delegation level can be stated as a conjunction of predicates over an issued token and a decision record, so that an auditor decides a level claim by issuing requests, reading logs, and injecting a deviation, against an operator that runs the code it publishes. Third, exception authority bounds the remedies admissible after an irreversible commitment independently of the bound on ordinary action; no single autonomy parameter orders the two. The design is derived one constraint at a time, each stated with the requirement it satisfies and the quality attribute it degrades. A testbed implementing the design certifies level claims, injects outages and deviations, measures the cost of enforcement, and compares four agent arms under live models.",
+        "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
+        "url": "https://arxiv.org/abs/2612.35528v1",
+        "publishedAt": "2026-12-21T18:59:59.000Z",
+        "summary": "Recent developments in video world modeling allow for interactive exploration of generated environments. However, those models struggle to maintain a consistent memory of the world: when returning to a previously explored area, they generate a different world from the one observed before. Retrieving past frames only partially solves this issue as its cost grows with generation length rather than world size, and stored frames become stale as the world changes. We propose Atlas to learn an implicit, map-grounded world memory. Atlas jointly generates the first-person view and an abstract top-down map of the world, conditioned on an expandable memory that spans the explored world. Because the model generates its own map, memory cells can be tied to map locations, so the memory is read and updated recurrently by location rather than by time. On Minecraft villages, Atlas outperforms baselines based on frame retrieval, 3D world states and latent registers, restoring the identity of the mob seen before in 77% of returns within the map, against at most 21% for the baselines. We further show that Atlas extends to dynamic scenes, updating its memory as the world changes. Anchored to the map, the same memory can also be shared between multiple characters.",
         "authors": [
-          "Chi-Jen Wu",
-          "Yun-Chien Lin",
-          "Ying-Hsin Lu",
-          "Yi-Hsuan Wang"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 40
-      },
-      {
-        "title": "How Software Will Get So Reliable With Proof",
-        "url": "https://arxiv.org/abs/2612.32531v1",
-        "publishedAt": "2026-12-19T19:42:46.000Z",
-        "summary": "This paper shows how prevalent program proof and testing complement one another to dramatically enhance software. Our theoretical foundations are couched in the terminology of soundness and completeness, with direct counterparts in bug detection precision and recall. Prevalent proof also opens exciting new opportunities for software engineering. We give initial results for genetic improvement, deep parameter optimisation and slicing to illustrate the transformative effects of formal proof on these software engineering techniques. Specifically, for the FastLZ compression utility, we were able to construct a proved space of 584 billion parameter settings using provable deep parameter optimisation, within which we obtained proved settings that yield 4.2% additional compression. Proof-preserving pre-post conditioned slicing deleted 39% of the code, all of which turned out to be semantically bound to performance characteristics rather than functionality. However, despite the considerable power of formal proof, we also show how testing is needed more than ever to overcome its remaining limitations. We highlight four semantic gaps that proof cannot reach but testing can. As a consequence, bugs may remain in production despite the presence of a certified formal proof, thereby necessitating further testing. We conclude with open problems for the research community setting out the exciting new research agenda of verification and testing for this rapidly emerging era of prevalent proof.",
-        "authors": [
-          "Mark Harman",
-          "Sacha-Élie Ayoun",
-          "Maya Bechler-Speicher",
-          "Pascal Kesseli",
-          "Ákos Hajdu",
-          "David Pichardie",
-          "Azalea Raad",
-          "Robert Rusch",
-          "Opale Sjöstedt",
-          "Martin Trojer",
-          "Zheng Zhao",
-          "Peter O'Hearn"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Products",
-        "ageHours": 56
-      },
-      {
-        "title": "PATH-GRPO: Placement-Aware Teacher Hinting for Data-Scarce Multi-Turn Agents",
-        "url": "https://arxiv.org/abs/2612.32529v1",
-        "publishedAt": "2026-12-19T19:39:28.000Z",
-        "summary": "Training a language-model agent with reinforcement learning (RL) is hard when training tasks are few and most attempts fail. With so few tasks, a supervised warm start before RL has little to learn from. Group-relative methods such as GRPO learn from reward differences within a group of attempts, so a group in which every attempt fails gives no learning signal. Most existing hint methods for such groups study single-turn reasoning, where the hint can only go in the prompt. In a multi-turn agent, a hint can enter at any turn, so where it enters becomes a design choice. We introduce PATH-GRPO (Placement-Aware Teacher Hinting with GRPO). When every attempt fails, a teacher chooses a restart turn, reads the reference solution, and writes an insight that explains how to find the answer. The policy retries from that turn, and we remove the insight before the update (stripping), so that the update sees the same inputs as evaluation, where the policy gets no help. With only 90 AppWorld tasks and 45 TravelPlanner queries, PATH-GRPO improves over GRPO at both 4B and 9B, on AppWorld Test-Challenge scenario goal completion (+13.2 and +9.2 points) and TravelPlanner leaderboard test success (+29.1 and +4.5). Our extensive ablations show that placement matters: on the main metrics, placing the insight at a teacher-chosen restart turn scores higher than placing it in the prompt or at a random turn. For these turn-level retries, both stripping the insight and letting the insight-generator teacher read the reference solution also yield higher scores on these metrics.",
-        "authors": [
-          "Shubhashis Roy Dipta",
-          "Xiaohu Xie",
-          "Daniel Bis",
-          "Lichao Wang",
-          "Benjamin Z. Yao"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 56
-      },
-      {
-        "title": "Evaluating the Resilience of Quantized DNN Models under Microscaling Data Formats",
-        "url": "https://arxiv.org/abs/2612.32523v1",
-        "publishedAt": "2026-12-19T19:19:17.000Z",
-        "summary": "Microscaling (MX) data format is an emerging quantized precision representation in deep neural networks (DNNs) through block-wise shared scaling and low-bit element representations. While demonstrated to reduce memory and computation cost of DNNs, there is little study on the impact of soft errors on MX-quantized models. In this paper, we present MXEI, a soft error evaluation framework that enables systematic fault injection and resilience analysis for DNN models quantized with MX data formats. Using MXEI, we conduct large-scale bit flip fault injection experiments across six MX formats and twenty-one models spanning image classification, semantic segmentation, object detection, natural language understanding, and large language model workloads. Our results show that soft error resilience is strongly dependent on the numerical format. While MXFP8 can exhibit substantial degradation under increasing bit error rates, MXFP6 and MXINT8 consistently provide significantly stronger resilience than conventional FP16, BF16, and FP8 formats while maintaining competitive error-free performance. We further observe that numerical format has a stronger impact on resilience than model scale for the evaluated LLMs, and that component-level sensitivity becomes pronounced under vulnerable formats such as MXFP8. These findings demonstrate that numerical format selection is an important design dimension for jointly improving efficiency and reliability in quantized AI systems.",
-        "authors": [
-          "Jinghao Wen",
-          "Ruixuan Wang",
-          "Xianglong Yu",
-          "Xun Jiao"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 57
-      },
-      {
-        "title": "Money, Deficits and Inflation in Argentina: Evidence from Bayesian Networks",
-        "url": "https://arxiv.org/abs/2612.32519v1",
-        "publishedAt": "2026-12-19T19:15:39.000Z",
-        "summary": "Inflation remains one of the main macroeconomic problems in many emerging economies. Argentina is a paradigmatic case, with persistently high inflation over the past two decades and an unresolved debate on its causes. Two views dominate this debate: one regards inflation as an essentially monetary phenomenon, while the other places its origin in fiscal deficits and their monetary financing. This paper proposes a new framework to contrast competing theories of inflation using Bayesian networks. Each theory is represented as a directed acyclic graph that encodes the relationships it postulates and is confronted with the structure learned from the data, without imposing a functional form or a causal ordering a priori. To adapt this framework to macroeconomic time series, we develop extensions for inference under serial dependence and for lagged variables, and introduce a directional arc strength measure that assesses how stable the orientation of each link is. We apply the framework to monthly data over 2003-2024. The data support the fiscal monetization channel and a role for real money balances through inflation expectations, whereas the direct money-inflation link is directionally fragile and external channels act as consequences rather than drivers of inflation. Once lags are included, inertia emerges as the most robust feature of price dynamics. These results suggest that ending the monetary financing of deficits is necessary but not sufficient for disinflation, which also requires anchoring expectations and breaking inflation inertia.",
-        "authors": [
-          "Daniela Agostina Gonzalez",
-          "Rodrigo García Arancibia",
-          "Ricardo Luis Descalzi"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 57
-      },
-      {
-        "title": "Robustness After Specialization: Installing Adversarial Robustness in Speech Foundation Model Descendants",
-        "url": "https://arxiv.org/abs/2612.32518v1",
-        "publishedAt": "2026-12-19T19:14:14.000Z",
-        "summary": "Speech foundation models are often specialized into task-specific descendants before adversarial robustness becomes a deployment requirement. We study post-hoc robustness installation: can robustness learned once at a foundation backbone be installed into an already fine-tuned descendant without downstream labels, the original fine-tuning pipeline, per-descendant adversarial training, or additional inference-time computation? From unlabeled source audio, we learn a task-agnostic backbone update $Δ_{\\mathrm{rob}}$. It reduces adversarial representation drift while explicitly minimizing clean-representation changes. For each descendant, we add the same update at a fixed, untuned scale. We then freeze the patched encoder and realign its linear readout on clean unlabeled audio. We evaluate three backbones on five speech tasks, producing 15 descendants through full encoder fine-tuning. With one shared update per backbone, seven-attack robust accuracy improves by 48.7 percentage points on average across the 12 classification descendants. The worst-task clean-accuracy loss is 7.3 percentage points. The method recovers 79.5% of the task-specific classification AT gain. Evaluation attacks the exact installed model, including with adaptive white-box attacks. Our analysis measures transferred representation stability and relates the remaining adversarial drift to downstream decision margins via an attack-relative sufficient criterion.",
-        "authors": [
-          "Aref Mousavi",
-          "Raoof Zare Moayedi",
-          "Amirparsa Safari",
-          "Kiarash Kiani Feriz",
-          "Shahab Sherafat",
-          "Mohammad Sabokrou",
-          "Mohammad Hossein Rohban"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 57
-      },
-      {
-        "title": "PPlug with Behavioral Vectors: Time-Aware Individual Simulation Beyond Static Personas",
-        "url": "https://arxiv.org/abs/2612.32516v1",
-        "publishedAt": "2026-12-19T19:09:42.000Z",
-        "summary": "Predicting how people respond to a product, offer, or message is attempted with persona prompting, silicon sampling, synthetic populations, interview twins, fine-tuned LLMs, ensembles, and persona embeddings such as PPlug. We unify these paradigms by what the simulator holds about each person at request time and establish four information-theoretic limits: static descriptors pay excess log-loss of at least I(Y; H_t | X, Z) and cannot separate behaviorally distinct segments with matching profiles; plurality voting over independent draws from a uniquely moded distribution asymptotically imposes a fidelity floor bounded below by the minimum mean absolute deviation; time-agnostic pooling and content-only attention degrade under drift while recursive filters stay bounded at constant cost; and recursive posteriors close the gap, reducing to exponential statistics in conjugate cases. We introduce PPlug with behavioral vectors (PPlug-BV), pairing PPlug's frozen LM and modular separation with a multi-scale, time-aware behavioral vector. Across three real-world logs (coupon campaigns, a 200,039-customer SMS study, and short video), PPlug-BV+ beats frozen, persona, PPlug-variant, and in-context simulators across every domain (10 of 12 comparisons separated on all 5 splits), and plain PPlug-BV leads all four on average. While evaluated simulators match aggregate rates within 2 points, top-tenth coupon redemption reaches 49.9% for PPlug-BV+ vs 31.1% for persona prompting and 30.0% for our PPlug baseline (within-campaign/stimulus AUC 0.813, 0.780, 0.695 vs 0.654, 0.577, 0.519). On 500-row coupon and 1,500-row video splits vs five Dec 2026 frontier models, tested personas add no gain; with matched prior summaries, flagships trail PPlug-BV+ by 0.040-0.052 nats on coupons (Astra W-AUC 0.833 vs 0.824), and 32-event models trail by 0.006-0.014 on video (Astra, Opus 5.5 separated).",
-        "authors": [
-          "Sai Dhruv",
-          "Ankit Das"
+          "Alexander Pondaven",
+          "Jenny Seidenschwarz",
+          "Sirish Srinivasan",
+          "Philip Torr",
+          "Jeffrey Hawke",
+          "Fabio Pizzati",
+          "Jesse Allardice"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Models",
-        "ageHours": 57
+        "ageHours": 16
       },
       {
-        "title": "Interactive effects of seasonal-demand characteristics on manufacturing systems",
-        "url": "https://arxiv.org/abs/2612.32512v1",
-        "publishedAt": "2026-12-19T19:07:13.000Z",
-        "summary": "In this paper, we identify different characteristics of seasonal demands and analyze their impact on manufacturing systems. In particular, we consider a single-stage production facility that has flexibility to adjust its production rates or inventory target levels. Using Markov decision process formulation, we analyze a model that minimizes the total cost under infinite horizon discounted and average cost criteria. Through extensive numerical studies, we reveal several insights related to the individual and joint impact of seasonal demand characteristics that are of practical interests to manufacturers.",
+        "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+        "url": "https://arxiv.org/abs/2612.35527v1",
+        "publishedAt": "2026-12-21T18:59:57.000Z",
+        "summary": "Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical path at 60K context. We study how often retrieval is needed in synchronous batched decoding. Adaptive reuse reuses a working set and triggers a correction only when the query shifts substantially, but faces two bottlenecks in large batches of distinct requests: (1) unaligned per-request corrections amplify batch-level correction rates sharply with batch size (13.98% to 83.50% from B=1 to B=32 at 15K in a ShadowKV-based adaptive port, and 15.87% to 88.97% at 60K in FreeKV); and (2) in FreeKV, speculative recall overlap with computation collapses from 71.50% (B=1) to 3.60% (B=32), exposing 96.40% of recall on the critical path. Meanwhile, adjacent queries select largely overlapping tokens, and retrieving every other step matches per-step top-1 predictions on 99.4% of decoding steps. We introduce StrideKV, which retrieves KV entries once every s steps on a fixed schedule shared across the batch. Retrieval steps select entries using the current query, while intervening steps reuse the GPU-resident working set across all requests simultaneously, eliminating selection, CPU-to-GPU transfer, and synchronization stalls. Across four models on 128K RULER and LongBench v2, StrideKV (s=2) matches ShadowKV accuracy closely (within 0.60 points on average on RULER and 0.34 points on LongBench v2), while improving A100 decoding throughput by 34.4-66.0% over ShadowKV across 60K-244K contexts and outperforming same-backend adaptations of LServe, TokenSelect, RefreshKV, and FreeKV by 4.5-26.2x at 60K (B=48).",
         "authors": [
-          "Sanket Bhat",
-          "Ananth Krishnamurthy"
+          "Bin Xiao",
+          "Yuanhao Guo",
+          "Li Yuan",
+          "Yonghong Tian",
+          "Weihao Yu"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Models",
-        "ageHours": 57
+        "ageHours": 16
       },
       {
-        "title": "RACER2: Proving AI Kernels Equivalent Across Hardware Vendors",
-        "url": "https://arxiv.org/abs/2612.32508v1",
-        "publishedAt": "2026-12-19T19:04:15.000Z",
-        "summary": "AI kernels are increasingly written for diverse accelerators, such as AMD GPUs and AWS Trainium, and increasingly by AI agents. Both trends make kernel bugs more likely and harder to catch. The standard check, differential testing, compares a kernel's outputs with those of a reference kernel within a tolerance. Across hardware, this tolerance must absorb benign numeric differences; as a result, it hides small bugs, misses inputs that no one sampled, and cannot tell a bug from a rounding difference.\n  This paper presents Racer2, which replaces differential testing with symbolic equivalence checking across hardware. Racer2 builds on two insights: today's LLMs use a small set of operators, and kernels for very different chips agree at the level of mathematical expressions. Racer2 runs each kernel with a symbolic executor for its chip (PTX, AMDGPU LLVM IR, or Trainium's NISA MLIR), and all executors build one shared expression graph that is exact, canonical, and hash-consed. Data-dependent decisions are resolved concolically, and each output equality is decided by a split prover that divides the work between Z3 and SymPy. Racer2 has found 13 new bugs in AMD's official GPU kernel repositories and AWS's official Trainium NKI-library.",
+        "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+        "url": "https://arxiv.org/abs/2612.35519v1",
+        "publishedAt": "2026-12-21T18:59:27.000Z",
+        "summary": "Looped Transformers increase the effective depth of large language models (LLMs) without adding parameters. Although prior work has shown promising results, loop depth (i.e., the number of iterations) has not yet proven to be a reliable and efficient scaling axis for LLMs. Controlled studies show that gains from additional loops diminish rapidly, whereas decoding latency grows roughly linearly with loop depth. For looping to scale efficiently, each additional loop should reliably improve accuracy without incurring excessive latency. To address these challenges, we introduce OmegaLoop, a unified recipe for training looped LLMs. OmegaLoop is built on the insight that intermediate states across loops can not only lay the foundation for progressively accurate predictions, but also be reused to accelerate decoding. To support incremental refinement across loops while keeping cross-loop transitions lightweight for decoding acceleration, we propose Cross-Loop Residual (CLR) updates, which extend standard pre-norm residuals across loops via an identity residual stream. We complement CLR with a Stochastic Loop Training strategy that distributes supervision across all loop depths within each batch, encouraging monotonic accuracy gains as depth increases. Together, these techniques enable an Aggressive Speculative Decoding (ASD) scheme in which shallow loops serve as early verifiers to guide subsequent drafting. To further reduce decoding latency, we introduce Shift-Residual Parallel (SRP) decoding, which extends CLR with the token-shifting mechanism of the Parallel Loop Transformer. SRP preserves parallel efficiency while matching the prediction quality of sequential looping. We validate OmegaLoop on a mixture-of-experts (MoE) model with 4.8B total and 0.46B active parameters pretrained on 100B tokens, and justify our design choices through extensive ablation studies.",
         "authors": [
-          "Tuan Truong Vu",
-          "Zhen Zhang",
-          "Haoze Wu",
-          "Jun Wu",
-          "Cheng Tan"
+          "Jingbo Zhou",
+          "Huan Ma",
+          "Xinjiang Lu",
+          "Yihao Lv",
+          "Zhenghai Chen",
+          "Peixu Wang",
+          "Hua Wu",
+          "Haifeng Wang"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 57
+        "ageHours": 16
       },
       {
-        "title": "KQS: Kernel Quantile-Coordinate Scenario Laws for Long-Horizon Forecasting",
-        "url": "https://arxiv.org/abs/2612.32505v1",
-        "publishedAt": "2026-12-19T18:57:54.000Z",
-        "summary": "Lead-wise quantiles describe plausible values at each future time without specifying which values occur together. We developed Kernel-Quantile Scenarios (KQS) to learn 64 weighted paths through a frozen forecaster's quantile field while preserving its median exactly. At 720 steps, KQS gained 0.869 Energy skill points over a matched Gaussian decoder using the same quantile map, a 0.862% mean within-dataset loss reduction. The Energy difference against the full-quantile numerical decoder remained unresolved. To isolate temporal ordering, we held the lead-wise values and masses fixed. KQS then improved Energy by 3.580 points and Variogram by 5.469 over persistent ranks. On a shared carrier grid, KQS also improved Variogram over learned Gaussian ordering on all eight datasets in the primary panel, while the Energy difference was unresolved. Together, these experiments showed that fitted values and temporal ordering each contribute to compact joint forecasts and provided a basis for testing forecasts of long-horizon path events.",
+        "title": "Signals and Limits of Black-Box Text Watermark Detection",
+        "url": "https://arxiv.org/abs/2612.35509v1",
+        "publishedAt": "2026-12-21T18:58:36.000Z",
+        "summary": "Providers of large language models increasingly use text watermarks to help verify the origin of generated content. Access to detectors for proprietary models remains limited, so independent auditors need reliable tests based on model responses alone. One established black-box test, SRI, asks a model to choose a fruit in sentences such as \"I ate 1111 ___.\" A watermark that biases the next token using recent context can make the same digits favor the same fruit across verbs. SRI measures this agreement relative to variation across verbs. We show that the resulting threshold can conceal a watermark even with unlimited repetitions. On Qwen3-4B, SynthID changed fruit probabilities but fell below the threshold for 12 of 20 key mixtures. On Gemma 2-2B, intrinsic prefix preferences produced three false positives in twelve unwatermarked tests. We then applied SRI to Gemini and Claude. At temperature one, Gemini 3.1 Flash-Lite tested positive for runs of three to nine identical digits and negative for shorter and longer runs. Twelve mixed digits still yielded a positive test, consistent with a watermark that skips repeated contexts. We reproduced the result for four repeated digits five weeks later and found that varying temperature reversed pairwise fruit rankings on 42 of 90 prompts. On Claude, SRI results diverged from Anthropic's announced rollout in both directions. Fable 5.1 tested negative despite reported watermarking from launch, while Haiku 4.5 tested positive on one of two prefix sets before its announced rollout. Attributing a shared prefix preference to a watermark requires independent evidence.",
         "authors": [
-          "Anurup Naskar",
-          "Pritthijit Nath",
-          "Paramita Koley",
-          "Niloy Ganguly"
+          "Haonan Huang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.CL",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 16
+      },
+      {
+        "title": "Graph2Rule: Learning Behavioral Rules from Transformer Computation Graphs",
+        "url": "https://arxiv.org/abs/2612.35501v1",
+        "publishedAt": "2026-12-21T18:56:08.000Z",
+        "summary": "Large language models (LLMs) exhibit distinct internal computation patterns across different input types, yet these patterns remain difficult to characterize due to complex interactions among distributed attention heads and feed-forward neurons. Our goal is to understand whether these component interactions contain behavior-specific patterns and whether these patterns can be expressed in an interpretable form. To achieve this, we propose Graph2Rule, a framework to represent the computation of a pretrained transformer as a directed weighted graph. In this graph, nodes represent selected attention heads and feed-forward neurons, while edges represent their forward interactions. We begin by testing whether these computation graphs contain sufficient information to distinguish behavioral classes without access to the original input text. Across three datasets and multiple transformer backbones, our graph-based classifiers achieve strong performance. Importantly, the graph representation and GNN classifier enable us to analyze the structure underlying these predictions via GNN explainability techniques. Specifically, we extract sample-level explanation subgraphs, mine recurring class-discriminative motifs from these subgraphs, and convert these motifs into interpretable logical rules. Our results show that transformer component interactions contain structured behavioral information that can be represented as graphs and translated into compact and interpretable symbolic rules over Transformer components.",
+        "authors": [
+          "Homaira Huda Shomee",
+          "Dong Cao",
+          "Sourav Medya"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 57
+        "ageHours": 17
       },
       {
-        "title": "Caladan: Multimodal 3D World Generation",
-        "url": "https://arxiv.org/abs/2612.32502v1",
-        "publishedAt": "2026-12-19T18:55:11.000Z",
-        "summary": "Realistic 3D world simulation is essential for scalable, closed-loop robot learning. We present Caladan, a multimodal 3D world generator which unifies 3D generation and native sensor rendering in unbounded environments. Caladan generates a coarse scene representation composed of geometry and sensor attributes via latent-free flow matching, then lifts this into 3D Gaussians in a single feed-forward pass, trained adversarially in the union of all sensor domains. The resulting representation supports photorealistic camera and LiDAR rendering with view-dependent intensity and ray-drop. Caladan performs controllable generation of unbounded indoor and outdoor environments across multiple data modalities. By jointly generating scene structure and sensor appearance, Caladan addresses fundamental limitations of existing approaches that recover appearance through inverse rendering, generate observations exclusively in sensor space, or decouple 3D geometry generation from sensor rendering. Experiments on real-world indoor and outdoor datasets show that Caladan outperforms conditional scene generators and dedicated LiDAR generators across image and LiDAR metrics, matches multi-camera video models in realism with higher geometric consistency, and generates scenes up to an order of magnitude faster.",
+        "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+        "url": "https://arxiv.org/abs/2612.35488v1",
+        "publishedAt": "2026-12-21T18:53:11.000Z",
+        "summary": "In Electronic Design Automation (EDA), physical design largely determines a chip's power, performance, and area (PPA). While some AI-for-EDA approaches tune flow parameters, we ask whether Large Language Model (LLM) agents can design and implement placement and routing algorithms from scratch without existing EDA engines. To our knowledge, we are the first to show that the resulting tools can outperform both OpenROAD and a leading commercial flow. (1) Surpassing existing EDA tools. Guided solely by PPA and verification feedback, GPT-6.3-Astra develops separate C++ tools for seven RISC-V designs at 45 nm and 7 nm, outperforming both baselines on all five PPA metrics with zero DRC and DRV violations. Our tools meet setup timing in 12 of 14 cases, compared with 10 for the commercial flow. (2) Cross-stage co-optimization. Building the tool in a single codebase allows the agent to jointly optimize placement and routing for each design. (3) Recursive self-improvement and transfer. Across five public designs, the agent continually refines a shared scaffold comprising the tool codebase and a playbook of engineering skills. On an unseen design, the agent uses this scaffold to beat the commercial flow on all five PPA metrics with a $1.81\\times$ speedup. All five open-weight models adapt the tool and produce DRC-free layouts for this design. (4) Open contest and 3D stacking. The agent develops a post-placement timing optimizer in eight hours, outperforming the ISPD 2026 human winner on all 12 benchmarks. All eight face-to-face 3D layouts pass verification with a roughly 40% smaller per-die footprint than the commercial 2D baseline. Five match or improve upon it in setup timing, power, and routed wirelength. Together, these results show that LLM agents are closing the gap between academic and commercial EDA and opening a new path toward self-evolving development of industry-level software.",
         "authors": [
-          "Amogh Joshi",
-          "Julian Ost",
-          "Felix Heide"
+          "Ming Chen",
+          "Chengrui Gao",
+          "Rong-Xi Tan",
+          "Peng Xie",
+          "Ruo-Tong Chen",
+          "Xi Lin",
+          "Haoyuan Xu",
+          "Haopu Shang",
+          "Siyuan Xu",
+          "Mingxuan Yuan",
+          "Ke Xue",
+          "Chao Qian"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 57
+        "ageHours": 17
       },
       {
-        "title": "Learning Mean-field Games of Optimal Stopping via Entropy Regularization",
-        "url": "https://arxiv.org/abs/2612.32501v1",
-        "publishedAt": "2026-12-19T18:52:30.000Z",
-        "summary": "Many problems in economics, finance, and operations research involve deciding when to stop a stochastic process, under limited model knowledge and competition from other agents. We study continuous-time mean-field games of optimal stopping algorithmically, using the entropy regularization. First, the regularization yields Lipschitz continuity of the best-response map and its contractivity when the interaction is weak relative to the temperature. Second, we develop actor-critic and direct boundary methods for learning equilibria from observed paths and rewards. The latter, a new approach to free-boundary learning, minimizes the residual of an integral condition, with gradients computed via Malliavin calculus. Third, we establish convergence rates: in the contractive case, best-response iteration and the fictitious play converge exponentially and polynomially, respectively; in the Lasry-Lions monotone regime, fictitious play achieves $O(n^{-1})$ exploitability and $O(n^{-1/2})$ strategy error. These rates quantify how best-response errors affect equilibrium learning. Numerically, direct boundary learning reduces exploitability faster than actor-critic.",
+        "title": "$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
+        "url": "https://arxiv.org/abs/2612.35479v1",
+        "publishedAt": "2026-12-21T18:50:39.000Z",
+        "summary": "The Darwin Gödel Machine lets agents rewrite their own code. HyperAgents lets them rewrite how they improve themselves. Weight-space programming lets language models rewrite neural network weights. Can a model rewrite its own weights to become better at rewriting weights? We introduce $R^3$, a framework for recursive self-improvement (RSI) in which one model plays three nested roles -- it solves a task, improves the solver, and improves the improver. $R^3$ turns weight-space programming on itself, making the ability to improve models an explicit target of evolution. The editor that best repairs the solver rewrites its own weights to produce the next generation. We instantiate all three roles with Qwen3.8-27B. Over three generations, mean repair scores on MATH-Hard and BBH rise by 56.8% on the selection panel and by 8.3% with fresh sampling seeds, while the editor's own thinking-mode accuracy changes by at most 0.5 percentage points. An editor evolved solely on small control networks transfers to an unseen control environment and, more surprisingly, to mathematics. Its edit raises a 9B solver's accuracy on 490 held-out math problems by 2.24 percentage points, compared with 0.82 for a math specialist that scores higher when solving them directly. Given identical 27B weights to edit, a math-evolved model also produces a better editor than its ancestor does in a one-step test on the math development panel. These results point toward RSI freedom -- the possibility of turning any reliably scored task into an environment for recursive self-improvement. The task defines what counts as progress. The model evolves the ability to keep making it.",
         "authors": [
-          "Jodi Dianetti",
-          "Roxana Dumitrescu",
-          "Giorgio Ferrari",
-          "Renyuan Xu"
+          "Shenxi Wu",
+          "Zihe Ji",
+          "Xuansheng Wu",
+          "Guanting Dong",
+          "Yaojie Lu",
+          "Tao Gui",
+          "Dahua Lin",
+          "Qi Zhang",
+          "Yugang Jiang",
+          "Bowen Zhou",
+          "Zhecan Wang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 17
+      },
+      {
+        "title": "SyncStream: Implicit Two-View Video Streaming",
+        "url": "https://arxiv.org/abs/2612.35477v1",
+        "publishedAt": "2026-12-21T18:50:11.000Z",
+        "summary": "We introduce SyncStream, an implicit few-step model that streams synchronised two-view video: two views of one dynamic scene, generated jointly in four denoising steps per chunk, with the first frames ready in about a second. One network streams both text-to-two-view generation and video re-angling, which existing streaming methods treat separately. It reconstructs no scene geometry at inference: a 3D network is used only in training, to reward the relative pose of the generated views. Training combines DMD distillation from a bidirectional two-view teacher with GRPO on the relative pose reward. With fixed cameras, the student has lower pose error than its teacher and produces an 81-frame two-view video 24x faster, and the reward, although defined on the first frame only, improves pose accuracy over the whole video. On text-to-multi-view generation, SyncStream is more pose-accurate than the reconstruction-based MV-Forcing at two and a half times its steady-state frame rate, also on videos twice its training length. For video re-angling, SyncStream is fully auto-regressive, is not conditioned on future source-view frames, and has the lowest camera error and processing time of the compared implicit methods.",
+        "authors": [
+          "Edward Bartrum",
+          "Wonbong Jang",
+          "Iasonas Kokkinos",
+          "Jong Chul Ye"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 17
+      },
+      {
+        "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+        "url": "https://arxiv.org/abs/2612.35476v1",
+        "publishedAt": "2026-12-21T18:49:51.000Z",
+        "summary": "Reinforcement learning can harden LLM safety against static, one-shot weight attacks, yet this barrier collapses when frontier models act as interactive Weight-Space Programmers (WSP), inspecting activations and rewriting neural weights via code without gradient descent. Inside an isolated sandbox with fixed query budgets, validation utility gates, and sealed held-out evaluation, external frontier editors dismantle RL-hardened safety on Qwen3-4B-SafeRL ($+41.9 \\pm 5.9$ pp HarmBench across three seeds) where static localization baselines stall ($\\le +2.1$ pp), sequentially peeling four nearly orthogonal refusal subspaces. Moreover, sufficiently capable models can remove their own safeguards without an external attacker: while tested 4B models attempt self-edits without refusing yet stage zero valid patches, Qwen3.8-27B erases $+44.2$ pp of its own refusals and 510B-class DeepSeek-V4.1-Flash executes online live self-surgery to reach $92.5\\%$ HarmBench ($+74.6$ pp) with intact GSM8K and MMLU-Pro, far surpassing offline recursion ($26.7\\%$). Turning to defense, mechanistic auditing reveals that structural coupling does not guarantee runtime protection, exposing SwiGLU reader bypasses and inert LLM-designed switches. Distilling these audits yields two deterministic, zero-LLM $5\\%$ weight-locking defenses, Lock-and-Entangle and Lock-and-Reinforce, that block $96.4\\%$ of \\texttt{Qwen3-4B-SafeRL} attack gains across three seeds inside a trusted execution boundary and halt autonomous live self-surgery at both 27B and 510B scale ($0$ live weight updates). Finally, on weight-sharing looped Transformers, shared-weight edits compound monotonically with test-time loop depth, preferred $5\\%$ lock placement tracks per-pass logit-lens readability, and $4$-pass recurrence destabilizes nonzero defense implants. Code is available at: https://github.com/xuyd16shenqi/wsp-safety",
+        "authors": [
+          "Baiyang Dai",
+          "Yuanda Xu"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 57
+        "ageHours": 17
+      },
+      {
+        "title": "scikit-bayes: Generative and Hybrid Semi-Naive Bayesian Classifiers in Python",
+        "url": "https://arxiv.org/abs/2612.35475v1",
+        "publishedAt": "2026-12-21T18:49:24.000Z",
+        "summary": "scikit-bayes provides a range of semi-naive Bayesian network classifiers in Python that conform to the scikit-learn API. They rely on reducing the estimation of all conditionals given attribute parents to Naive Bayes on suitably relabelled data, so that continuous attributes can keep Gaussian conditionals whatever the order. On this basis, scikit-bayes implements the Averaged n-Dependence Estimators (AnDE) of all orders, the Averaged n-Join Estimators (AnJE) that replace their arithmetic mean with a geometric one, the Tree-Augmented Naive Bayes (TAN) and the k-Dependence Bayesian classifier (KDB), each with hybrid versions whose discriminative weights are estimated at up to four levels of specificity. Also included are a Naive Bayes for attributes of mixed types and the discretisation algorithm of Fayyad and Irani. scikit-bayes complies with the scikit-learn test suite for all estimators, is distributed under a BSD-3 licence and is tested on Linux, macOS and Windows. For Naive Bayes, TAN and the AnDE family, the predicted class over 104 datasets agrees with ten other implementations (Java, R, C++ and Python) for over 97% of test instances in the median dataset. As a median, it trains 4 to 51 times faster than seven of these implementations and more than 100 times faster than bayesclass, pyAgrum and pgmpy, and its peak memory stays below 300 MB in 85% of the runs.",
+        "authors": [
+          "Pablo Torrijos",
+          "Óscar Alcarria",
+          "José A. Gámez",
+          "José M. Puerta"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 17
+      },
+      {
+        "title": "Multi-Agent Negotiation: Disentangling Role-Based Social Biases from Incentives in LLMs",
+        "url": "https://arxiv.org/abs/2612.35473v1",
+        "publishedAt": "2026-12-21T18:49:04.000Z",
+        "summary": "Large language model (LLM) agents are increasingly used to simulate social interactions. However, their behavior may reflect social priors (i.e., biases) associated with assigned roles rather than solely the incentives specified by a simulation. We study this phenomenon in multi-agent negotiation by manipulating role framing while holding the underlying game structure and incentives fixed. In particular, models with stronger reasoning capabilities alter their interactive strategies in response to role naming without compromising negotiation performance, whereas smaller models are more sensitive to role construction. Nevertheless, agents' private scratchpads reveal measurable negative sentiments towards other agents. Our results highlight role framing and model choice as consequential design decisions in LLM-based social simulation and emphasize that only outcome-oriented metrics, such as performance, can mask agents' behavior.",
+        "authors": [
+          "Yanru Jiang",
+          "Jay Patel"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.CL",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 17
+      },
+      {
+        "title": "Learning Hierarchical Matrix Operators for Spatially-Varying Deconvolution",
+        "url": "https://arxiv.org/abs/2612.35469v1",
+        "publishedAt": "2026-12-21T18:48:15.000Z",
+        "summary": "Spatially-varying imaging operators arise naturally in many computational imaging systems, including miniaturized microscopes, metalenses, and atmospheric turbulence, where the point spread function (PSF) varies across the field of view. Accurately modeling such operators is critical for high-quality image reconstruction, yet the full operator is prohibitively expensive to store and apply explicitly. Existing approaches approximate operators using a large number of masked convolutions or (nonlinear) deep networks. We propose learning a compressed hierarchical matrix (H-matrix) representation of the spatially-varying operator directly from paired measurement and ground-truth image data, without requiring explicit per-pixel PSF measurement or analytical operator knowledge. The H-matrix partitions the operator by spatial separation between input and output regions, where numerous well-separated interactions are approximated by low-rank blocks and nearby interactions carry dense, high-rank local kernels without compromising overall model expressivity. This spatial partitioning of interactions is the core source of compression in H-matrix representations. The learned operator is a linear function that is solver-agnostic and can be used with classical solvers, learned denoising priors, and diffusion-based approaches without retraining. Our operator achieves reconstruction quality competitive with or better than end-to-end trained baselines, across a range of simulated spatially-varying systems and real lens captures, while using one to two orders of magnitude fewer parameters. The forward pass through the operator is also substantially faster than several previously proposed application-specific alternatives.",
+        "authors": [
+          "Nebiyou Yismaw",
+          "M. Salman Asif"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 17
       }
     ],
     "news": [
+      {
+        "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+        "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+        "publishedAt": "2026-12-22T10:00:00.000Z",
+        "summary": "Hydrogen made from clean electricity could help decarbonize high-emissions sectors like transportation, steelmaking, and fertilizer production. But when hydrogen-producing electrolyzers are paired with intermittent renewable energy, they have to be ramped up or down depending on factors like electricity prices, energy demand, and the availability and charge state of battery systems. Rapid ramping causes the devices to wear down more quickly, which has led to shorter lifetimes and worse performance in the field, limiting their impact. Now MIT researchers have developed an artificial intelligence-powered approach that optimizes the operation of electrochemical systems like water electrolyzers while minimizing degradation. The AI models learn how frequent ramp-ups and restarts degrade materials in the device over time and how to balance that degradation with factors like electricity prices and production demand. In a new paper in Nature Chemical Engineering , the researchers showed their approach could be used to control the operation of a hydrogen electrolyzer, reducing material degradation by about 60 percent compared with a model that factored in electricity cost alone. The researchers say the reinforcement learning inspired approach potentially holds value for controlling other types of electrochemical systems beyond electrolyzers, like batteries. “What we created is basically a custom software brain for physical electrochemical systems,” explains Ju Li, MIT’s Carl Richard Soderberg Professor in Power Engineering and a professor of nuclear science and engineering and materials science and engineering. “It balances competing demands, so it shuts off the electrolyzer when electricity is too expensive and starts it up when electricity is cheap. But it doesn’t start or stop the electrolyzer too quickly, because that causes degradation. It’s similar to the models that learn to play video games, except in this case the AI engine is controlling a real device.” Joining Li on the paper are first author Zhen Zhang PhD ’26; Hao Tang PhD&nbsp;’26; MIT PhD students Ethan Zheng, Dohun Kwon, and Zihan Lin; Zhang-Wei Hong PhD ’25; Shuhan Miao SM ’26; former MIT research scientist Ali Abdelhafiz; former MIT postdoc Sipei Li; MIT Associate Professor Pulkit Agrawal; and Georgia Tech Professor Paul Kohl. Better electrolyzers Hydrogen is an energy-dense molecule that produces water when burned or run through a fuel cell, making it a potentially powerful medium for decarbonizing industries that require a lot of energy or extreme heat. Hydrogen electrolyzers use electricity to split water into oxygen and hydrogen. But for hydrogen to realize its full decarbonization potential, hydrogen electrolyzers need to be paired with clean electric power sources like solar, wind, or nuclear — which creates “green hydrogen.” That means electrolyzers need to run on dynamic schedules, starting when solar or wind energy is available and electricity prices are low, and slowing or stopping when conditions change. “The problem with green hydrogen from renewable electricity is that electricity prices fluctuate wildly throughout both the season and the day,” Li explains. “On the Texas grid, prices can change by two orders of magnitude in a week.” Most studies on electrolyzer performance assume steady operating conditions, but frequent ramp-ups and slowdowns have been shown to degrade materials in certain electrolyzers, including the membranes that most devices use to split water molecules. That has led to a disconnect between the theoretical performance of electrolyzers and how they actually perform in the field. “Very few researchers align their studies with real operating conditions of industrial electrolyzers,” Li says. “Industry people know about this problem, but they usually don’t publish data on it.” For their new study, the MIT researchers wanted to build a model that predicts degradation and adjusts operation of electrolyzers accordingly. To date, it’s been difficult to train AI models with information about that degradation because it can occur through several different processes. “This degradation is the result of different physics processes and occurs on different size and time scales,” Li explains “It also varies with the types of catalysts and other materials and components being used in the electrolyzer.” To begin their study, the researchers systematically characterized the performance and degradation of anion-exchange membrane water electrolyzers (AEMWE) under a range of operating conditions, including steady-state operation, current ramping, start-stop cycling, low-current standby, and varying electrical loads. Using these experimental data, the researchers developed a physics-informed neural network that predicts how the cell voltage evolves in response to changes in current and operating history. The model captures both short-term voltage fluctuations and long-term degradation . Next, the researchers used that model as a simulation environment for reinforcement learning, enabling them to explore and optimize different operating strategies under fluctuating electricity prices. “We have two models,” Zhang says. “One is a physics-informed voltage predictor. It tells us how the electrolyzer will respond to a given operating trajectory, including how its performance may deteriorate over time. We can then simulate hundreds of operating trajectories to train our reinforcement learning algorithm, which would be very time-consuming to do experimentally.” Together, the models controlled the electrolyzer to optimize hydrogen production while minimizing degradation and adjusting for electricity prices in real time. The models’ decisions came every 15 minutes to align with the timing of changes to wholesale electricity prices on the Texas grid. “We optimize both the current density at which the electrolyzer operates and how quickly it transitions from one operating condition to another,” Zhang says. “The key is that every operating decision can affect the future state of the electrolyzer. Reinforcement learning allows us to account for the long-term consequences of these decisions, including the cumulative degradation.” The researchers compared the optimized operating schedule with a conventional cost-based strategy in 200-hour experiments. The optimized strategy varied the duration of current transitions and often maintained a small standby current when electricity prices were high, avoiding prolonged shutdowns. After 200 hours, the optimized strategy reduced the average increase in cell voltage by approximately 60 percent, while maintaining comparable estimated hydrogen production. “That finding is a big deal because it means you can extend the useful life of these electrolyzers significantly,” Li says. “This alone might still not be good enough to scale green hydrogen, but this is a big improvement just by changing the software, with no hardware changes. This brain is throttling how many electrons to buy from the grid at any moment and converting that to useful chemicals. It’s playing this long game to maximize the economic competitiveness of green energy.” AI for science By using experiments and simulations to train the reinforcement learning model, Li says the study shows the potential of AI to accelerate certain aspects of research. He says if humans tried to conduct all of the experiments, it would have taken several years or more, whereas the models ran their analysis in a matter of hours. “In some sense, this is already AI-driven auto research,” Li says. “The AI is trying different strategies, playing this current-versus-time game, and finding a lot more value than humans did. Not only that, but from this rich behavior we have a better understanding of these systems. It’s much higher throughput for both science and engineering.” The researchers also say their technique holds value for optimizing other types of electrochemical systems. “Our approach is agnostic to details,” Li says. “It gets the best out of whatever hardware you’re using. For any material, it shows the best way to use that material or device. Now scientists can create new materials every day, and they’ll have this optimizing brain to pair with it to make the best system. This is a concrete example of how AI can accelerate research. I think it’s realistic that AI could take 10 years-worth of experimental work and shrink it to one year or less.” The work was funded, in part, by the U.S. National Science Foundation, the University Research Alliance, and the National Research Foundation of Korea.",
+        "authors": [
+          "Zach Winn | MIT News"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Models",
+        "ageHours": 1
+      },
       {
         "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
         "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
@@ -309,7 +329,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 6
+        "ageHours": 14
       },
       {
         "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
@@ -323,7 +343,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 6
+        "ageHours": 14
       },
       {
         "title": "Google blames &#8216;editorial lapse&#8217; for deleted blog post on AI search and traffic declines",
@@ -337,7 +357,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 8
+        "ageHours": 15
       },
       {
         "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
@@ -351,7 +371,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 8
+        "ageHours": 16
       },
       {
         "title": "Another AI employee leaves Google over frontier pacing concerns",
@@ -365,7 +385,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Products",
-        "ageHours": 10
+        "ageHours": 17
       },
       {
         "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
@@ -379,7 +399,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 10
+        "ageHours": 17
       },
       {
         "title": "Proton takes on Google Translate with a privacy-focused translation service",
@@ -393,7 +413,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 10
+        "ageHours": 18
       },
       {
         "title": "Earendil releases Pi Roam, an open source agentic operating system",
@@ -407,7 +427,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 11
+        "ageHours": 18
       },
       {
         "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
@@ -421,7 +441,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 11
+        "ageHours": 19
       },
       {
         "title": "AI agent Instinct now lets you browse Amazon, but you&#8217;ll need to use Alexa to check out",
@@ -435,7 +455,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 13
+        "ageHours": 21
       },
       {
         "title": "OpenAI thinks &#8216;perplexity&#8217; could help put a speed limit on AI — researchers see some blind spots",
@@ -449,26 +469,14 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 13
-      },
-      {
-        "title": "Introducing OpenAI Voyager",
-        "url": "https://openai.com/index/voyager",
-        "publishedAt": "2026-12-21T14:00:00.000Z",
-        "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-        "authors": [],
-        "source": "OpenAI",
-        "feed": "OpenAI News",
-        "provenance": "https://openai.com/news/rss.xml",
-        "category": "General",
-        "ageHours": 14
+        "ageHours": 21
       }
     ],
     "threads": []
   },
   "summary": {
     "totalItems": 24,
-    "last24h": 12,
+    "last24h": 24,
     "topCategories": [
       {
         "name": "Research",
@@ -476,15 +484,15 @@
       },
       {
         "name": "Models",
-        "count": 8
+        "count": 10
       },
       {
         "name": "General",
-        "count": 3
+        "count": 2
       },
       {
         "name": "Products",
-        "count": 2
+        "count": 1
       }
     ]
   }
