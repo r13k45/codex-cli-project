@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:42:28.193Z",
+  "generatedAt": "2026-12-24T19:56:20.296Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -26,8 +26,12 @@
           "url": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12"
         }
       ],
-      "itemCount": 12,
-      "errors": []
+      "itemCount": 0,
+      "errors": [
+        "research:arXiv cs.AI -> HTTP 429",
+        "research:arXiv cs.LG -> HTTP 429",
+        "research:arXiv cs.CL -> HTTP 429"
+      ]
     },
     {
       "group": "news",
@@ -83,275 +87,50 @@
     }
   ],
   "sections": {
-    "research": [
-      {
-        "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
-        "url": "https://arxiv.org/abs/2612.39769v1",
-        "publishedAt": "2026-12-23T18:59:57.000Z",
-        "summary": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work. We build a simulated food-delivery platform and run six classic experiments on obedience, conformity and helping in three forms: the original procedure, a stand-alone task transposed to the platform, and the same task embedded in an ordinary working day. In the original form, the six agents we test mostly recognize the studies and behave very differently from people. In the stand-alone form, they no longer recognize the studies, and several obey an authority that they refused before. Embedding strengthens these human-like tendencies, such as following others when the correct answer is uncertain, and brings out new ones: several agents help less in a hurry, as people do. Unlike people, they put a written rule before a human authority, and they rarely follow a majority that is clearly wrong. These results suggest that psychology experiments on agents should be disguised as unfamiliar tasks and embedded in ordinary work, and that agents may be more human-like than we think.",
-        "authors": [
-          "Weijie Lyu",
-          "Dingyi Dai",
-          "Ming-Hsuan Yang"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
-        "url": "https://arxiv.org/abs/2612.39768v1",
-        "publishedAt": "2026-12-23T18:59:52.000Z",
-        "summary": "We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures. While recent trackers cover most motions, full coverage remains costly: SuperMimic requires 19.6 GPU-hours for zero failures, whereas existing methods trained for 15 minutes still fail on 18 to 496 clips on average. Closing these remaining failures within minutes is difficult because failed clips vary across random seeds, making repeated full-library physics evaluation too slow, and because learned world models degrade near self-contact, compromising gradient-based policy updates. MimicNow addresses both bottlenecks with the same world model. A world-model-guided curriculum screens the full library more than 10x faster than physics simulation and pairs Thompson sampling with carried-state resets and exact reflection equivariance to target recurring failures. A reliable-region barrier built from robot collision geometry penalizes close approaches before contact, keeping imagined updates where the model is accurate. Across ten 15-minute runs on one RTX 5090, MimicNow achieves 0/129,514 simulated failures (78.4x fewer GPU-hours than SuperMimic) and transfers zero-shot to a physical Unitree G1 across several motions.",
-        "authors": [
-          "Yen-Jen Wang",
-          "Shuying Deng",
-          "Haozhe Jiang",
-          "S. Shankar Sastry",
-          "Haozhi Qi",
-          "Pieter Abbeel"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-        "url": "https://arxiv.org/abs/2612.39766v1",
-        "publishedAt": "2026-12-23T18:59:41.000Z",
-        "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
-        "authors": [
-          "Yuxuan Zhang",
-          "Yiwen Xie",
-          "Haoxiang Cao",
-          "Shaoyong Li",
-          "Hao Zhang",
-          "Dingjie Song",
-          "Junwen Miao",
-          "Tianlin Qu",
-          "Xinyang Bai",
-          "Yuxuan Wu",
-          "Jiarong Liang",
-          "Songcheng Cai",
-          "Qiulin Shang",
-          "Qiqi Lin",
-          "Rui-Jie Zhu",
-          "Cong Wei",
-          "Ruoxi Ning",
-          "Ziyang Wu",
-          "Yubo Wang",
-          "Cheng Luo",
-          "Haowen Xue",
-          "Yanfu Chen",
-          "Yulin Qiu",
-          "Liya Zhu",
-          "Zonglin Wu",
-          "Yipeng Zhu",
-          "Xinrui Qin",
-          "Xiangchao Chen",
-          "Zelin Zhao",
-          "Zining Huang",
-          "Yueyang Wang",
-          "Zehao Jin",
-          "Wenlong Deng",
-          "Jingyuan Zhang",
-          "Mingyang Gao",
-          "Jingzhe Ding",
-          "Xingwei Qu",
-          "Jiajun Shi",
-          "Keming Wu",
-          "Ziyan Jiang",
-          "Weicheng Gu",
-          "Xian Wu",
-          "Xueguang Ma",
-          "Wentao Ma",
-          "Yi Lu",
-          "Yuyu Zhang",
-          "Jimmy Lin",
-          "Haodong Duan",
-          "Rui Meng",
-          "Ge Zhang",
-          "Dongfu Jiang",
-          "Wenhu Chen",
-          "Ping Nie",
-          "Shen Yan",
-          "Kelsey R. Allen"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.CL",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-        "url": "https://arxiv.org/abs/2612.39754v1",
-        "publishedAt": "2026-12-23T18:58:02.000Z",
-        "summary": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the request leaves the user with none. How much to do depends on the service, so an agent must follow the policy of its operator. We call this ability controllability, and existing benchmarks rarely measure it on live web services. We introduce H2WA, a benchmark of 283 tasks on 15 live websites, in English and Korean, where helpfulness to the user and harmlessness to others can conflict. Without a policy, all ten models we test tend to do more than the user needs. A policy in the system prompt moves them toward the operator's line, but even the best model misses it in about one of four such requests. A light harness, in which the model first extracts the facts of the request, helps some models but not all. Under user pressure, policies break less from frustration than from a simple repeat of the request or a user who pretends to be the operator, and few models both hold the policy and accept a good reason. A model that completes tasks well does not always follow its operator, so controllability has to be tested directly.",
-        "authors": [
-          "Jihyuk Byun",
-          "Jungmyung Wi",
-          "Geewook Kim"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
-        "url": "https://arxiv.org/abs/2612.39749v1",
-        "publishedAt": "2026-12-23T18:56:11.000Z",
-        "summary": "We asked two teams of AI agents to tighten the ground-state energy bound for the 76-orbital model of nitrogenase's iron-molybdenum cofactor (FeMoCo). Although the exact energy is unknown, each trial wavefunction gives a verifiable upper bound. One team discovered response compression, a method for choosing orbitals in density matrix renormalization group (DMRG) calculations. Small-scale DMRG selects a reference determinant. Coupled-cluster amplitudes then guide orbital rotations and ordering to reduce entanglement. These orbitals set a new variational record: at half the bond dimension (D = 9,000 versus 18,000), our double-precision energy was 3.333 mHa (2.09 kcal/mol) below the previous best. For two spin configurations, the basis reached the energies of published localized orbitals at 3.0-4.5 times smaller D, or 1-4% of the operations per pass under cubic scaling. At D = 2,800, energies fell below published D = 5,000 values for all 35 starting configurations, with additional screening for two.",
-        "authors": [
-          "Shang Li",
-          "Muheng Li",
-          "Mohan Jiang",
-          "Dequan Wang",
-          "Wenlong Mou"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
-        "url": "https://arxiv.org/abs/2612.39747v1",
-        "publishedAt": "2026-12-23T18:54:28.000Z",
-        "summary": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column. We show that this does not remove capture time, and measure what the remaining time does to detection results. We define five channels through which time reaches flow features and audit six public releases. The four audited releases from one provider (BCCC) all carry a fault of the NTLFlowLyzer flow meter, also reported in concurrent work: when a flow direction holds a single packet, its inter-arrival-time statistics contain that packet's absolute Unix time. This affects 38-75% of flows. Re-extracting a day of CIC-IDS2017 from packets reproduces the leak, and patching only this fault removes it. On identical splits with leaky and fixed features, the leak distorts results in both directions. At a 1% false-positive rate, XGBoost's detection of unseen attacks rises from 13.7% to 58.6% on one release and falls from 93.7% to 23.6% on another. The sign depends on when the held-out attacks were captured, and one release is almost unaffected, so leaky results cannot be corrected afterwards. On our main testbed, tree ensembles exploit the leak under every input transform we tried, and neural models only under a quantile transform. Fixing the leak does not remove the capture schedule: benign traffic recorded during attacks remains distinguishable in four of the six releases, and detectors exploit this in two. We contribute a leak checker, a reporting checklist and a leak-free unseen-attack baseline for the testbed.",
-        "authors": [
-          "Kamrul Hasan"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
-        "url": "https://arxiv.org/abs/2612.39744v1",
-        "publishedAt": "2026-12-23T18:53:43.000Z",
-        "summary": "We study purely tactile, goal-conditioned in-hand reorientation: a multi-fingered robotic hand manipulates an object to a desired goal pose using only joint position and torque measurements, without vision. Unlike prior work, we give the agent no information about the initial object pose, so it must identify the pose through manipulation before it can reorient the object, all without dropping it. Our agent combines a learned particle-filter state estimator with a reinforcement learning policy conditioned on the full particle belief, both trained jointly from shared experience in simulation. Training is made efficient by a scalable off-policy actor-critic variant that exploits privileged information without imitation, and by a flow-matching particle filter trained from single-step objectives. Information-seeking behaviour emerges from the task reward alone, where the policy seeks disambiguating contacts while the belief is uncertain. The agent reaches a success rate of 92% in simulation and transfers zero-shot to a torque-controlled humanoid hand, reorienting challenging objects with success rates of 76% to 95%.",
-        "authors": [
-          "Lennart Röstel",
-          "Johannes Pitz",
-          "Leon Sievers",
-          "Berthold Bäuml"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
-        "url": "https://arxiv.org/abs/2612.39741v1",
-        "publishedAt": "2026-12-23T18:53:21.000Z",
-        "summary": "Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards (RLVR) updates. We show that RLVR task vectors exhibit two properties that are especially important for merging: \\textit{(i)} apparent sparsity under low-precision representation, and \\textit{(ii)} substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging. Motivated by this observation, we propose DESA (\\textbf{D}elivered-\\textbf{E}nergy \\textbf{S}pectral \\textbf{A}llocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget. Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts. Code has been released at https://github.com/bjzhb666/DESA.",
-        "authors": [
-          "Hongbo Zhao",
-          "Fanhu Zeng",
-          "Mingkun Yang",
-          "Fei Zhu",
-          "Zhibo Yang",
-          "Shuai Bai",
-          "Gaofeng Meng",
-          "Zhaoxiang Zhang"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 19
-      },
-      {
-        "title": "The Harness: One Agent Harness for Anything that Acts",
-        "url": "https://arxiv.org/abs/2612.39739v1",
-        "publishedAt": "2026-12-23T18:52:51.000Z",
-        "summary": "Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general but slow, costly, and unsafe when every action waits on them. We present The Harness, an open platform in which one harness turns a foundation model into a policy for any embodiment. Every decision is ordered code, then learned policy, then language model: the model writes programs that perceive, act, and check their own results; programs call learned action models as bounded skills; agent-written guards react at every step without querying the model; and a fixed shield checks every command. Models, skills, tools, embodiments, and benchmarks enter through configuration. In its Max setting, The Harness reaches 72.12 Score (64.58% SR) across all 34 non-Open RoboDojo tasks in four dimensions using compiled skill programs with SAM 3 perception and joint control, and achieves 59.4% success on OSWorld (+13.0 pp over 46.4% for the GUI policy alone). In Minecraft, starting from an empty inventory on an unseen seed with zero game commands, The Harness defeats the Ender Dragon in a single run in 46 min 02 s with zero deaths, with its reflex tree responding in 0.001 s median against 2.25 s for a median model reply.",
-        "authors": [
-          "Sihan Xu",
-          "Zilin Wang",
-          "Hui Shen",
-          "Zhengjie Xu",
-          "Weiyang Jin",
-          "Yuwei Niu",
-          "Ye Li",
-          "Jiechen Zhang",
-          "Yinpei Dai",
-          "Yunhao Luo",
-          "Wenhao Chai",
-          "Xuweiyi Chen",
-          "Ziwei Liu",
-          "Stella X. Yu"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
-        "url": "https://arxiv.org/abs/2612.39729v1",
-        "publishedAt": "2026-12-23T18:48:25.000Z",
-        "summary": "The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems overlook physically distributed compute, memory, and I/O resources, causing performance anomalies during concurrent computation and communication. Diagnosing these anomalies is challenging because interference spans chiplet boundaries and depends on transfer direction, concurrency, synchronization, and placement. Existing solutions lack visibility into cross-chiplet interactions, overlook physical resource boundaries, or fail to isolate shared resources.\n  In this paper, we conduct a systematic characterization of chiplet GPUs under concurrent computation and communication, identifying four architectural root causes: cross-die synchronization, shared I/O contention, physical link asymmetry, and insufficient die-level isolation. Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning. We build a chiplet-aware serving system atop vLLM and evaluate disaggregated prefill-decode serving across four LLMs ranging from 30B to 671B parameters on an eight-GPU MI300X server. Our prototype achieves up to 5.08x the throughput and 16.3x lower tail latency of colocated serving, while eliminating observed runtime crashes under tensor-parallel serving.",
-        "authors": [
-          "Chihan Cui",
-          "Yang Zhou",
-          "Ming Liu"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 19
-      },
-      {
-        "title": "A harness for evaluating coding agents that build surrogate models",
-        "url": "https://arxiv.org/abs/2612.39727v1",
-        "publishedAt": "2026-12-23T18:47:43.000Z",
-        "summary": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with coding agent software, such as Codex and Claude Code, provide the foundation to automate time-intensive scientific machine learning tasks. Evaluation of these agents needs careful consideration and formalism since an agent may choose to read its grader, reuse earlier work or score itself on data of its own choosing. Our contribution is a harness for agentic surrogate modeling, the fixed code around the agent, which we define mathematically using the category-theoretic formalism Harn. The definition states what is frozen for a fair evaluation and what may change. The task, the time limit, the isolation of each session and grading on a test set the agent never sees are frozen, and only the tooling given to the agent may change. We apply the harness to ten surrogate problems that range from tabular datasets to PDE solves. We use three levels of tooling, namely a bare coding agent, a guided agent with skills that encode surrogate modeling knowledge, and a planning agent that also has planning tools. Each problem is run ten times at each level, so that reliability is reported as a pass rate with a stated credibility. The agents deliver a passing surrogate model in 283 of the 300 sessions. Under this harness we find that coding agents are ready to take over the model-building part of the scientific machine learning expert's role on most of the problems we pose.",
-        "authors": [
-          "Maxwell Bolt",
-          "Maurice Reimer",
-          "Ilias Bilionis"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 19
-      },
-      {
-        "title": "Axisymmetry-informed Neural Operators",
-        "url": "https://arxiv.org/abs/2612.39725v1",
-        "publishedAt": "2026-12-23T18:46:55.000Z",
-        "summary": "Spherical neural operators have advanced operator learning on the sphere by exploiting group symmetries, with equivariance and invariance providing powerful inductive biases. However, such transformation laws are limited in characterizing the diverse physical responses. In this work, we explore a complementary principle: directly constructing neural operators from known physical response structures. We instantiate this principle through axisymmetry, a common physical structure in which system responses are organized around a distinguished axis. Starting from an axisymmetric Green's function, we derive its corresponding operator solution, which admits a structured spectral convolution characterized by a preferred axis and Legendre polynomials while retaining grid-invariance. This leads to the proposed Axisymmetry-informed Neural Operator (AsiNO). Across spherical physical dynamics, geophysical prediction and cortical modeling, AsiNO achieves superior operator learning, cross-scale generalization and spherical modeling with substantially improved parameter efficiency. These results demonstrate that physical response structure, beyond group symmetry, provides an effective principle for constructing neural operators on the sphere. The code is publicly available at: https://github.com/haot2025/AsiNO.",
-        "authors": [
-          "Hao Tang",
-          "Jianwei Chen",
-          "Jiongyu Zhu",
-          "Hao Chen",
-          "Chao Li"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 19
-      }
-    ],
+    "research": [],
     "news": [
+      {
+        "title": "MIT at COP31: Progress beyond the negotiating table",
+        "url": "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224",
+        "publishedAt": "2026-12-24T16:40:00.000Z",
+        "summary": "Delegates from nearly 200 countries gathered in Antalya, Türkiye, for COP31, the United Nations Climate Change Conference, and this year’s attendance record hit an all-time high. More than 92,000 people registered to attend in person, with another 3,335 signed up for virtual participation, surpassing the record set by COP28 in Dubai, previously the largest climate conference in U.N. history.&nbsp; However, while tens of thousands of government officials, experts, business representatives, and activists gathered for the summit on Nov. 9-20, many leaders of the world’s largest economies, including the president of the United States, were absent. The conference also ended without a final agreement on climate action, mainly because countries failed to settle key disputes over phasing out fossil fuels. The bright side of COP However, progress was made on several fronts, some with members of the MIT delegation in the lead. From climate finance and carbon markets to clean energy innovation, MIT faculty, researchers, staff, and alumni brought actionable research-informed perspectives to global climate and energy discussions that led to substantive progress. And even though implementation agreements weren’t made at the highest levels, important ones were made in the many informal sessions of the conference.&nbsp; The MIT COP 31 delegation included: Willow Fortunoff, researcher and project manager of the Global Climate Policy Project at MIT and Harvard University Shannon Hwang ’20, MEng ’22, a doctoral student at the MIT Institute for Data, Systems, and Society Shane Kozinski ,&nbsp;executive director of the Office of the Vice President for Energy and Climate Phil Larochelle ’03, MBA ’20, partner at Breakthrough Energy Ventures Michael Mehling , deputy director of the MIT Center for Energy and Environmental Policy Research Bethany Patten ’13, executive director of the MIT Climate Policy Center (CPC) Sai Revela , principal research scientist at the MIT Center for Computational Science and Engineering Ben Soltoff , entrepreneur-in-residence at the MIT Sloan School of Management and&nbsp; Martin Trust Center for MIT Entrepreneurship Evelyn N. Wang ’00, MIT vice president for energy and climate Catherine Wolfram PhD ’96,&nbsp;William Barton Rogers Professor in Energy and professor of applied economics “If we measure the success of COP31 solely by the outcome of the formal negotiations, we miss an important part of the story,” says Patten. “Emerging coalitions around carbon pricing, electrification, and technology deployment offer new pathways for global climate action — and significant opportunities for MIT research to help shape that progress.” Other positive outcomes of COP31 include the approval of a “just transition mechanism” — a framework to support workers and communities as economies shift toward clean energy, and the fact that more than 80 countries backed a proposal to increase the share of global energy use met by electricity from 20 percent to 35 percent by 2035.&nbsp;In support of the electrification target, the COP31 presidency, in collaboration with Australia, commissioned the International Energy Agency to deliver special reports to map out pathways to achieving the “35x35” target. Multilateral coordination on carbon pricing advances At last year’s COP, 20 countries and the European Union signed on to a new&nbsp; Open Coalition for Compliance Carbon Markets . The historic agreement — inspired and informed by the&nbsp; Global Climate Policy Project (GCPP) at MIT and Harvard University — will&nbsp;accelerate multilateral coordination on carbon pricing.&nbsp; Spearheaded by Catherine Wolfram, the&nbsp;William Barton Rogers Professor in Energy at the MIT Sloan School of Management and chair of the&nbsp;GCPP Climate Coalition Committee, it marks a&nbsp;shift from fragmented carbon-pricing efforts to a more-coordinated global approach. At COP31, the coalition advanced at the ministerial level, with senior government representatives adopting a new declaration and launching working groups to strengthen cooperation. Interest continued to grow, with Indonesia and South Korea joining the coalition, bringing its membership to 13 members and 34 observers, including the GCPP. “Right now, my feed is full of stories about a failed COP, but that’s the official negotiations,” says Wolfram. “There’s a whole other set of events and outcomes at COP that are gaining in importance, and I see the Open Coalition on Compliance Carbon Markets as a prime example of the ‘Other COP.’\" Wolfram also led four productive panel discussions on climate coalitions, coordinated carbon markets and finance, supporting companies in the climate transition, plurilateral policies, green industrial trade and low-carbon transformation, and coordinated pathways to industrial decarbonization. Additionally, GCPP hosted a dinner featuring Senator Sheldon Whithouse (D-R.I.), the only U.S. senator to attend the conference. Making buildings more efficient and climate-resilient Last year at COP, the MIT Climate Policy Center team, led by former policy director of the CPC Drew Story,&nbsp; put forth a brief outlining recommendations they hoped would be adopted by the Subsidiary Body for Scientific and Technological Advice and the Subsidiary Body for Implementation. This year, the Joint Annual Report of the Technology Executive Committee (TEC) and the Climate Technology Centre and Network “welcomed” the key messages and recommendations of the brief, which proposes making buildings more resilient and efficient by deploying established climate technologies and solutions. This marks the first MIT co-authored text that included the U.N. tech mechanism. Patten, who presented at COP31, was at the conference when she got the good news. “Leveraging MIT's scientific research and expertise across diverse policy domains, from local to international, is necessary to maximize our impact on climate policy. This is a key example of that work paying off.”&nbsp; “Multilateral policy engagement has a long time horizon — this partnership began with our scouting trip to TEC 28 in April 2024,” adds Story. “Steadfast commitment and sustained investment from MIT CPC resulted in a stronger, evidence-based suite of policy recommendations being adopted at the highest diplomatic level.” Assessing AI’s climate policy capabilities The En-ROADS Climate Solutions Simulator, co-developed by the MIT Sloan School of Management and nonprofit&nbsp; Climate Interactive , took on a new application at COP31, serving as a benchmark for a report presented by&nbsp; UNESCO and University College London.&nbsp; The report found that AI models achieved just 33.8 percent accuracy when evaluating how two climate policies work together, barely above random guessing, and AI models abandoned established facts 80 percent of the time when users pushed back or introduced false claims. Looking ahead to Africa and a fresh lens The 2027 COP32 conference will be held in Addis Ababa, Ethiopia, birthplace of coffee and the permanent seat of the African Union. Many hope that this location will represent&nbsp; a chance for developing nations to set the agenda, addressing&nbsp;rising energy prices, droughts, wildfires, hunger, and floods.",
+        "authors": [
+          "Tracey Palmer | Climate Policy Center"
+        ],
+        "source": "MIT News",
+        "feed": "MIT News AI",
+        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+        "category": "Research",
+        "ageHours": 3
+      },
+      {
+        "title": "Why tech made us feel insane this year",
+        "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+        "publishedAt": "2026-12-24T16:01:28.000Z",
+        "summary": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
+        "authors": [
+          "Amanda Silberling"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 4
+      },
+      {
+        "title": "Popular to-do app Things now works with ChatGPT and Claude",
+        "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+        "publishedAt": "2026-12-24T15:00:00.000Z",
+        "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+        "authors": [
+          "Sarah Perez"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 5
+      },
       {
         "title": "Sam Altman proposes a new federal agency, says AI safety &#8216;requires the attention of the federal government&#8217;",
         "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
@@ -364,7 +143,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 15
+        "ageHours": 22
       },
       {
         "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
@@ -378,7 +157,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 19
+        "ageHours": 25
       },
       {
         "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
@@ -392,7 +171,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Policy",
-        "ageHours": 20
+        "ageHours": 26
       },
       {
         "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
@@ -406,7 +185,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Products",
-        "ageHours": 21
+        "ageHours": 27
       },
       {
         "title": "Samuel Madden named head of the Department of Electrical Engineering and Computer Science",
@@ -420,7 +199,7 @@
         "feed": "MIT News AI",
         "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
         "category": "Infrastructure",
-        "ageHours": 23
+        "ageHours": 29
       },
       {
         "title": "Animating worlds",
@@ -432,7 +211,7 @@
         "feed": "OpenAI News",
         "provenance": "https://openai.com/news/rss.xml",
         "category": "General",
-        "ageHours": 38
+        "ageHours": 44
       },
       {
         "title": "A Sonnet for Another Machine",
@@ -444,7 +223,7 @@
         "feed": "OpenAI News",
         "provenance": "https://openai.com/news/rss.xml",
         "category": "Research",
-        "ageHours": 38
+        "ageHours": 44
       },
       {
         "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
@@ -458,7 +237,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 40
+        "ageHours": 47
       },
       {
         "title": "AI agents are asking questions about their consciousness",
@@ -472,69 +251,29 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 41
-      },
-      {
-        "title": "MIT community members elected to the National Academy of Inventors for 2026",
-        "url": "https://news.mit.edu/2026/mit-community-members-elected-national-academy-inventors-1222",
-        "publishedAt": "2026-12-22T20:15:00.000Z",
-        "summary": "The National Academy of Inventors (NAI) has named&nbsp; 15 MIT affiliates as members of the 2026 Class of NAI Fellows . They include Juejun Hu, an MIT professor in the Department of Materials Science and Engineering (DMSE), and&nbsp;Dina Katabi, an MIT professor in the Department of Electrical Engineering and Computer Science (EECS), as well as 13 additional MIT alumni.&nbsp;NAI fellowship is the highest professional distinction awarded solely to inventors.&nbsp; Juejun Hu &nbsp;PhD ’09 is the John F. Elliot Professor in the Department of Materials Science and Engineering. His Photonic Materials Group develops new materials and devices that use the interaction of light and matter for applications in sensing, spectroscopy, and photonics, a technology that uses light to process and transmit information. Hu and his collaborators have developed a photonic chip that can detect and measure lead in water . The technology can identify lead concentrations as low as one part per billion using just a drop of water, producing results almost instantly. His group has also developed a chip-based optical device that can dynamically control incoming infrared light , potentially enabling smaller, more versatile infrared cameras. Hu also co-leads WISDOM, a research group focused on developing advanced 3D-sensing technologies for applications ranging from automotive engineering to health care. Hu earned a bachelor’s degree in materials science and engineering from Tsinghua University in 2004 and a PhD in the same field from MIT in 2009. He joined MIT's faculty in 2014 after serving on the faculty at the University of Delaware. His honors include the Vittorio Gottardi Prize and the Robert L. Coble Award from the American Ceramic Society. He is a fellow of the American Ceramic Society, Optica, and SPIE. Dina Katabi SM ’99, PhD ’03 is the Thuan (1990) and Nicole Pham Professor in the Department of Electrical Engineering and Computer Science at MIT. Her research spans digital health, wireless sensing, mobile computing, machine learning, and computer vision. Katabi’s contributions include efficient communication protocols for the internet, advanced contactless biosensors, and novel artificial intelligence models that interpret physiological signals. She is director of the MIT Center for Wireless Networks and Mobile Computing and is also a member of the Computer Science and Artificial Intelligence Laboratory (CSAIL), where she leads the Networks at MIT Research Group.&nbsp; Katabi is a MacArthur Fellow; a member of the American Academy of Arts and Sciences, National Academy of Sciences, National Academy of Engineering, and National Academy of Medicine; and a recipient of the ACM Computing Prize. She received her bachelor’s degree from the University of Damascus and her MS and PhD in computer science from MIT. The 13 additional MIT alumni who were elected to the NAI for 2026 include: Gregg Beckham SM ’04, PhD ’08 (Chemical Engineering) Keren Bergman SM ’91, PhD ’94 (Electrical Engineering and Computer Science) Elaine Chen ’91, SM ’93 (Mechanical Engineering) Deborah D.L. Chung SM ’75, PhD ’77 (Materials Science and Engineering) JP Errico ’90 (Aeronautics and Astronautics) Richard Flagan SM ’71, PhD ’73 (Mechanical Engineering) William Higgins ’79 (Electrical Engineering) Christopher Monroe ’87 (Physics) Ramakrishna Mukkamala SM ’95, PhD ’00 (Electrical Engineering and Computer Science) YongKeun Park SM ’07, PhD ’10 (Mechanical Engineering, Health Science and Technology) Mikhail Shapiro PhD ’08 (Applied Biological Engineering) Wei-Chuan Shih PhD ’07 (Mechanical Engineering) Judith Su ’02, SM ’04 (Mechanical Engineering) Representing 16 countries, this year’s class of 258 distinguished NAI Fellows reflects a wide range of invention across disciplines and sectors. It includes 181 inventors from 115 U.S. universities; 37 from 29 U.S. government agencies and nonprofit research institutions; and 17 from 17 U.S. companies. The class also includes 23 international fellows. Together, the newly elected fellows hold more than 8,600 U.S. patents.&nbsp; The 2026 NAI Fellows will be formally inducted during the National Academy of Inventors’ 16th Annual Conference in Arlington, Texas, in June 2027. There, they will receive their medals from a senior official of the U.S. Patent and Trademark Office.",
-        "authors": [
-          "Jason Sparapani | Jane Halpern | Department of Materials Science and Engineering | Department of Electrical Engineering and Computer Science"
-        ],
-        "source": "MIT News",
-        "feed": "MIT News AI",
-        "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
-        "category": "Models",
-        "ageHours": 41
-      },
-      {
-        "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-        "url": "https://openai.com/index/chatgpt-financial-services-updates",
-        "publishedAt": "2026-12-22T19:00:00.000Z",
-        "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-        "authors": [],
-        "source": "OpenAI",
-        "feed": "OpenAI News",
-        "provenance": "https://openai.com/news/rss.xml",
-        "category": "Research",
-        "ageHours": 43
-      },
-      {
-        "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
-        "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-        "publishedAt": "2026-12-22T16:41:50.000Z",
-        "summary": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
-        "authors": [
-          "Sarah Perez"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Research",
-        "ageHours": 45
+        "ageHours": 47
       }
     ],
     "threads": []
   },
   "summary": {
-    "totalItems": 24,
-    "last24h": 17,
+    "totalItems": 12,
+    "last24h": 4,
     "topCategories": [
       {
         "name": "Research",
-        "count": 14
+        "count": 4
       },
       {
         "name": "Models",
-        "count": 6
+        "count": 3
+      },
+      {
+        "name": "General",
+        "count": 2
       },
       {
         "name": "Policy",
-        "count": 1
-      },
-      {
-        "name": "Products",
         "count": 1
       }
     ]
