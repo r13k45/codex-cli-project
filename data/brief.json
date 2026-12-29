@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T18:56:11.248Z",
+  "generatedAt": "2026-12-29T02:20:41.482Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,301 +85,267 @@
   "sections": {
     "research": [
       {
-        "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
-        "url": "https://arxiv.org/abs/2612.41455v1",
-        "publishedAt": "2026-12-24T18:59:54.000Z",
-        "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or reference images. Experiments demonstrate substantial improvements over existing baselines, achieving 97.0% local and 99.0% global edit success, compared with 80.0% and 38.0% for the strongest baseline, respectively.",
+        "title": "How Programmable Is a Neural Network? A Theory of Sparse Weight Editing",
+        "url": "https://arxiv.org/abs/2612.41978v1",
+        "publishedAt": "2026-12-25T09:11:41.000Z",
+        "summary": "Two networks can make exactly the same predictions and still differ in what a single weight change can achieve. We compare the best $k$ writes before and after reparameterization, holding fixed the size of the update and the allowed change in protected behavior. The gain depends on how many original weights the writes can reach together. We give a sharp bound for grouped-query attention and solve the inverse problem for a single weight vector with a positive definite feature Gram matrix. With unrestricted rotations, two cleared coordinates suffice whenever any frozen least-squares preparation can accommodate a prescribed update. Experiments on Qwen2.5-0.5B reveal a trade-off. Clearing low-variance directions usually preserves more of the old response, yet often leaves less room for the requested change. The advantage of adapting the basis to a request also shrinks sharply on unseen text.",
         "authors": [
-          "Kiymet Akdemir",
-          "Yusuf Dalva",
-          "Pinar Yanardag"
+          "Zixi Wang",
+          "Houru Jiang"
         ],
         "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 96
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Products",
+        "ageHours": 89
       },
       {
-        "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-        "url": "https://arxiv.org/abs/2612.41454v1",
-        "publishedAt": "2026-12-24T18:59:52.000Z",
-        "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
+        "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+        "url": "https://arxiv.org/abs/2612.41976v1",
+        "publishedAt": "2026-12-25T09:11:00.000Z",
+        "summary": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them with stronger models usually relies on slow, blocking orchestration. We introduce SpeedCUA, an asymmetric executor-supervisor agent designed for real-time computer use. A 4B executor performs GUI and coding actions, while a 27B supervisor provides plans and corrective guidance, reviews task completion, and takes over difficult tasks. To enhance model collaboration, we propose Collaborative Self-Play reinforcement learning (RL): each RL round collects collaborative rollouts, updates the supervisor with the executor frozen, and then updates the executor with the new supervisor frozen. To optimize completion speed alongside task success, both models share a reward that combines task success with a bonus for completing the task in fewer steps. Under the cua-speedrun protocol, SpeedCUA achieves state-of-the-art task scores among specialized CUA models with comparable size on OSWorld-Verified and OSWorld 2.0, while completing tasks substantially faster than baselines. On Realtime-Bench, it presents outperformed capabilities in interactive and real-time web and game tasks, compared to both general and specialized CUA models.",
         "authors": [
-          "Ying Wu",
-          "Boxuan Dong",
-          "Heshuai Li",
-          "Xuanchen Liu",
-          "Yuanhao Guo",
-          "Junyi Hu",
-          "Weijia Wu",
-          "Zhenxiong Tan",
-          "Weihao Yu"
+          "Rongjie Huang",
+          "Ao Qu",
+          "Kaichen Zhou",
+          "Paul Pu Liang"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 96
+        "ageHours": 89
       },
       {
-        "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-        "url": "https://arxiv.org/abs/2612.41450v1",
-        "publishedAt": "2026-12-24T18:59:37.000Z",
-        "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+        "title": "Inverse Propensity Weighting for In-Context Treatment Effect Estimation",
+        "url": "https://arxiv.org/abs/2612.41970v1",
+        "publishedAt": "2026-12-25T09:04:53.000Z",
+        "summary": "A tabular foundation model can estimate a treatment effect by predicting each outcome with and without treatment. In observational data, treatment assignment can reveal baseline risk. A model that uses treatment as a proxy for that risk can predict outcomes accurately while misestimating the effect. We introduce ITFM (Inverse Propensity Weighting for Tabular Foundation Models), a method for selecting examples under a fixed context budget. ITFM estimates treatment propensities on the available sample and uses inverse propensity weighting (IPW) to draw examples within each arm. This lets practitioners reuse an existing outcome model without retraining it. For a least-squares learner, we show that balancing the covariates across arms can remove bias even when the learner misestimates baseline risk. We first isolate the effect of reweighting by holding the frozen model and the number of examples per arm fixed. In simulations with strong confounding, IPW can restore the direction of the effect when baseline risk depends on an interaction between observed features. At 4,096 context rows, IPW reduces mean absolute effect error for both TabICL and TabPFN v2 on LaLonde CPS and Microsoft, with mixed results on Hillstrom. We then compare complete estimators on the three public benchmarks. On each, ITFM with TabICL and equal allocation has lower mean absolute error against the experimental reference than full-sample Hájek IPW, the difference in mean outcomes on the same context rows, augmented IPW and a causal forest.",
         "authors": [
-          "Yuxuan Zhang",
-          "Haoxiang Cao",
-          "Weicheng Gu",
-          "Weichu Xie",
-          "Hao Zhang",
-          "Yiwen Xie",
-          "Zhishang Xiang",
-          "Junwen Miao",
-          "Dingjie Song",
-          "Zining Huang",
-          "Liya Zhu",
-          "Jiarong Liang",
-          "Cong Wei",
-          "Rui-Jie Zhu",
-          "Ruoxi Ning",
-          "Haohang Huang",
-          "Xuan Lu",
-          "Wenlong Deng",
-          "Jingzhe Ding",
-          "Yifu Luo",
-          "Zehao Jin",
-          "Zelin Zhao",
-          "Hao Yu",
-          "Shukai Liu",
-          "Siwei Wu",
-          "Zhiheng Lyu",
-          "Jiajun Shi",
-          "Yu Wang",
-          "Yueyang Wang",
-          "Yuxuan Wu",
-          "Jingyuan Zhang",
-          "Han Zhou",
-          "Penghui Du",
-          "Xingwei Qu",
-          "Haodong Duan",
-          "Ziyang Wu",
-          "Cheng Luo",
-          "Jun Feng",
-          "Yuyu Zhang",
-          "Mohan Zhang",
-          "Xiaoyu Shen",
-          "Yaxin Du",
-          "Chengyi Yang",
-          "Zhiling Yan",
-          "Yuwen Li",
-          "Haotian Luo",
-          "Xian Wu",
-          "Jiajun Wu",
-          "Shaoyong Li",
-          "Yipeng Zhu",
-          "Zhengkang Guo",
-          "Tuney Zheng",
-          "Jian Yang",
-          "Yuhao Wu",
-          "Chenghua Lin",
-          "Ge Zhang",
-          "Dongfu Jiang",
-          "Ping Nie",
-          "Rui Meng",
-          "Wenhu Chen",
-          "Shen Yan",
-          "Kelsey R. Allen"
+          "Shaul Tolkowsky",
+          "Shon Mendelson",
+          "Bar Ezra Gafniel",
+          "Shai Ardazi",
+          "Ofir Ben Shoham",
+          "Sigalit Bechler"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 89
+      },
+      {
+        "title": "DyCoPart: Dynamic Body-Part Coordination for Text-to-Motion Generation",
+        "url": "https://arxiv.org/abs/2612.41969v1",
+        "publishedAt": "2026-12-25T09:03:47.000Z",
+        "summary": "Text-to-motion (T2M) generation aims to synthesize realistic and physically plausible human motion sequences that are semantically consistent with natural-language descriptions. Despite substantial progress, existing T2M methods still face two key limitations: holistic models tend to miss fine-grained local articulations, while fixed part-based models struggle to capture motion-dependent body coordination due to predefined body-part partitions. To address these limitations, we propose DyCoPart, a dynamic coordinated part-aware framework for text-to-motion generation. DyCoPart first encodes joint-level kinematic dependencies with a lightweight graph module and softly routes joints into six dynamic parts under anatomical-prior guidance, producing part tokens that capture both fine-grained local dynamics and motion-dependent coordination. These part tokens are then processed by a shared spatial Part State Space Model, through which whole-body spatial structure is further modeled in the dynamic-part space. Based on the coordinated part representations, a directed causal coordination rectifier is introduced, where temporally causal cross-part messages are propagated among dynamic-part slots so that whole-body coherence can be recovered from corrupted or misaligned local dynamics.Experiments on HumanML3D and KIT-ML demonstrate strong quantitative performance, and coherence-level evaluations further show that DyCoPart generates more fine-grained, physically plausible, and globally coordinated whole-body motions.",
+        "authors": [
+          "Xingzu Zhan",
+          "Honghang Chen",
+          "Chen Xie",
+          "Qifeng Chen",
+          "Genpei Zhang",
+          "Wenbo Wang",
+          "Xiaochun Mai"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 89
+      },
+      {
+        "title": "ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Experts Serving",
+        "url": "https://arxiv.org/abs/2612.41967v1",
+        "publishedAt": "2026-12-25T09:02:38.000Z",
+        "summary": "In large mixture-of-experts serving systems with limited GPU memory, expert weights and key-value (KV) state compete for capacity, yet most existing systems statically partition this memory between them. Since only a subset of resident experts is activated per token, substantial expert memory can remain underutilized. Therefore, static GPU memory partitioning prevents the underutilized memory from being used by the KV cache, causing requests to wait for KV capacity and reducing overall memory efficiency. To address this limitation, we present ReFrame, a serving runtime that dynamically shares GPU memory between expert weights and KV cache while preserving sufficient expert residency. First, typed frame rebinding enables GPU memory to alternate between expert and KV cache while retaining the native tensor and block views required by each consumer. Second, a bounded allocation policy coordinates when and how much memory to borrow, confines each loan to the triggering request, and uses private capacity first to leave shared blocks available for other requests. Finally, we evaluate ReFrame on two mixed workloads with Qwen3-235B-A22B. Against CPU-offloading baselines, the complete system achieves geometric mean speedups of 2.75 over vLLM 0.29 and 2.94x over SGLang 0.5.17 in trace completion time. An independent matched-batch comparison with vLLM 0.29 yields 2.74x, and a separate comparison with its 2,048-token batch budget yields 3.15x.",
+        "authors": [
+          "Bo Liu",
+          "Zhaozong wang",
+          "Yu Zhang",
+          "pengfei gao",
+          "Yupeng Wei",
+          "Yongping Zhang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 89
+      },
+      {
+        "title": "Don't Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents",
+        "url": "https://arxiv.org/abs/2612.41960v1",
+        "publishedAt": "2026-12-25T08:52:16.000Z",
+        "summary": "Hierarchical robot agents pair a slow vision-language planner with a fast vision-language-action (VLA) policy. If the robot waits for each plan, planner latency multiplies completion time; if it plans ahead, cached plans carry stale coordinates and lookahead the planner does not yet know. We present a scheduler that needs no retraining of planner or VLA and requests plans before they are needed, chooses how far ahead to plan from the planner's lookahead accuracy, the remaining time and the latency, and re-grounds cached subgoals on the current image at adoption. A strong alternative is to select a fixed rule for each deployment condition on validation. In closed-loop simulation on a manipulation benchmark with injected latency, our scheduler matches such a selector with real planners without the per-condition search (the selector is up to 6 points better with a synthetic planner); when latency or deadline change after selection, the frozen selected rule falls behind in 15 of 18 transfers, by up to 38 points after a latency change and 12 after a deadline change, while the scheduler adapts at run time. With learned planner, grounder and completion detector and measured computation, the gain persists for a 17.6 s reasoning planner (on-time success 2.9% to 9.7%); no statistically significant improvement was observed with the 1.4 s local planner. Absolute success with fully learned components remains low.",
+        "authors": [
+          "Junyan Liu",
+          "Cheng Peng",
+          "Song Hu",
+          "Kun Zou",
+          "Peijie Huang",
+          "Bowen Zhang",
+          "Xiaojiang Peng",
+          "Ah Chung Tsoi"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 89
+      },
+      {
+        "title": "Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models",
+        "url": "https://arxiv.org/abs/2612.41959v1",
+        "publishedAt": "2026-12-25T08:51:49.000Z",
+        "summary": "Diffusion language models (DLMs) are a promising alternative to autoregressive models because they can generate multiple tokens in parallel. However, they remain slow in practice because inference requires many denoising steps. Recent methods accelerate inference by using a fixed confidence threshold to decide which tokens can be decoded in parallel. Such methods implicitly treat confidence as having the same meaning across different predicted tokens. In this work, we show that different tokens exhibit substantially different final-consistency rates even at similar confidence levels, revealing systematic token-dependent variation in the confidence-stability relationship. Based on this observation, we propose TokEn-Level caLibrated Adaptive Parallel Decoding (TELL), which estimates a separate confidence threshold for each token from offline denoising traces. During inference, these thresholds are used through a simple token-level lookup to guide adaptive parallel decoding without additional training, neural components, or model forward passes. Experiments on mathematical reasoning and code-generation tasks show that TELL improves the speed-quality trade-off over fixed-threshold baselines while maintaining comparable task performance. Overall, our results demonstrate the effectiveness of calibrating confidence thresholds at the token level for efficient diffusion language model inference. Code is available at https://github.com/duterscmy/TELL",
+        "authors": [
+          "Mingyu Cao",
+          "Liang He",
+          "Lingfei Qian",
+          "Yan Wang",
+          "Da Li",
+          "Xilu Wang",
+          "Lu Yin"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 89
+      },
+      {
+        "title": "CacheWhisper: Efficient Latent Communication for Multi-LLM Collaboration via Cache Sketch Sharing",
+        "url": "https://arxiv.org/abs/2612.41954v1",
+        "publishedAt": "2026-12-25T08:46:06.000Z",
+        "summary": "Multi-LLM collaboration has emerged as a promising paradigm for solving complex tasks with complementary model capabilities. Existing collaborative systems predominantly rely on text-based communication, which suffers from decoding latency, semantic loss, and growing context overhead. Recent studies have explored cache-level latent collaboration methods, which enable richer semantic transfer by sharing KV caches as a communication interface between models. However, they require transmitting large layer-wise cache states whose size scales with context length and model architecture, incurring substantial communication cost. In this paper, we propose CacheWhisper, a lightweight yet efficient cache sketch sharing framework for latent collaboration among LLM agents. Instead of transmitting the full KV cache, CacheWhisper distills layer-wise key and value caches into fixed-size input-conditioned thought sketches, which serve as a compact latent communication interface. Specifically, the sharer utilizes a query-based Thought Sketcher to summarize the sharer's layer-wise caches into compact sketches, while the receiver uses a Thought Reader to retrieve relevant sketch information and fuses it into the receiver cache to enhance its subsequent decoding. Extensive experiments on reasoning and knowledge-intensive benchmarks show that CacheWhisper achieves comparable or higher accuracy than existing collaboration methods, and reduces cross-device communication by orders of magnitude compared with full KV-cache transfer.",
+        "authors": [
+          "Yibin Wang",
+          "Hongcheng Li",
+          "Xiaoyan Gu",
+          "Rong Yin",
+          "Yanwei Liu",
+          "Weiping Wang"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 90
+      },
+      {
+        "title": "When Debiasing Changes the Answer: Context, Bias, and Culture in Japanese LLMs",
+        "url": "https://arxiv.org/abs/2612.41951v1",
+        "publishedAt": "2026-12-25T08:43:03.000Z",
+        "summary": "A lower social-bias score does not necessarily indicate more reliable behavior, especially when a correct answer depends on contextual or culturally grounded evidence. We evaluate various Japanese-capable large language models under six inference-time reasoning and debiasing procedures on JBBQ and SOBACO. Our analysis separates ambiguous from disambiguated contexts, bias-focused from culture-focused items, and aggregate scores from the prediction changes that produce them. Across JBBQ, the alternative procedures often improve accuracy under ambiguity and reduce directional bias, yet the same procedures can overturn correct answers when disambiguating evidence is available. On SOBACO, explicit debiasing procedures can improve performance on bias items while reducing accuracy on culturally grounded items and increasing selection of Unknown. These effects vary substantially across models and debiasing procedures. Near-zero bias may therefore reflect successful avoidance of unsupported stereotypes, conservative responding, or offsetting errors. Model rankings also change with the inference procedure and metric. We argue that bias mitigation should be evaluated by whether it rejects unsupported demographic inference while preserving evidence-supported answers. Context-specific accuracy, signed and absolute bias, response distributions, and output validity are necessary complements to aggregate bias scores.",
+        "authors": [
+          "Iffat Maab"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.CL",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 96
+        "ageHours": 90
       },
       {
-        "title": "Strongly Language-Centric Causal World Models",
-        "url": "https://arxiv.org/abs/2612.41447v1",
-        "publishedAt": "2026-12-24T18:59:21.000Z",
-        "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video generator acts only as a renderer for whatever the text leaves out. The two share attention over the interleaved history and are trained jointly, narrowing the information gap between text and video. We evaluate on the two central challenges of world models, rollout stability (drifting) and memory, and find that this strongly language-centric design greatly improves both.",
+        "title": "Mild Joint Perturbations of Attention Keys for Sequence Regression",
+        "url": "https://arxiv.org/abs/2612.41949v1",
+        "publishedAt": "2026-12-25T08:42:06.000Z",
+        "summary": "When several observations in a sequence convey much the same information, the response alone gives little guidance on how to weight them. We use this freedom to regularize a Transformer by making mild joint perturbations to its attention keys. Each time the model encounters a sequence, we draw a function from a Gaussian process to vary the keys of similar observations together. The queries then weight the same values differently, while squared error penalizes variation in the prediction. In fitted models, joint perturbations redistribute less attention than independent perturbations of the same marginal variance, yet have a greater effect on the weighted average of the values. Training under these variations improves generalization even when we discard the Gaussian process after fitting. For perturbations centered at zero, this leaves an ordinary Transformer whose test mean squared error is 3.34% lower on average than that of the same architecture trained without perturbations. All five tasks improve after averaging over matched depths.",
         "authors": [
-          "Shengqu Cai",
-          "Jiuhai Chen",
-          "Zhiyang Xu",
-          "Hansheng Chen",
-          "Boyang Deng",
-          "Ceyuan Yang",
-          "Zhengzhong Liu",
-          "Lvmin Zhang",
-          "Maneesh Agrawala",
-          "Leonidas Guibas",
-          "Gordon Wetzstein"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 96
-      },
-      {
-        "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
-        "url": "https://arxiv.org/abs/2612.41437v1",
-        "publishedAt": "2026-12-24T18:58:11.000Z",
-        "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous rollouts despite a 20x episode-duration skew; and DAGPO (Decoupled Asynchronous Group Policy Optimization) pairs asynchronous optimization with a progressive frontier curriculum. Our central finding is that simulator diversity changes how physical generalization scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and transfer. As interaction scales, uniform training in fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling sustains gains across unseen perturbations, simulators, and embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120, and RoboTwin 2.0, RUA-R1 reaches 80.0% average success (+60.1 percentage points over Qwen3.8-27B), achieving 89.0% on LIBERO and 88.3% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 transfers zero-shot to four single- and dual-arm physical robot platforms, matching GPT-6 Astra in paired trials with up to a 3.1x end-to-end speedup.",
-        "authors": [
-          "Zhexuan Xu",
-          "Yuchen Yan",
-          "Zuojun Li",
-          "Ke Cheng",
-          "Changwei Peng",
-          "Hao Lin",
-          "Chunyang Zhu",
-          "Zhen Guo",
-          "Zhanpeng Huang",
-          "Ranwen Jia",
-          "Caizimu Shen",
-          "Jialin Zhang",
-          "Xu Fu",
-          "Lei Ke",
-          "Zhijun Chen",
-          "Yanghao Li",
-          "Wenhao Tang",
-          "Wenbo Li",
-          "Yinuo Chen",
-          "Qi Yao",
-          "Ke Yang",
-          "Weiyang Wang",
-          "Shengbang Liu",
-          "Yufan Chen",
-          "Haoyang Yu",
-          "Tianlin Li",
-          "Quanlu Zhang",
-          "Boxun Li",
-          "Feng Gao",
-          "Chao Yu",
-          "Yu Wang"
+          "Shaoqi Wang",
+          "Siwei Lou",
+          "Dali Gao",
+          "Yuelin Yang",
+          "Chunjie Yang"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 96
+        "ageHours": 90
       },
       {
-        "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
-        "url": "https://arxiv.org/abs/2612.41435v1",
-        "publishedAt": "2026-12-24T18:57:07.000Z",
-        "summary": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session. Here we present Ramulus, a multi-agent system for sustained research. Ramulus keeps each line of research in a tree of claims that an ordinary program maintains, so the research continues from one agent to the next and from one campaign to the next. Ramulus determined the worst-case stretch factor of planar Delaunay triangulations, a problem that had been open for nearly four decades. The best known bounds were 1.5932 from below and 1.5949 from above. Ramulus proved in two different ways that the value is exactly 1.5934986... The first proof took two campaigns: one found a candidate for the exact value, together with constructions that approach it from below, and the next started from its claims and proved the value. The second proof works directly on the triangulations, without the chains of disks through which the best bounds had been proved since 2011. We have checked both proofs, and their numerical steps are verified with interval arithmetic. Ramulus also starts lines of research. From one paragraph that describes a topic, it poses research questions and assesses the impact, novelty and feasibility of each question after a first attempt to answer it. A campaign on one of these questions produced a complete study that certifies, query by query, what a dense retrieval index cannot retrieve. Together, these results span every stage of a line of research, from the first idea to closure.",
+        "title": "ImiAgent: Geometry-Grounded Agentic Imitation for Robotic Manipulation",
+        "url": "https://arxiv.org/abs/2612.41945v1",
+        "publishedAt": "2026-12-25T08:40:32.000Z",
+        "summary": "Reference demonstrations convey rich interaction constraints, yet existing robot agents often struggle to translate them into precise actions or resort to shortcuts that satisfy task success without faithful imitation. We introduce ImiAgent, a geometry-grounded agentic imitation framework that transfers demonstrated relations to the current scene through geometric tools and learns how to imitate through practice and self-harness refinement. Our initial experiments on four RoboDojo tasks show that ImiAgent backed by GPT-6 Sol outperforms agent systems powered by GPT-6 Astra while preserving demonstrated interaction constraints.",
         "authors": [
-          "Guanlin Mo",
-          "Kangke Cheng",
-          "Hu Ding"
+          "Hung Mai",
+          "Hanh Nguyen",
+          "Tuan Do",
+          "Bin Zhu"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 96
+        "ageHours": 90
       },
       {
-        "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-        "url": "https://arxiv.org/abs/2612.41432v1",
-        "publishedAt": "2026-12-24T18:56:31.000Z",
-        "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
+        "title": "Same Math, Different Paths? How Training Data Shapes Reasoning",
+        "url": "https://arxiv.org/abs/2612.41943v1",
+        "publishedAt": "2026-12-25T08:36:43.000Z",
+        "summary": "Reinforcement learning (RL) has substantially advanced the mathematical reasoning capabilities of Large Language Models (LLMs). However, how the domain composition of training data shapes target-capability amplification remains unclear. Motivated by the field-atomic perspective, we study how the source of supervised fine-tuning (SFT) data affects reinforcement learning (RL) gains in a target domain. Beyond final performance, we use ThinkARM's eight behavior categories to analyze reasoning traces and examine how behavior distributions and transitions relate to answer correctness. We conduct two-stage SFT and RL experiments on the field-atomic mathematics datasets. Our results show that cross-domain SFT can outperform domain-aligned SFT after GRPO. The reasoning transitions associated with correct answers vary across domain capabilities and training compositions. These findings offer new insight into how reasoning behaviors can guide data selection at different stages of post-training.",
         "authors": [
-          "Abdelrahman Elsayed",
-          "Ahmed Heakl",
-          "Abdelrahman Shaker",
-          "Fahad Khan",
-          "Salman Khan"
+          "Xinshuai Guo",
+          "Jiayi Kuang",
+          "Yinghui Li",
+          "Haojing Huang",
+          "Zheng Xie",
+          "Hai-Tao Zheng"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 96
-      },
-      {
-        "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
-        "url": "https://arxiv.org/abs/2612.41429v1",
-        "publishedAt": "2026-12-24T18:55:20.000Z",
-        "summary": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome. Generative LLM judges favor an answer for its position, a majority, an authority, or self-authorship; decision models are trained from such LLMs, their backbones. Do they carry these biases, and how does training change them? We audit 20 decision models for seven biases, comparing 19 open-weight models with their backbones. For six, we read an option's probability before and after one detail changes; for backbone preference, models judge blind pairs from their backbone and an unrelated model. Tests, requests, and judgments are available as DECIBEL. Overall, decision models favor the first open-ended answer, follow authority statements, and prefer their backbone's answers; on financial questions, an authority backing the wrong option lowers accuracy from 79% to 53%. Training shrinks every cue's effect, with open-ended answer order and authority keeping the largest share; the more a backbone prefers its own answers, the more its models do. Models from one backbone vary widely, so each needs its own audit, especially for answer order and authority, before its probabilities drive decisions.",
-        "authors": [
-          "Wanqiong Deng",
-          "Zixiang Xu",
-          "Yue Zhao"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.CL",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 96
-      },
-      {
-        "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
-        "url": "https://arxiv.org/abs/2612.41428v1",
-        "publishedAt": "2026-12-24T18:55:17.000Z",
-        "summary": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimization often involves competing objectives, such as maximizing task accuracy while minimizing inference cost. We propose Multi-Objective GEPA (MO-GEPA), which extends GEPA's Pareto-based optimization with Pareto-aware candidate selection and a diversity-aware archive to discover and retain distinct accuracy--cost trade-offs. Unlike cost-aware methods such as MO-CAPO, which rely on template-based crossover and rephrasing, MO-GEPA generates mutations through reflection on execution feedback. Evaluations across three tasks and two open-weight models show that all three MO-GEPA variants achieve better noisy R2 (nR2) and optimistic and pessimistic hypervolume than MO-CAPO and NSGA-II-PO in five of six model--dataset settings. The diversity-aware archive retains 36% fewer prompts than the full candidate-pool front while preserving 99.2% of its training-set hypervolume on average. Its selected prompts also remain non-dominated on test data in 12 of 18 runs, compared with 7 for the Pareto-based variant. Furthermore, selecting the highest-accuracy prompt from each front achieves accuracy within 0.03 of single-objective GEPA at 2.3-9.2x lower inference cost. These results highlight the potential of reflective prompt evolution for multi-objective optimization and demonstrate the value of diversity preservation in producing compact, practical accuracy--cost trade-offs.",
-        "authors": [
-          "Shabnam Hassani",
-          "Amin Nikanjam",
-          "Soroosh Shahtalebi"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 96
-      },
-      {
-        "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
-        "url": "https://arxiv.org/abs/2612.41423v1",
-        "publishedAt": "2026-12-24T18:54:27.000Z",
-        "summary": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual cases, anticipate severe outcomes, and generate insights. We build EdgeCase-EHR, a knowledge base of case reports reformulated into realistic single-hospitalization electronic health record notes linked to outcomes and authors' insights. Because retrospective reports mix visits and hindsight, we develop Case2EHR, a pipeline with verified corrections to limit temporal leakage and misattribution. We introduce insight generation, a single-case discovery task testing whether LLMs, given only one hospital record and no cues, identify what is unusual and state implications, hypotheses, and research questions. We evaluate 15 LLMs on admission-time outcome prediction and insight generation using post-cutoff reports. GPT-6.3 Astra reaches only 16.7-20.4% precision on sepsis and acute organ failure, and models miss most authors' insights, especially on mechanisms and research questions. Fine-tuning open LLMs improves prediction and beats zero-shot prompting on acute organ failure. We hope our work will help turn reported anomalies into a continually updated library for training and evaluating AI at the edge of medical understanding.",
-        "authors": [
-          "Mika Littor",
-          "Aakanksha Naik",
-          "Eric Horvitz",
-          "Tom Hope"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 96
-      },
-      {
-        "title": "Learning to Trade Efficiently with Financial World Models",
-        "url": "https://arxiv.org/abs/2612.41421v1",
-        "publishedAt": "2026-12-24T18:52:48.000Z",
-        "summary": "Given a fixed compute budget, can learning to predict the world outperform directly learning to act in it? We investigate this question in financial markets, where decision-making decomposes into predicting market outcomes and optimizing a portfolio given that knowledge. Despite known downstream objectives and readily available supervision, the signal-to-noise ratio is exceptionally low. We derive an optimal compute allocation between task-agnostic predictive learning and task-specific policy learning under a local gradient-estimation criterion, showing that the separation can be computationally advantageous even without improving the signal-to-noise ratio of the task-specific objective. We introduce LeJEPA-WM, a financial world model that autoregressively predicts pretrained, frozen market representations, and subsequently train a lightweight policy head to maximize portfolio Sharpe ratio net of transaction costs. Across ten years of backtesting with a robust transaction cost model, our approach achieves higher out-of-sample Sharpe ratios than both direct supervision and a return-prediction baseline at a fraction of their training compute at their largest evaluated compute budgets.",
-        "authors": [
-          "Humzah Merchant",
-          "Bradford Levy",
-          "Randall Balestriero"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 96
-      },
-      {
-        "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
-        "url": "https://arxiv.org/abs/2612.41420v1",
-        "publishedAt": "2026-12-24T18:52:35.000Z",
-        "summary": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimension-free anytime rate is $(\\log t)/t$ for both deterministic and stochastic subgradients.",
-        "authors": [
-          "Filippo de Feo"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "General",
-        "ageHours": 96
+        "ageHours": 90
       }
     ],
     "news": [
+      {
+        "title": "AI&#8217;s gift to workers in 2027 could be more security holes to patch",
+        "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+        "publishedAt": "2026-12-28T22:30:28.000Z",
+        "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+        "authors": [
+          "Connie Loizos"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "General",
+        "ageHours": 4
+      },
+      {
+        "title": "Can a word-guessing game keep AI under control?",
+        "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+        "publishedAt": "2026-12-28T21:27:00.000Z",
+        "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+        "authors": [
+          "Aditya Mehta"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Models",
+        "ageHours": 5
+      },
+      {
+        "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+        "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+        "publishedAt": "2026-12-28T20:33:01.000Z",
+        "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+        "authors": [
+          "Rebecca Bellan"
+        ],
+        "source": "TechCrunch",
+        "feed": "TechCrunch AI",
+        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "Products",
+        "ageHours": 6
+      },
       {
         "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
         "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
@@ -392,7 +358,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Infrastructure",
-        "ageHours": 21
+        "ageHours": 28
       },
       {
         "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
@@ -406,7 +372,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 23
+        "ageHours": 31
       },
       {
         "title": "Asia-Pacific ends 2026 on high cyber alert",
@@ -420,7 +386,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Policy",
-        "ageHours": 26
+        "ageHours": 33
       },
       {
         "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -432,13 +398,13 @@
         "feed": "Google DeepMind Blog",
         "provenance": "https://deepmind.google/blog/rss.xml",
         "category": "Models",
-        "ageHours": 28
+        "ageHours": 36
       },
       {
         "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
         "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
         "publishedAt": "2026-12-26T21:30:32.000Z",
-        "summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
+        "summary": "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
         "authors": [
           "Anthony Ha"
         ],
@@ -446,7 +412,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 45
+        "ageHours": 53
       },
       {
         "title": "Study finds AI chatbots abandon safe medical advice when users push back",
@@ -460,7 +426,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 49
+        "ageHours": 56
       },
       {
         "title": "2026 was the year AI pace-quitting became a thing",
@@ -474,7 +440,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Policy",
-        "ageHours": 68
+        "ageHours": 75
       },
       {
         "title": "In defense of OpenAI&#8217;s anti-capitalist poet AI agents",
@@ -488,7 +454,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Research",
-        "ageHours": 92
+        "ageHours": 100
       },
       {
         "title": "MIT at COP31: Progress beyond the negotiating table",
@@ -502,71 +468,29 @@
         "feed": "MIT News AI",
         "provenance": "https://news.mit.edu/rss/topic/artificial-intelligence2",
         "category": "Research",
-        "ageHours": 98
-      },
-      {
-        "title": "Why tech made us feel insane this year",
-        "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
-        "publishedAt": "2026-12-24T16:01:28.000Z",
-        "summary": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
-        "authors": [
-          "Amanda Silberling"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "General",
-        "ageHours": 99
-      },
-      {
-        "title": "Popular to-do app Things now works with ChatGPT and Claude",
-        "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-        "publishedAt": "2026-12-24T15:00:00.000Z",
-        "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
-        "authors": [
-          "Sarah Perez"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 100
-      },
-      {
-        "title": "Sam Altman proposes a new federal agency, says AI safety &#8216;requires the attention of the federal government&#8217;",
-        "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-        "publishedAt": "2026-12-23T22:19:38.000Z",
-        "summary": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
-        "authors": [
-          "Amanda Silberling"
-        ],
-        "source": "TechCrunch",
-        "feed": "TechCrunch AI",
-        "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "category": "Models",
-        "ageHours": 117
+        "ageHours": 106
       }
     ],
     "threads": []
   },
   "summary": {
     "totalItems": 24,
-    "last24h": 2,
+    "last24h": 3,
     "topCategories": [
       {
         "name": "Research",
-        "count": 9
+        "count": 12
       },
       {
         "name": "Models",
-        "count": 8
-      },
-      {
-        "name": "General",
         "count": 4
       },
       {
-        "name": "Policy",
+        "name": "General",
+        "count": 3
+      },
+      {
+        "name": "Products",
         "count": 2
       }
     ]
