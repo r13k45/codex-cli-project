@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T22:00:28.531Z",
+  "generatedAt": "2026-12-31T02:34:08.105Z",
   "methodology": {
     "title": "Curated source-first AI intelligence brief",
     "summary": "This dataset is generated from public source feeds. Items are linked back to their original URLs, timestamped, and auto-categorized for triage rather than treated as infallible truth.",
@@ -85,228 +85,207 @@
   "sections": {
     "research": [
       {
-        "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
-        "url": "https://arxiv.org/abs/2612.47187v1",
-        "publishedAt": "2026-12-29T18:59:37.000Z",
-        "summary": "Human modeling of complex processes often involves multiple representations that capture different aspects of the same underlying reality. Information available in one representation can help us predict how another will evolve. Many approaches exploit this relationship by mapping the representations into a shared space and predicting their evolution with a single model. Yet the predictive functions best suited to these representations may differ considerably in their structure and inductive biases. We study how to preserve these functions while sharing information across representations. We consider two temporally paired representations of a physical process: high-dimensional perceptual observations and analytic states that capture physical regularities. We learn the perceptual dynamics from data and specify the analytic dynamics through explicit rules. We propose bidirectional function alignment, coupling the two predictors through independently trained adapters. Each adapter allows one predictor to use the other's history to correct errors it would otherwise make in isolation. Given an initial sequence of paired observations and states, the two predictors generate their respective trajectories without further observations. Each prediction then becomes part of the history on which both predictors rely. We analyze when a shared feature space constrains joint prediction and how errors propagate through this feedback loop. Across four settings ranging from controlled simulations to real-world storm nowcasting, the aligned predictors achieve lower mean and final-step errors in both domains than two unified baselines. By disabling each direction in turn, we show that a predictor can benefit from the corrections it supplies. We call for a broader view of multimodal alignment that encompasses both the representations of a process and the functions that predict its evolution.",
+        "title": "From $\\mathcal{A}$ to $(\\mathcal{A} \\mid \\boldsymbol{s})$: State-Conditioned Optimization Algorithm Design with Large Language Models",
+        "url": "https://arxiv.org/abs/2612.47763v1",
+        "publishedAt": "2026-12-30T05:04:38.000Z",
+        "summary": "Large language models (LLMs) have reshaped automated algorithm design by evolving executable solvers for optimization. Yet most existing approaches search for an unconditional algorithm $\\mathcal{A}$ rather than a state-conditioned algorithmic policy that adapts to the evolving optimization state $\\boldsymbol{s}$. Such fixed, monolithic solvers may have limited adaptability to unfamiliar landscapes, dimensions, or tighter budgets. We introduce $\\text{Meta}^2$, a bilevel framework for co-learning a compact library of search operators and a state-conditioned algorithm design policy. This moves the LLM one level higher, from designing a single solver to evolving the algorithm design space within which the policy learns to select operators, allocate budgets, and tune parameters. Our design enables a single trained policy to tailor algorithms to individual problem instances and adapt them as the optimization state evolves, with a shared blackboard preserving search continuity across operator switches. $\\text{Meta}^2$ achieves the highest mean score among 19 methods on all test suites, including two zero-shot transfer benchmarks, while averaging $0.31$ s per task at test time. These results demonstrate the potential of state conditioning to overcome the generalization limits of static LLM-generated algorithms.",
         "authors": [
-          "Yuxuan Wu",
-          "Gus Xia"
+          "Hao Guo",
+          "Wenjie Qiu",
+          "Yue-Jiao Gong",
+          "Jianfeng Wang",
+          "Qingfu Zhang"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 27
+        "ageHours": 21
       },
       {
-        "title": "Toner: Improving Muon and AdamW with Input Geometry",
-        "url": "https://arxiv.org/abs/2612.47176v1",
-        "publishedAt": "2026-12-29T18:55:38.000Z",
-        "summary": "In transformers, layer inputs are strongly anisotropic: they have much larger components along a few directions than along the rest. Yet standard pretraining optimizers such as Muon and AdamW do not explicitly account for this input geometry. We introduce Toner, a lightweight preconditioning rule that uses each layer's running input second moment to construct updates in transformed coordinates where layer inputs are better conditioned and map them back to the original weights. Applied to Muon (MuonT), this places inverse powers of the input second moment before and after orthogonalization, paired with weight decay shaped by the outer factor. Although the coordinate derivation uses equal exponents on both sides, the inner and outer factors play distinct roles: the inner factor primarily reorients the update, while the outer factor rescales output changes along each input direction. Decoupling the two exponents to use stronger inner than outer preconditioning works markedly better in practice. The same preconditioning rule extends to AdamW (AdamT) with equal exponents. Across Marin and modded-nanoGPT pretraining, MuonT (up to 1.2B parameters) and AdamT (up to 520M) match or improve on their base optimizers, with larger gains at larger batch sizes. At 1.2B, MuonT saves an estimated 13.0% of tokens at a 4M-token batch while adding under 2% to training time, and 22.5% at an 8M-token batch; at 130M, it beats Muon using one-third fewer updates at the same token budget.",
+        "title": "SQLAct: SQL as the Action Space for Web Agents",
+        "url": "https://arxiv.org/abs/2612.47759v1",
+        "publishedAt": "2026-12-30T05:02:53.000Z",
+        "summary": "LLM-based web agents carry out user tasks on websites through UI actions, code, site-specific tools, or compiled programs. However, none of these action spaces is both expressive, i.e., able to express almost any task that a website supports, and succinct, i.e., the intent of a task easily maps onto a short sequence of actions. As a result, existing agents either yield long trajectories or fail to express unseen tasks, leading to low success rates, high latency, and high cost. Our key insight is that many websites are backed by databases, so the tasks on them are representable as SQL statements. Based on this insight, we present SQLAct, a web agent paradigm whose action space is SQL. SQLAct models a website as virtual web tables through a table spec, which binds SQL operations to the actions of the website and is generated automatically by a builder agent, once for each website. At run time, the agent works in a loop whose only action is a SQL statement, and a web SQL engine executes each statement on the live website with query optimizations such as predicate pushdown, order pushdown, and incremental replay. On all 1,344 tasks of WebArena and WebChoreArena with 5 LLMs, SQLAct forms a new Pareto frontier of success rate, cost, and latency. With each model, it achieves the highest success rate on both benchmarks. Overall, SQLAct beats the strongest baselines in success rate by up to 5.2 percentage points while running 2.5x to 3x faster at as little as 1/5 of the cost. The source code is available at https://github.com/Liu-rj/SQLAct.",
         "authors": [
-          "Mohamad Amin Mohamadi",
-          "Kaiyue Wen",
-          "Tianhao Wang",
-          "Zhiyuan Li"
+          "Renjie Liu",
+          "Jinkun Lin",
+          "Ding Ding",
+          "Zhuohan Gu",
+          "Jinyang Li",
+          "Michael Cafarella",
+          "Samuel Madden"
         ],
         "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 27
+        "ageHours": 22
       },
       {
-        "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
-        "url": "https://arxiv.org/abs/2612.47173v1",
-        "publishedAt": "2026-12-29T18:54:34.000Z",
-        "summary": "For a finite training set, the exact field of conditional flow matching, which networks approximate, memorises: its deterministic flow returns training examples almost surely. Which modifications of this field, by label noise, classifier-free guidance or compositional generation, move its endpoints off the training set? If every combined field gives all training examples positive weight, as under Gaussian label noise, then fixed positive mixtures and fixed affine combinations of two fields, guidance included, only change how often each example is returned; if a trained sampler copies less under them, the endpoint law of the exact flow does not account for it. Leaving the training set at constant coefficients then takes three or more fields, some subtracted. The conjunction of two conditions averages their fields and subtracts the unconditional one. If they favour one example each with log-odds $2B$, and no third example is as near to the midpoint of the two, it ends at this midpoint, a blend, with positive probability exactly when the guidance weight exceeds $1/\\sinh^2B$. Without label noise, two classes that share no example can blend at every nonnegative weight; for guidance at one class this is open. Our standard velocity networks trained in at most two dimensions with label noise do not reproduce the threshold, and whether deployed compositional samplers reach blends is open.",
+        "title": "AirDive: Selective Corrections for Frozen Robot Policies",
+        "url": "https://arxiv.org/abs/2612.47757v1",
+        "publishedAt": "2026-12-30T04:58:07.000Z",
+        "summary": "A second view or a reach toward the target can rescue a frozen robot policy on one task and disrupt it on another. Which tasks deserve help also depends on the policy, so a list fitted to one policy can decide how it compares with another. We introduce AirDive, a training-free protocol that finds where a correction helps each policy and how this choice shapes a comparison. Our idea is to run each policy with and without the correction from the same start, rank tasks by rescues minus disruptions, and score every policy under its own list, a peer's and a shared one. On LIBERO-PRO, helping $π_{0.5}$ on seven of 27 tasks raises success from 57.8% to 78.2%, above the 71.4% from helping on all 27. Its lead over OpenVLA-OFT is 23.5 points when both use OpenVLA-OFT's list and 51.2 when both use its own. The shift recurs from shared starts with new seeds. On 20 new tasks, swapping equal-length lists shifts the margin by 8.65 points on average. The motion matters too: a return home outscores a reach to the target on some tasks and trails it on others.",
         "authors": [
-          "Khoi Tran",
-          "Minh-Khang Tran",
-          "Minh-Hieu Duong"
+          "Ziying Song",
+          "Wanshui Gan",
+          "Lei Yang",
+          "Lin Liu",
+          "Zirui Li",
+          "Zhuoran Xu",
+          "Caiyan Jia",
+          "Chen Lv"
         ],
         "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Policy",
-        "ageHours": 27
+        "ageHours": 22
       },
       {
-        "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
-        "url": "https://arxiv.org/abs/2612.47170v1",
-        "publishedAt": "2026-12-29T18:53:44.000Z",
-        "summary": "Automatic evaluators choose which robot policy to deploy, yet they are validated by rank correlation with real-robot success over three to eight policies. A rank correlation does not say whether the evaluator's top pick is the best policy or what a wrong pick costs. We introduce a decision-level audit. It reports the pick, its selection regret (how much worse the pick is than the best policy under a human reference), and the uncertainty of both the regret and the reference. We apply it to eight open-weight evaluator configurations on two real-robot benchmarks. On ArmnetBench, two evaluators whose rank-correlation intervals overlap (+0.52 and +0.43) pick the winner and a policy 12.5 success points worse. Neither correlation is significant under an exact permutation test, and counting suboptimal rollouts as successes swaps them and keeps both picks. A scorer that prefers shorter clips detects success better than every evaluator, yet its pick costs 18.2 points. On RoboArena, we use double-blind human comparisons over 5,106 episodes of seven policies. Every evaluator with a positive rank correlation picks the reference winner or a near-tied runner-up when it sees the exterior camera, so these picks cost little. Of 36 published evaluator-reality correlations over four or more policies, 25 cannot rule out zero. Each finding rests on one benchmark, and the RoboArena cost analyses are exploratory. We release the code, the human reference, and a report-card script at https://github.com/dongdongbh/selection-regret.",
+        "title": "Predictive Energy-Based Attractors for Open-Ended Streaming Visual Memory",
+        "url": "https://arxiv.org/abs/2612.47753v1",
+        "publishedAt": "2026-12-30T04:51:37.000Z",
+        "summary": "Long-horizon perception from monocular RGB streams requires organizing observations online into persistent, content-addressable scene memories--without 3D sensors, camera pose, segmentation masks, or a preset scene count. Existing memory mechanisms face three structural bottlenecks: (i) competitive slot models fix the slot count under zero-sum softmax, diluting co-visible scenes and preventing quiescence on unseen places; (ii) flat key-value and Hopfield stores grow linearly as $O(T)$ without scene-level grouping or explaining away shared objects across scenes; and (iii) binding distinct co-occurring landmarks into a shared representation averages retrieved features into blurred \"feature soup.\" We introduce Predictive Energy-Based Attractors (PEBA), an $O(1)$-state streaming visual memory atop frozen backbone patches. Online, PEBA infers non-exclusive scene activations via gradient-free, closed-form relaxation of a Noisy-OR Predictive Energy and spawns new scene registers when unexplained visual surprise remains high. By decoupling learned contextual place keys and foreground weights from frozen appearance values, PEBA routes memory writes across multi-facet registers by visual similarity--preventing feature soup while waking dormant memories across long excursions--and trains its lightweight adapter self-supervised across video streams. Across indoor (ScanNet, HM3D, ScanNet++), egocentric (EPIC-KITCHENS), and urban driving (KITTI) streams, diverse frozen visual backbones, and plug-and-play memory routing for SAM 2.1 and StreamVGGT, PEBA consistently improves long-horizon revisit recall and downstream tracking and 3D consistency.",
         "authors": [
-          "Dongda Li",
-          "Senem Velipasalar"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 27
-      },
-      {
-        "title": "Towards a Universal Sequence Embedding: A Multi-Domain, Multi-Task Benchmark for Self-Supervised Methods",
-        "url": "https://arxiv.org/abs/2612.47169v1",
-        "publishedAt": "2026-12-29T18:53:31.000Z",
-        "summary": "Self-supervised learning (SSL) aims to learn reusable representations. However, existing benchmarks, particularly for event-sequence data, provide limited evidence of how effectively the same pretrained encoder can serve multiple downstream tasks. The focus on individual domains also limits comparisons of SSL objectives across different types of sequential data. We introduce a benchmark spanning 12 datasets, four domains, and 42 dataset-task settings. Using this benchmark, we evaluate seven SSL methods alongside two types of non-pretrained baselines, using one multi-objective hyperparameter search per SSL method and dataset. This comprehensive evaluation enables a detailed analysis of how learned representations transfer across tasks and how SSL models can be selected. We find that neither the SSL loss nor the evaluated label-free metrics enable reliable selection of the best checkpoint along the pretraining trajectory. An encoder selected for one downstream task does not consistently perform best on others. We therefore investigate whether combining representations selected for different tasks can improve their cross-task utility. For some encoder pairs, a single fusion procedure yields higher mean scores than both encoders on all four tasks without exceeding the dimensionality of the larger input embedding.",
-        "authors": [
-          "Egor Surkov",
-          "Andrey Savochkin",
-          "Grigorii Gulii",
-          "Konstantin Sozykin",
-          "Dmitry Osin",
-          "Albert Bogdanov",
-          "Aleksei Shestov",
-          "Artem Sakhno",
-          "Maksim Makarenko",
-          "Andrey Savchenko",
-          "Evgeny Burnaev",
-          "Egor Shvetsov"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 27
-      },
-      {
-        "title": "Poisson Limits of Bernoulli Bandits",
-        "url": "https://arxiv.org/abs/2612.47167v1",
-        "publishedAt": "2026-12-29T18:52:23.000Z",
-        "summary": "We study Bernoulli bandits in the ``hard luck'' parameter regime, where the success probabilities are small across actions and contexts, and the time horizon scales inversely with the success probability level. In this regime, we show that the process-level dynamics of a broad class of randomized policies in a discrete-time Bernoulli bandit can be approximated by those of corresponding policies in a continuous-time Poisson bandit. In the limiting model, cumulative reward is driven by Poisson processes associated with possible action and context pairs, each with an unknown success rate per unit of sampling effort. The approximation captures the essential dynamics---in the limit of small success probabilities, randomness from action selection and exogenous contexts averages out, leaving only randomness from success arrivals. Between success arrivals, the dynamics evolve predictably according to an ordinary differential equation, conditional on the sampling allocations and observed successes so far. The Poisson bandit thus provides a simpler description of the dynamics in the hard luck regime. This simpler description also supports efficient simulation-based offline tuning of parameterized policies via policy gradient optimization. Continuous-time policy gradient estimators for the Poisson bandit approximation can have two to three orders of magnitude lower variance and also require less computation time compared to their discrete-time counterparts for the Bernoulli bandit. Consequently, performing policy gradient-based parameter tuning using the corresponding Poisson bandit can be computationally much cheaper and yield improved policies with lower regret when applied to the original Bernoulli bandit.",
-        "authors": [
-          "Wenjia Ba",
-          "Lin Fan",
-          "Peter W. Glynn",
-          "J. Michael Harrison"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Models",
-        "ageHours": 27
-      },
-      {
-        "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-        "url": "https://arxiv.org/abs/2612.47164v1",
-        "publishedAt": "2026-12-29T18:51:40.000Z",
-        "summary": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0",
-        "authors": [
-          "Suhwan Choi",
-          "Jaeyoon Jung",
-          "Seonghu Jeon",
-          "Woojin Cheong",
-          "MinSeo Kim",
-          "Tongmin Kim",
-          "Jin Hyeon Kim",
-          "Junsu Kim",
-          "Kyochul Jang",
-          "Junhyeok Choi",
-          "Hyunkoo Lee",
-          "Seungryong Kim",
-          "Youngjae Yu",
-          "Sunghwan Hong",
-          "Yunsung Lee"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 27
-      },
-      {
-        "title": "Federated Multimodal Learning for Multilabel Thoracic Disease Classification with LLaVA-Med",
-        "url": "https://arxiv.org/abs/2612.47157v1",
-        "publishedAt": "2026-12-29T18:48:09.000Z",
-        "summary": "Automated multilabel thoracic disease classification has substantial clinical value, yet multimodal data and patient privacy constraints complicate AI deployment. We present a federated multimodal learning framework for classifying 14 thoracic conditions using chest X-rays, free-text radiology reports, and structured patient metadata from MIMIC-CXR-JPG, MIMIC-CXR, and MIMIC-IV. We systematically benchmark two embedding pipelines across seven federated aggregation strategies (FedAvg, SCAFFOLD, FedProx, FedNova, FedAdam, FedYogi, and FedAdagrad): a baseline combining independent unimodal encoders (DenseNet-121 and BioBERT) and a medical vision-language model (LLaVA-Med) for joint image-text encoding. Both pipelines use frozen encoders and federated training of lightweight classification heads, keeping patient data local. Experiments under subject-wise client partitions demonstrate that joint vision-language representations consistently outperform independent unimodal features across federated settings. FedAvg achieves the best performance with LLaVA-Med (98.53% micro F1, 97.63% macro F1, and 98.68% AUROC), while SCAFFOLD achieves the best baseline performance (94.15% micro F1, 90.20% macro F1, and 89.26% AUROC). These findings demonstrate the effectiveness of domain-specific joint vision-language representations for privacy-conscious, report-informed federated multilabel thoracic disease classification.",
-        "authors": [
-          "Deepti Gupta",
-          "Lulu Xie",
-          "Akshay Mhatre",
-          "Noujoud Nader",
-          "Lavanya Elluria",
-          "Jia Zou"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.AI",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 27
-      },
-      {
-        "title": "Trojan Workers in Decentralized LLM Inference",
-        "url": "https://arxiv.org/abs/2612.47153v1",
-        "publishedAt": "2026-12-29T18:47:22.000Z",
-        "summary": "Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill switch. Because the weights are public, a defender can join the swarm with a honeypot (Trojan) worker hosting one interior layer to quietly sabotage generated code. Prior work assumes peer-to-peer activation monitors easily catch fake workers. We test whether a Trojan worker can evade those monitors and still achieve defensive disruption. We run an exact local simulation of layer-sharded inference on two open-weight models (Ministral-3-8B and Qwen3-4B) and evaluate generated Python programs in an isolated unit-test sandbox. Our stealthy Trojan worker estimates the next token from its single layer's hidden state alone, then nudges activations strictly along directions typical of normal runs and within normal magnitude bounds. Our single-layer Trojan strategy succeeds at both evading statistical anomaly monitors and altering generated code. Aligning edits with normal activation directions drops per-token detection AUROC from near-perfect on random or norm-matched noise down to near-chance, avoiding rollback alarms so most tokens still flow through the Trojan worker. These stealthy edits alter generated Python programs on roughly half to over two-thirds of affected tasks and break working solutions, though aggregate pass@1 stays flat on compact 4B-8B models because breaking working programs is offset by flipping failing outputs into passing. Overall, single-layer monitor evasion with active output perturbation is achievable in layer-sharded swarms, leaving net functional sabotage to be tested on larger models or with coordinated multi-layer workers.",
-        "authors": [
-          "Niccolò Ronchetti"
+          "Qing Su",
+          "Jiaxin Yuan",
+          "Shihao Ji"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Models",
-        "ageHours": 27
+        "ageHours": 22
       },
       {
-        "title": "Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities",
-        "url": "https://arxiv.org/abs/2612.47148v1",
-        "publishedAt": "2026-12-29T18:44:15.000Z",
-        "summary": "Diffusion models denoise data across many noise levels. Which levels must be learned accurately, and how do errors at different levels affect generation? We answer both questions for discrete sequences satisfying a discrete log-Sobolev inequality (LSI) with constant $C$. When scores come from a single model law, we prove that Gaussian score error at one low level can be exponentially small while model and data remain far apart, whereas integrating it over a finite band controls the KL divergence at its lower end. Guaranteeing total variation control of the clean laws requires reaching the rounding scale, with variance inversely logarithmic in sequence length, while the upper end stops at the single-letter scale independently of length, with truncation cost linear in $C$. Under uniform replacement noise, we prove that any single sufficiently low level suffices. For reverse samplers with arbitrary scores, we prove that errors above a dimension-free scale receive decaying weights and that, at any fixed positive stopping level, uniformly bounded sampler-side errors add KL error at most logarithmic in $C$, uniformly over starting levels. The single-level exponent is sharp in high dimension; for bits, the band endpoints, truncation cost, and leading logarithmic KL constants are optimal.\n  Our Gaussian bounds rest on a dimension-free Euclidean LSI for Gaussian convolutions of any sequence law with finite $C$. Although nontrivial discrete laws satisfy no Euclidean LSI and their support diameters can grow as the square root of sequence length, noise at the single-letter scale already couples the mixture. We prove this via a universal channel comparison: for every sequence law, Gaussian noise reveals no more in mean-squared estimation than uniform replacement noise at a matching level, reducing Euclidean entropy contraction to the discrete space.",
+        "title": "Placement, Not Variance: Redefining the Axis of Security for Multi-Agent AI Systems",
+        "url": "https://arxiv.org/abs/2612.47747v1",
+        "publishedAt": "2026-12-30T04:43:46.000Z",
+        "summary": "Multi-agent AI systems are usually hardened against adversarial content such as prompt injection, misinformation, or corrupted tool output by monitoring aggregate statistics such as how many agents are compromised or by treating the spread of their resistance levels as a risk signal. We show, both theoretically and on a deployed MAS, that this is the wrong axis. We model a MAS as a weighted contact graph where each agent's resistance to adopting false information induces a susceptibility-weighted transmission matrix and cast propagation risk as an epidemic threshold on that graph. First-order spectral perturbation theory shows that the location of a highly susceptible agent relative to the graph's Perron eigenvector, rather than the variance of the resistance distribution, determines the direction and magnitude of the threshold shift. We verify this theoretically by exhaustively enumerating all potential resistance level placements. At a fixed mean resistance, changing the placement impacts the epidemic threshold by up to 4x more than changing the variance does. We then show that this is not merely an artifact of modeling the system. A chain-propagation diagnostic on a real deployed MAS confirms that a false fact injected at one agent measurably crosses agent boundaries, and aggregate measurements on the same live system match the model's central prediction. In the regime the theory identifies as the \"live cell,\" local agent memory and high resistance heterogeneity, variance alone is a near-null predictor of cascade size (R2 = 0.01), while placement-aware spectral exposure predicts it well (pseudo-R2 = 0.93). Lastly, we connect these results to guarding and monitoring to show that importance-weighted, placement-aware guard selection is not degree centrality in disguise, and under a fixed evaluation budget, placement-aware monitoring lowers cascade-miss rate at every budget tested.",
         "authors": [
-          "Yi Han",
-          "Hai-Xiao Wang"
-        ],
-        "source": "arXiv",
-        "feed": "arXiv cs.LG",
-        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
-        "category": "Research",
-        "ageHours": 27
-      },
-      {
-        "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
-        "url": "https://arxiv.org/abs/2612.47147v1",
-        "publishedAt": "2026-12-29T18:44:12.000Z",
-        "summary": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
-        "authors": [
-          "Siyuan Ma",
-          "Ruotian Peng",
-          "Yuntian Wang",
-          "YuAn Wang",
-          "Yu Qi",
-          "Wenqian Zhang",
-          "Feiyang Liu",
-          "Cheng Ye",
-          "Yixuan Ye",
-          "Yatian Pang",
-          "Siyuan Wang",
-          "Zhen Liu",
-          "Yandong Wen",
-          "Weiyang Liu"
+          "Zakaria Elghazzali",
+          "Kenneth Eaton"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.AI",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 27
+        "ageHours": 22
       },
       {
-        "title": "uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting",
-        "url": "https://arxiv.org/abs/2612.47137v1",
-        "publishedAt": "2026-12-29T18:35:46.000Z",
-        "summary": "Accurate energy load forecasting is essential for the reliable and cost-effective operation of modern power systems. The increasing availability of energy consumption data from distributed sources, such as smart meters and IoT devices, offers opportunities to improve forecasting accuracy. However, aggregating sensitive data for centralized model training raises privacy concerns. Federated learning (FL) addresses this challenge by enabling model training across distributed clients without sharing raw data. Nevertheless, heterogeneity in client data distributions often leads to slow convergence and degraded generalization. Recent federated prototype learning methods have demonstrated strong predictive performance and improved communication efficiency under non-IID data distributions by exchanging class-level prototypes rather than full model updates. However, these approaches rely on discrete class labels, preventing their application to energy load forecasting, a regression problem with continuous outputs. This paper proposes uFedProto, a federated supervised energy load forecasting approach with unsupervised prototype learning under non-IID data distributions. uFedProto learns global prototypes without forecasting targets and aligns local representations with shared global prototypes through a contrastive regularization loss, enabling representation alignment for regression tasks. Extensive experiments on three real-world energy datasets show that uFedProto consistently outperforms state-of-the-art FL methods across multiple backbone architectures, remains effective under model heterogeneity, and reduces communication overhead. Through reduced communication overhead and support for heterogeneous devices, uFedProto enables scalable and sustainable FL deployment across diverse edge environments.",
+        "title": "PATCH: Patch Attacks, Transfer, Controls, and Hardening",
+        "url": "https://arxiv.org/abs/2612.47746v1",
+        "publishedAt": "2026-12-30T04:42:56.000Z",
+        "summary": "Adversarial patches are a form of attack that changes a small portion of an image, which can cause a classifier to misclassify it. Prior work on printed patches motivates this study. We reproduce and extend patch attacks across architectures and defenses in digital experiments on CIFAR-10 and Imagenette. On CIFAR-10, untargeted patches reach 90% attack success when patches are 16x16 px, and targeted patches jump from about 9% at 5x5 to about 100% at 16x16. On Imagenette, targeted transfer collapses to about 0% despite 100% white-box success. Ensemble training favors VGG with inconsistent gains on held-out MobileNetV2. Against a fixed set of CIFAR-10 patches, random-patch augmentation cuts untargeted attack success from 30% to 5% versus plain retraining. 4-bit quantization performs almost identically to full precision, 2-bit reduces targeted success from 35% to 14% at an 8.9-point clean-accuracy cost, and 95% pruning with finetuning gives a similar trade-off. Rotation of the patch by 45 degrees reduces targeted success (69% to 6%). On six matched runs, EoT retraining raises ASR at this angle from 7.8% to 11.8%.",
         "authors": [
-          "Yohannis Kifle Telila",
-          "Dumindu Tissera",
-          "Katarina Grolinger"
+          "Nathanael Ren",
+          "Mathew Chu"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Infrastructure",
+        "ageHours": 22
+      },
+      {
+        "title": "IRL4IDM: Inverse Reinforcement Learning for Inverse Dynamics Model in Video Generative Robot Planner",
+        "url": "https://arxiv.org/abs/2612.47745v1",
+        "publishedAt": "2026-12-30T04:42:49.000Z",
+        "summary": "Video generation models are emerging as scalable robot planners that can be pretrained on internet-scale video data to capture broad physical priors. However, the inverse dynamics that grounds the generated videos to executable robot actions remains challenging. Current works approach this by supervised learning on demonstrations with action labels, intermediate representations like optical flow and depth as a bridge, or random exploration with hindsight relabeling to learn goal-conditioned policies online. However, despite being complemented with heuristic design, such as grasp contact points and object-gripper distances, for grasping primitive, they still struggle with fine-grained behaviors. In this work, we propose IRL4IDM, which uses inverse reinforcement learning to learn an inverse dynamics model from video demonstrations that are originally used to train or finetune video generation models, without relying on any action labels or heuristic design for robot behaviors. We first learn a dense reward function from videos using temporal alignment. Then, we learn the inverse dynamics model by sampling pseudo-subgoals from video demonstrations and training a goal-conditioned policy with learned rewards using online reinforcement learning. Finally, we substitute sampled pseudo-subgoals with model-generated videos for fine-tuning to bridge the domain shift between pseudo-subgoals and synthesized subgoals. We demonstrate the efficacy of our approach in robot manipulation benchmarks, including 5 tasks in Meta-World and 4 tasks in LIBERO, substantially improving the success rates, especially for precise manipulation.",
+        "authors": [
+          "Lei Huang",
+          "Zihan Zhu",
+          "Tong Ren",
+          "Zhengbo Zou"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 22
+      },
+      {
+        "title": "Effect of genuine diversity-driven multiobjectivisation of individual-level operator selection in single-objective SHADE",
+        "url": "https://arxiv.org/abs/2612.47740v1",
+        "publishedAt": "2026-12-30T04:35:18.000Z",
+        "summary": "Differential Evolution algorithms are susceptible to premature population convergence due to loss of diversity. Although adaptive operator selection can mitigate this issue, balancing fitness improvement and diversity preservation remains challenging. This paper proposes a genuine multiobjectivisation approach to individual-level operator selection within SHADE, treating fitness and diversity improvements as separate objectives rather than combining them through fixed weights, as in the Compass mechanism. Operators are selected from a non-dominated set using six multicriteria decision-making (MCDM) methods and an adaptive variant. The approach is evaluated in bound-constrained optimisation using 13 boundary constraint handling methods, investigating the effects of operator selection, portfolio composition and conflict between objectives. Results show that the best configurations significantly outperform uniform allocation and every fixed configuration on 16 of 24 benchmark functions from the BBOB suite, and that an MCDM-based configuration ranks first on 16 functions, Compass on 7 and a fixed configuration on one. Smaller portfolios perform best, and fitness-diversity conflict depends strongly on the problem landscape. Overall, the findings highlight the potential benefits of genuine multiobjectivisation, particularly for multimodal optimisation.",
+        "authors": [
+          "Mădălina Andreea Mitran-Ene",
+          "Daniela Zaharie",
+          "Fabio Caraffini",
+          "Anna V. Kononova"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 22
+      },
+      {
+        "title": "Lightweight Deep Learning for Wind Power Forecasting: An Efficient Decoupled Spatio-Temporal Adaptive Network",
+        "url": "https://arxiv.org/abs/2612.47737v1",
+        "publishedAt": "2026-12-30T04:33:43.000Z",
+        "summary": "Accurate wind power forecasting is essential for improving the efficiency, reliability, and stability of modern power grids, enabling better scheduling, load balancing, and renewable energy integration. However, existing deep learning models face critical challenges in practical deployment: (1) underutilization of spatial dependencies among turbines, (2) difficulty in modeling non-stationary temporal dynamics, and (3) high computational cost, which limits use in remote or resource-constrained wind farms. To address these issues, we propose DSTA-Net, a lightweight and efficient deep learning framework tailored for wind power forecasting. DSTA-Net introduces a Decoupled Intrinsic-Dynamic Representation Learning (DIDRL) mechanism to separately model intrinsic spatial-temporal patterns and dynamic fluctuations. Additionally, we incorporate a lightweight WindCode module that compresses representations and enables fast inference, significantly reducing computational overhead. Extensive experiments on real-world wind farm data demonstrate that DSTA-Net achieves state-of-the-art forecasting accuracy while using only 4% of the FLOPs and 35% of the latency compared to existing leading models. These results highlight its strong potential for real-time, on-site deployment in engineering applications.",
+        "authors": [
+          "Junyu Ke",
+          "Zhichen Lai",
+          "Xu Cheng"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.LG",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 22
+      },
+      {
+        "title": "SingVL-S1: Unified Multimodal Decision Models with Efficient Shared-Prefix Parallel Inference",
+        "url": "https://arxiv.org/abs/2612.47735v1",
+        "publishedAt": "2026-12-30T04:33:03.000Z",
+        "summary": "While large multimodal models excel at open-ended generation and reasoning, using them for frequent structured decision making remains inefficient due to autoregressive decoding. Building a unified multimodal decision model faces two core challenges: balancing the trade-off between bidirectional decision accuracy and shared-prefix efficiency across multiple questions, and developing effective training recipes to unify strong text reasoning and visual understanding into a single model. We introduce SingVL-S1, a family of open-source 4B and 27B multimodal decision models that unify Choice, Noul, and Score as single-token prediction. To train these models, we curate over 9.2M text and 5.5M multimodal examples and incorporate recursive data improvement for iterative data refinement. We then adopt a sample-train-merge paradigm with two-stage attention training and expert merging to integrate text and vision strengths into a unified model. At inference time, SingVL-S1 uses full bidirectional attention for single-question accuracy and switches to RI-Mask parallel execution with logical position alignment and per-branch state isolation to answer multiple shared-prefix questions in one forward pass. SingVL-S1 4B achieves state-of-the-art Decision Index Full scores of 59.35 on Text and 71.18 on Vision, surpassing the strongest 4B Vision baseline by 3.3 points, and ranks first across five external public benchmarks with a 78.47 overall average. On a single accelerator with a 10,000-token context and ten questions, RI-Mask reduces median local API latency from 2,452.4 ms to 1,061.1 ms, delivering a 2.31x speedup over prefix-cached batching and a 9.13x speedup over serial inference.",
+        "authors": [
+          "SingVL Team"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Research",
+        "ageHours": 22
+      },
+      {
+        "title": "How Much Speedup Is Left for Speculative Decoding on MoE Models?",
+        "url": "https://arxiv.org/abs/2612.47734v1",
+        "publishedAt": "2026-12-30T04:31:11.000Z",
+        "summary": "Speculative decoding (SD) accelerates generation as verifying multiple drafted tokens in parallel reuses the weights one decoding step already loads. In a Mixture-of-Experts (MoE) target, the sparsity that makes decoding cheap also limits this reuse: verification loads the union of the experts its tokens select, so a longer draft costs more and can erase the gain. It remains unclear, in any given setting, whether a gain is easier to obtain by predicting more tokens or by making verification cheaper: reported speedups span large gains and outright slowdowns, and the target, the drafter and the deployment differ in almost every study. Therefore, we compare an ideal speedup with drafting free and every token accepted, against the realized speedup of real drafters across six MoE and four dense targets. In the ideal setting, our MoE reaches $50\\%$ of the linear speedup limit when each token selects its own experts and $60\\%$ when all tokens use the same experts, compared with $70-78\\%$ for the two dense targets. With real drafters, verifying twice as many tokens yields about one extra output token per round on both targets, yet realized speedup falls by $10\\%$ on the MoE and rises by $7\\%$ on the 27B dense. Adaptively shortening DFlash drafts on the MoE reduces throughput by $5\\%$ when all experts are on the GPU but improves it by $45\\%$ when all experts are offloaded. Based on our finding, we recommend tuning the drafter and block length at the batch size when all experts fit on the GPU and, under partial offloading, allocating GPU memory first to the layers that activate the most distinct experts.",
+        "authors": [
+          "Hongyu Li",
+          "Kuan Liu",
+          "Hong Huang",
+          "Huimin Lu",
+          "Yuan Chen",
+          "Xiaoyu Shen"
+        ],
+        "source": "arXiv",
+        "feed": "arXiv cs.AI",
+        "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
+        "category": "Models",
+        "ageHours": 22
+      },
+      {
+        "title": "Predicting Missing Link Weights in Dynamically Weighted Directed Networks via Bilinear-Coupled Nonlinear Tensor Factorization",
+        "url": "https://arxiv.org/abs/2612.47728v1",
+        "publishedAt": "2026-12-30T04:24:34.000Z",
+        "summary": "Dynamically weighted directed networks (DWDNs) characterize time-varying systems such as Internet of Things and cryptocurrency transaction networks, where a directed link with an associated weight represents a specific interaction between two entities. However, many link weights remain unobserved because of practical constraints, making missing link weight prediction essential. Although Latent Factorization of Tensors (LFT) has proven effective for this task, existing LFT-based approaches either rely on predefined multilinear interactions, limiting the flexible characterization of complex latent-factor relationships, or employ neural architectures that mix latent components and obscure their distinctive interaction patterns. Motivated by these limitations, we develop a Bilinear-Coupling-Enhanced Nonlinear Latent Factorization of Tensors (BCNLFT) model. It employs a Bilinear-Coupled Quadratic Interaction (BCQI) module to capture component-specific second-order relationships and a Latent Component-Wise Shared Nonlinear Mapping (LC-SNM) module to transform individual component features using shared parameters. Results on four real-world DWDN datasets show that BCNLFT predicts missing directed link weights more accurately than the comparison models.",
+        "authors": [
+          "Dengqi Huang",
+          "Hao Wu"
         ],
         "source": "arXiv",
         "feed": "arXiv cs.LG",
         "provenance": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&start=0&max_results=12",
         "category": "Research",
-        "ageHours": 27
+        "ageHours": 22
       }
     ],
     "news": [
@@ -322,7 +301,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 7
+        "ageHours": 11
       },
       {
         "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
@@ -336,7 +315,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 22
+        "ageHours": 27
       },
       {
         "title": "We dug, we pestered, we published: our favorite scoops of 2026",
@@ -350,7 +329,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Products",
-        "ageHours": 23
+        "ageHours": 27
       },
       {
         "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
@@ -364,7 +343,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 26
+        "ageHours": 30
       },
       {
         "title": "Nvidia&#8217;s biggest startup bets since 2023, from AI labs to robots",
@@ -378,7 +357,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 30
+        "ageHours": 34
       },
       {
         "title": "AI will get cheaper to use, and pricier to build, in 2027",
@@ -392,7 +371,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Products",
-        "ageHours": 30
+        "ageHours": 35
       },
       {
         "title": "AI&#8217;s gift to workers in 2027 could be more security holes to patch",
@@ -406,7 +385,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "General",
-        "ageHours": 48
+        "ageHours": 52
       },
       {
         "title": "Can a word-guessing game keep AI under control?",
@@ -420,7 +399,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 49
+        "ageHours": 53
       },
       {
         "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
@@ -434,7 +413,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Products",
-        "ageHours": 49
+        "ageHours": 54
       },
       {
         "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -448,7 +427,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Infrastructure",
-        "ageHours": 72
+        "ageHours": 76
       },
       {
         "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
@@ -462,7 +441,7 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Models",
-        "ageHours": 74
+        "ageHours": 79
       },
       {
         "title": "Asia-Pacific ends 2026 on high cyber alert",
@@ -476,22 +455,22 @@
         "feed": "TechCrunch AI",
         "provenance": "https://techcrunch.com/category/artificial-intelligence/feed/",
         "category": "Policy",
-        "ageHours": 77
+        "ageHours": 82
       }
     ],
     "threads": []
   },
   "summary": {
     "totalItems": 24,
-    "last24h": 3,
+    "last24h": 13,
     "topCategories": [
       {
         "name": "Research",
-        "count": 9
+        "count": 7
       },
       {
         "name": "Models",
-        "count": 5
+        "count": 6
       },
       {
         "name": "General",
